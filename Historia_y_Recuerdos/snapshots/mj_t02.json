@@ -1,0 +1,122 @@
+{
+  "npc_id": "MJ",
+  "momento_narrativo": 2,
+  "recuerdos_adquiridos": [
+    {
+      "memoria_id": "MJ_M001",
+      "npc_id": "MJ",
+      "tema": "identidad_spiderman",
+      "contenido": "Peter Parker es Spider-Man. Es un secreto que debo proteger.",
+      "procedencia": {
+        "fuente": "Peter Parker",
+        "medio": "confidencia anterior al inicio",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "MJ_M002",
+      "npc_id": "MJ",
+      "tema": "objetivo_personal",
+      "contenido": "Investigo compras de lentes de alta potencia vinculadas al puerto.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson",
+        "medio": "investigación propia",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "MJ_M003",
+      "npc_id": "MJ",
+      "tema": "helios_funcion",
+      "contenido": "HELIOS fue presentado como un estabilizador experimental de la red eléctrica.",
+      "procedencia": {
+        "fuente": "boletín público del laboratorio",
+        "medio": "lectura del boletín",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "MJ_M004",
+      "npc_id": "MJ",
+      "tema": "figura_muelle",
+      "contenido": "Fotografié una figura con la apariencia de Shocker junto a una furgoneta gris en el muelle 6; no vi su rostro.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson",
+        "medio": "observación y fotografía propias",
+        "evento_adquisicion": "E01"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 1,
+      "momento_hecho": 1,
+      "valid_from": 1,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "MJ_M005",
+      "npc_id": "MJ",
+      "tema": "responsable_incidente",
+      "contenido": "Un estibador dice que Herman Schultz causó el incidente; no he verificado su identificación.",
+      "procedencia": {
+        "fuente": "estibador del muelle 6",
+        "medio": "testimonio oral",
+        "evento_adquisicion": "E01"
+      },
+      "certeza": "rumor",
+      "adquirido_en": 1,
+      "momento_hecho": 1,
+      "valid_from": 1,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "MJ_M006",
+      "npc_id": "MJ",
+      "tema": "apagon",
+      "contenido": "Presencié un apagón breve en el muelle 6.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson",
+        "medio": "observación directa",
+        "evento_adquisicion": "E01"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 1,
+      "momento_hecho": 1,
+      "valid_from": 1,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    }
+  ],
+  "recuerdos_vigentes_ids": [
+    "MJ_M001",
+    "MJ_M002",
+    "MJ_M003",
+    "MJ_M004",
+    "MJ_M005",
+    "MJ_M006"
+  ]
+}

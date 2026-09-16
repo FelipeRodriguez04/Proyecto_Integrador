@@ -1,0 +1,180 @@
+{
+  "npc_id": "YURI",
+  "momento_narrativo": 6,
+  "recuerdos_adquiridos": [
+    {
+      "memoria_id": "YURI_M001",
+      "npc_id": "YURI",
+      "tema": "relacion_spiderman",
+      "contenido": "Spider-Man colabora conmigo como contacto operativo. Desconozco su identidad civil.",
+      "procedencia": {
+        "fuente": "Yuri Watanabe",
+        "medio": "experiencia personal anterior",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "YURI_M002",
+      "npc_id": "YURI",
+      "tema": "operativo",
+      "contenido": "Coordino la seguridad del puerto durante el transporte de HELIOS.",
+      "procedencia": {
+        "fuente": "jefatura de policía",
+        "medio": "orden de servicio",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "YURI_M003",
+      "npc_id": "YURI",
+      "tema": "figura_muelle",
+      "contenido": "MJ me informó que fotografió una figura con apariencia de Shocker en el muelle 6, sin identificar el rostro.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson",
+        "medio": "llamada telefónica",
+        "evento_adquisicion": "E01"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 1,
+      "momento_hecho": 1,
+      "valid_from": 1,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "YURI_M004",
+      "npc_id": "YURI",
+      "tema": "responsable_incidente",
+      "contenido": "MJ transmitió la acusación de un estibador contra Herman Schultz y advirtió que no estaba verificada.",
+      "procedencia": {
+        "fuente": "estibador, a través de Mary Jane Watson",
+        "medio": "testimonio indirecto",
+        "evento_adquisicion": "E01"
+      },
+      "certeza": "rumor",
+      "adquirido_en": 1,
+      "momento_hecho": 1,
+      "valid_from": 1,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "YURI_M005",
+      "npc_id": "YURI",
+      "tema": "ubicacion_helios",
+      "contenido": "La última recepción confirmada sitúa HELIOS en el almacén 42; todavía no hemos comprobado si sigue allí.",
+      "procedencia": {
+        "fuente": "control logístico del puerto",
+        "medio": "manifiesto y confirmación de recepción",
+        "evento_adquisicion": "E02"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 2,
+      "momento_hecho": 0,
+      "valid_from": 2,
+      "valid_to": 5,
+      "estado": "sustituido",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "YURI_M006",
+      "npc_id": "YURI",
+      "tema": "recepcion_historica",
+      "contenido": "El manifiesto registra la recepción de HELIOS en el almacén 42 a las 18:00.",
+      "procedencia": {
+        "fuente": "control logístico del puerto",
+        "medio": "manifiesto de recepción",
+        "evento_adquisicion": "E02"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 2,
+      "momento_hecho": 0,
+      "valid_from": 2,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "YURI_M007",
+      "npc_id": "YURI",
+      "tema": "ubicacion_helios",
+      "contenido": "Comprobé que HELIOS ya no está en el almacén 42. Una tira de ruta apunta al antiguo terminal, pero aún no verificamos su ubicación allí.",
+      "procedencia": {
+        "fuente": "Yuri Watanabe",
+        "medio": "inspección directa y lectura de tira de ruta",
+        "evento_adquisicion": "E05"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 5,
+      "momento_hecho": 5,
+      "valid_from": 5,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [
+        "YURI_M005"
+      ]
+    },
+    {
+      "memoria_id": "YURI_M008",
+      "npc_id": "YURI",
+      "tema": "salida_almacen",
+      "contenido": "El registro automático del almacén marca una salida a las 18:12. Leí el registro; no presencié el traslado.",
+      "procedencia": {
+        "fuente": "registro automático del almacén 42",
+        "medio": "inspección documental",
+        "evento_adquisicion": "E05"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 5,
+      "momento_hecho": 1,
+      "valid_from": 5,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "YURI_M009",
+      "npc_id": "YURI",
+      "tema": "ruta_terminal",
+      "contenido": "Encontré una tira de ruta hacia el antiguo terminal de ferris; no indica piso ni sala.",
+      "procedencia": {
+        "fuente": "tira de ruta del almacén 42",
+        "medio": "lectura directa",
+        "evento_adquisicion": "E05"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 5,
+      "momento_hecho": 5,
+      "valid_from": 5,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    }
+  ],
+  "recuerdos_vigentes_ids": [
+    "YURI_M001",
+    "YURI_M002",
+    "YURI_M003",
+    "YURI_M004",
+    "YURI_M006",
+    "YURI_M007",
+    "YURI_M008",
+    "YURI_M009"
+  ]
+}

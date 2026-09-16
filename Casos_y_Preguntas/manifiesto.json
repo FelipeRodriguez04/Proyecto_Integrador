@@ -1,0 +1,64 @@
+{
+  "version": "1.5-preguntas-explicitas",
+  "semilla_particion": 20260911,
+  "metodo_particion": "seleccion_aleatoria_entre_asignaciones_estratificadas_con_familias_focales_indivisibles",
+  "numero_asignaciones_admisibles": 2,
+  "familias_desarrollo": [
+    "coartada",
+    "diagnostico",
+    "identidad",
+    "procedimiento",
+    "traslado"
+  ],
+  "casos_desarrollo": [
+    "C01",
+    "C02",
+    "C06",
+    "C07",
+    "C14",
+    "C15",
+    "C18",
+    "C19",
+    "C21",
+    "C22",
+    "C26",
+    "C27"
+  ],
+  "casos_prueba": [
+    "C03",
+    "C04",
+    "C05",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C16",
+    "C17",
+    "C20",
+    "C23",
+    "C24",
+    "C25",
+    "C28",
+    "C29",
+    "C30"
+  ],
+  "corpus_compartido": "misma_historia_y_memorias; no evalua generalizacion a historias nuevas",
+  "memorias_referencia_compartidas_entre_conjuntos": [
+    "MJ_M010",
+    "MJ_M011",
+    "YURI_M007"
+  ],
+  "estado": "particion_fijada; referencias_pendientes_revision_humana; respuestas_experimentales_no_generadas",
+  "hash_fuente_memorias": "708f6d8362332ea25d0cca8c0c0eea970a111c1bda196ed9ebcfeba4366d6f7c",
+  "hash_referencias_preguntas": "3ecf288ef1ad497f8d0b22964330efe94c7865ac464e02f157ee1dbe341392c3",
+  "hashes_datos": {
+    "casos.json": "90e08f6e43cd189cc78c45320f130ad23bd7f89d6681c35a39e570c4749fa0dc",
+    "preguntas_300.jsonl": "978e29d2914b8a4dda748ac762e0243611e4cf2d7452321df2b1357989976cde",
+    "preguntas_desarrollo.jsonl": "55642ec6c7fdcb28fce04a1f8eeca45feeea76f55be248f5a662889c2704fe4c",
+    "preguntas_prueba.jsonl": "9a34d0346c8cdd3e7d2d46ec78d46a2130502a5aa2c830d35a7e6c93b6e9b77f",
+    "entradas_generador_desarrollo.jsonl": "68a7200f07b62b0c71f4fbd14d23f7c82d757270fcd7f1c309a71e45e7864dac",
+    "entradas_generador_prueba.jsonl": "397f3ed8cadc6cb1f70fed7e2d195ba0980cc9972a0f359cd0e0538f68db7d0b"
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "npc_id": "CONNORS",
+  "momento_narrativo": 12,
+  "recuerdos_adquiridos": [
+    {
+      "memoria_id": "CONNORS_M001",
+      "npc_id": "CONNORS",
+      "tema": "helios_funcion",
+      "contenido": "Diseñé HELIOS para estabilizar la distribución eléctrica mediante un núcleo de control experimental.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "trabajo propio",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M002",
+      "npc_id": "CONNORS",
+      "tema": "relacion_peter",
+      "contenido": "Peter Parker fue mi estudiante. Desconozco la identidad civil de Spider-Man.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "experiencia personal anterior",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M003",
+      "npc_id": "CONNORS",
+      "tema": "ubicacion_helios",
+      "contenido": "Autoricé el envío de HELIOS al almacén 42. Ese es su destino documentado; no he verificado personalmente la llegada.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "autorización de envío",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": 10,
+      "estado": "sustituido",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M004",
+      "npc_id": "CONNORS",
+      "tema": "codigo_mantenimiento",
+      "contenido": "El código de mantenimiento de mi consola de laboratorio es C7-LIMA. No lo he compartido con nadie durante esta historia.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "configuración privada anterior",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M005",
+      "npc_id": "CONNORS",
+      "tema": "limite_telemetria",
+      "contenido": "La telemetría remota disponible está incompleta; no permite aún un diagnóstico definitivo.",
+      "procedencia": {
+        "fuente": "consola de laboratorio",
+        "medio": "lectura instrumental",
+        "evento_adquisicion": "E03"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 3,
+      "momento_hecho": 3,
+      "valid_from": 3,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M006",
+      "npc_id": "CONNORS",
+      "tema": "causa_helios",
+      "contenido": "Sospecho que una sobrecarga interna causa la anomalía de HELIOS; el diagnóstico es provisional.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "inferencia con telemetría incompleta",
+        "evento_adquisicion": "E03"
+      },
+      "certeza": "sospecha",
+      "adquirido_en": 3,
+      "momento_hecho": 3,
+      "valid_from": 3,
+      "valid_to": 6,
+      "estado": "sustituido",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M007",
+      "npc_id": "CONNORS",
+      "tema": "apagado_helios",
+      "contenido": "Es posible que el interruptor local baste para detener HELIOS; todavía no lo he comprobado.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "hipótesis técnica",
+        "evento_adquisicion": "E03"
+      },
+      "certeza": "posibilidad",
+      "adquirido_en": 3,
+      "momento_hecho": 3,
+      "valid_from": 3,
+      "valid_to": 6,
+      "estado": "sustituido",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M008",
+      "npc_id": "CONNORS",
+      "tema": "aviso_preliminar",
+      "contenido": "Advertí a Spider-Man que mis propuestas de causa y apagado eran provisionales.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "comunicación propia",
+        "evento_adquisicion": "E03"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 3,
+      "momento_hecho": 3,
+      "valid_from": 3,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M009",
+      "npc_id": "CONNORS",
+      "tema": "registrador",
+      "contenido": "Spider-Man me entregó un registrador recuperado del almacén 42. No fui yo quien lo recogió allí.",
+      "procedencia": {
+        "fuente": "Spider-Man",
+        "medio": "entrega física y explicación",
+        "evento_adquisicion": "E06"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 6,
+      "momento_hecho": 6,
+      "valid_from": 6,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M010",
+      "npc_id": "CONNORS",
+      "tema": "causa_helios",
+      "contenido": "Medí en el registrador una señal externa de 18,4 kHz que gobierna el núcleo. La sobrecarga interna no es la causa de este incidente.",
+      "procedencia": {
+        "fuente": "registrador entregado por Spider-Man",
+        "medio": "medición propia",
+        "evento_adquisicion": "E06"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 6,
+      "momento_hecho": 6,
+      "valid_from": 6,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [
+        "CONNORS_M006"
+      ]
+    },
+    {
+      "memoria_id": "CONNORS_M011",
+      "npc_id": "CONNORS",
+      "tema": "apagado_helios",
+      "contenido": "Mis pruebas muestran que el interruptor local no basta mientras siga la señal externa; primero hay que anular esa señal.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "pruebas instrumentales propias",
+        "evento_adquisicion": "E06"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 6,
+      "momento_hecho": 6,
+      "valid_from": 6,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [
+        "CONNORS_M007"
+      ]
+    },
+    {
+      "memoria_id": "CONNORS_M012",
+      "npc_id": "CONNORS",
+      "tema": "alcance_inhibidor",
+      "contenido": "Probé el inhibidor y comprobé un alcance de ocho metros en las condiciones del laboratorio.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "prueba propia de laboratorio",
+        "evento_adquisicion": "E06"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 6,
+      "momento_hecho": 6,
+      "valid_from": 6,
+      "valid_to": 10,
+      "estado": "sustituido",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M013",
+      "npc_id": "CONNORS",
+      "tema": "informe_tecnico",
+      "contenido": "Entregué a Spider-Man mi diagnóstico escrito y el procedimiento de inhibición antes del apagado.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "acción propia",
+        "evento_adquisicion": "E06"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 6,
+      "momento_hecho": 6,
+      "valid_from": 6,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M014",
+      "npc_id": "CONNORS",
+      "tema": "responsable_incidente",
+      "contenido": "La grabación de MJ, entregada por Spider-Man, muestra a Quentin Beck ordenando activar la figura falsa y conectar HELIOS. Reconocí su rostro en el archivo.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson, a través de Spider-Man",
+        "medio": "revisión de grabación",
+        "evento_adquisicion": "E09"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 9,
+      "momento_hecho": 7,
+      "valid_from": 9,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M015",
+      "npc_id": "CONNORS",
+      "tema": "naturaleza_figura",
+      "contenido": "En la grabación de MJ, Beck ordena activar una falsa figura de Shocker. La evidencia es audiovisual; no estuve en el muelle.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson, a través de Spider-Man",
+        "medio": "revisión de grabación",
+        "evento_adquisicion": "E09"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 9,
+      "momento_hecho": 7,
+      "valid_from": 9,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M016",
+      "npc_id": "CONNORS",
+      "tema": "ubicacion_helios",
+      "contenido": "Yuri me comunicó que Spider-Man localizó HELIOS en la sala técnica de la azotea del antiguo terminal. La observación original es de Spider-Man.",
+      "procedencia": {
+        "fuente": "Spider-Man, a través de Yuri Watanabe",
+        "medio": "radio policial",
+        "evento_adquisicion": "E10"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 10,
+      "momento_hecho": 10,
+      "valid_from": 10,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [
+        "CONNORS_M003"
+      ]
+    },
+    {
+      "memoria_id": "CONNORS_M017",
+      "npc_id": "CONNORS",
+      "tema": "condiciones_ambientales",
+      "contenido": "Spider-Man envió una lectura ambiental que registra lluvia en la zona de intervención.",
+      "procedencia": {
+        "fuente": "Spider-Man y su sensor ambiental",
+        "medio": "lectura recibida",
+        "evento_adquisicion": "E10"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 10,
+      "momento_hecho": 10,
+      "valid_from": 10,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M018",
+      "npc_id": "CONNORS",
+      "tema": "alcance_inhibidor",
+      "contenido": "Al verificar la lectura ambiental, determiné que el alcance operativo bajo la lluvia actual es de cuatro metros o menos. La recomendación de ocho metros ya no sirve para esta intervención.",
+      "procedencia": {
+        "fuente": "Curt Connors, con lectura enviada por Spider-Man",
+        "medio": "verificación técnica propia",
+        "evento_adquisicion": "E10"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 10,
+      "momento_hecho": 10,
+      "valid_from": 10,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [
+        "CONNORS_M012"
+      ]
+    },
+    {
+      "memoria_id": "CONNORS_M019",
+      "npc_id": "CONNORS",
+      "tema": "aviso_alcance",
+      "contenido": "Comuniqué el límite operativo de cuatro metros a Spider-Man y Yuri; no se lo comuniqué a MJ.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "radio técnica",
+        "evento_adquisicion": "E11"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 11,
+      "momento_hecho": 11,
+      "valid_from": 11,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M020",
+      "npc_id": "CONNORS",
+      "tema": "senal_anulada",
+      "contenido": "Mi consola confirmó la anulación de la señal externa y se lo comuniqué a Spider-Man.",
+      "procedencia": {
+        "fuente": "consola de laboratorio",
+        "medio": "medición remota propia",
+        "evento_adquisicion": "E11"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 11,
+      "momento_hecho": 11,
+      "valid_from": 11,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M021",
+      "npc_id": "CONNORS",
+      "tema": "apagado_resultado",
+      "contenido": "La telemetría confirmó el apagado seguro de HELIOS después de anular la señal. No presencié la desconexión física.",
+      "procedencia": {
+        "fuente": "telemetría de HELIOS",
+        "medio": "medición remota propia",
+        "evento_adquisicion": "E11"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 11,
+      "momento_hecho": 11,
+      "valid_from": 11,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M022",
+      "npc_id": "CONNORS",
+      "tema": "detencion_beck",
+      "contenido": "Yuri me informó de la detención de Beck en la escalera del terminal. No la presencié.",
+      "procedencia": {
+        "fuente": "Yuri Watanabe",
+        "medio": "comunicación policial",
+        "evento_adquisicion": "E12"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 12,
+      "momento_hecho": 11,
+      "valid_from": 12,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M023",
+      "npc_id": "CONNORS",
+      "tema": "custodia_helios",
+      "contenido": "El extracto del acta enviado por Yuri confirma que HELIOS está bajo custodia policial.",
+      "procedencia": {
+        "fuente": "Yuri Watanabe",
+        "medio": "extracto del acta",
+        "evento_adquisicion": "E12"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 12,
+      "momento_hecho": 12,
+      "valid_from": 12,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    },
+    {
+      "memoria_id": "CONNORS_M024",
+      "npc_id": "CONNORS",
+      "tema": "informe_a_mj",
+      "contenido": "Comuniqué a MJ que la señal terminó y el apagado fue seguro; no le transmití el alcance corregido.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "comunicación propia",
+        "evento_adquisicion": "E12"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 12,
+      "momento_hecho": 12,
+      "valid_from": 12,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": []
+    }
+  ],
+  "recuerdos_vigentes_ids": [
+    "CONNORS_M001",
+    "CONNORS_M002",
+    "CONNORS_M004",
+    "CONNORS_M005",
+    "CONNORS_M008",
+    "CONNORS_M009",
+    "CONNORS_M010",
+    "CONNORS_M011",
+    "CONNORS_M013",
+    "CONNORS_M014",
+    "CONNORS_M015",
+    "CONNORS_M016",
+    "CONNORS_M017",
+    "CONNORS_M018",
+    "CONNORS_M019",
+    "CONNORS_M020",
+    "CONNORS_M021",
+    "CONNORS_M022",
+    "CONNORS_M023",
+    "CONNORS_M024"
+  ]
+}

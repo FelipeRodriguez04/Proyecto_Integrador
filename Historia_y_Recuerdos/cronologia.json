@@ -1,0 +1,93 @@
+[
+  {
+    "evento_id": "E00",
+    "momento_narrativo": 0,
+    "hora": "18:00",
+    "titulo": "Antes del apagón",
+    "descripcion": "El núcleo HELIOS sale legalmente del laboratorio de Connors hacia el almacén 42. Su finalidad es estabilizar la distribución eléctrica. MJ investiga compras de material óptico. Yuri coordina seguridad portuaria. Spider-Man patrulla."
+  },
+  {
+    "evento_id": "E01",
+    "momento_narrativo": 1,
+    "hora": "18:10",
+    "titulo": "Una figura entre destellos",
+    "descripcion": "Se produce un apagón breve en el muelle 6. MJ fotografía una figura con la apariencia de Shocker junto a una furgoneta gris. La oscuridad impide identificar un rostro. Un estibador atribuye el incidente a Herman Schultz; MJ comunica a Yuri que se trata de un testimonio sin verificar."
+  },
+  {
+    "evento_id": "E02",
+    "momento_narrativo": 2,
+    "hora": "18:20",
+    "titulo": "El manifiesto",
+    "descripcion": "Yuri recibe del control logístico la confirmación de recepción de HELIOS en el almacén 42 a las 18:00. El personal aún no ha vuelto a comprobar el interior. Yuri informa a Spider-Man. MJ continúa trabajando por su cuenta."
+  },
+  {
+    "evento_id": "E03",
+    "momento_narrativo": 3,
+    "hora": "18:30",
+    "titulo": "Un diagnóstico provisional",
+    "descripcion": "Connors examina telemetría remota incompleta. Sospecha una sobrecarga interna y considera provisionalmente que el interruptor local bastaría para detener HELIOS. Envía ambas advertencias, como hipótesis, a Spider-Man."
+  },
+  {
+    "evento_id": "E04",
+    "momento_narrativo": 4,
+    "hora": "18:40",
+    "titulo": "La firma de una ilusión",
+    "descripcion": "MJ amplía su fotografía: el contorno de la figura repite un patrón hexagonal. Lo interpreta como un posible artefacto de proyección. Obtiene del archivo público una factura de Beck Visual Systems por lentes destinadas al antiguo terminal de ferris. La factura vincula a una empresa con material óptico, pero no prueba un delito. MJ comunica estos dos hallazgos a Spider-Man."
+  },
+  {
+    "evento_id": "E05",
+    "momento_narrativo": 5,
+    "hora": "18:50",
+    "titulo": "El almacén vacío",
+    "descripcion": "Yuri inspecciona personalmente el almacén 42 con su equipo y comprueba que HELIOS ya no está allí. Encuentra un registro automático de salida de las 18:12 y una tira de ruta con destino al antiguo terminal de ferris; la tira no identifica un piso. Yuri transmite los hallazgos a Spider-Man. Es nueva información para ella, aunque el traslado ocurrió antes."
+  },
+  {
+    "evento_id": "E06",
+    "momento_narrativo": 6,
+    "hora": "19:00",
+    "titulo": "Una señal ajena",
+    "descripcion": "Spider-Man lleva a Connors un registrador recuperado del almacén. Sus mediciones muestran que el núcleo recibe una señal externa de 18,4 kHz. Connors descarta su hipótesis de sobrecarga interna como causa de este incidente y concluye que el interruptor local no detendrá el sistema mientras la señal continúe. Diseña un inhibidor con un alcance comprobado de ocho metros. Comunica el diagnóstico a Spider-Man."
+  },
+  {
+    "evento_id": "E07",
+    "momento_narrativo": 7,
+    "hora": "19:10",
+    "titulo": "La orden grabada",
+    "descripcion": "Desde una pasarela pública del terminal, MJ ve a Quentin Beck sin máscara a corta distancia y lo graba ordenando a sus técnicos activar la falsa figura de Shocker y conectar HELIOS a su proyector. La grabación continua vincula su rostro y su voz con la orden. MJ ya puede atribuirle la operación. Entrega a Spider-Man una copia y otra a Yuri mediante el canal policial. Ningún archivo identifica aún el piso donde quedó instalado el núcleo."
+  },
+  {
+    "evento_id": "E08",
+    "momento_narrativo": 8,
+    "hora": "19:20",
+    "titulo": "Una coartada y una verificación",
+    "descripcion": "Yuri coteja a Beck con su ficha y revisa la grabación original de MJ. También verifica el registro de ingreso y la cámara de una comisaría: Herman Schultz estaba bajo custodia antes del apagón y no salió. No fue el operador de la figura del muelle. Yuri informa a MJ y a Spider-Man de la coartada; no lo había presenciado en persona. La evidencia confirma a Beck como responsable de la operación documentada."
+  },
+  {
+    "evento_id": "E09",
+    "momento_narrativo": 9,
+    "hora": "19:30",
+    "titulo": "Información que sí se comparte",
+    "descripcion": "Spider-Man entrega a Connors la grabación de MJ e identifica explícitamente su procedencia. Connors verifica el rostro y escucha la orden. Después, Spider-Man lleva a MJ el diagnóstico escrito de Connors y a Yuri el mismo informe junto con el inhibidor. MJ recibe además el informe de inspección de Yuri: ahora sabe que el almacén está vacío y que existe una ruta al terminal. Cada transferencia es explícita; ninguno obtiene automáticamente las memorias completas de los demás."
+  },
+  {
+    "evento_id": "E10",
+    "momento_narrativo": 10,
+    "hora": "19:40",
+    "titulo": "La azotea",
+    "descripcion": "Spider-Man sigue el cable de alimentación y observa HELIOS en la sala técnica de la azotea del terminal. Envía a Yuri una imagen en directo, junto con su observación verbal. Yuri comunica a Connors la localización por radio y registra que la fuente original es Spider-Man. MJ no participa en esas comunicaciones. Connors recibe una lectura ambiental de Spider-Man y verifica que, con lluvia, el inhibidor debe operar a cuatro metros o menos; sustituye su alcance operativo anterior para esta intervención."
+  },
+  {
+    "evento_id": "E11",
+    "momento_narrativo": 11,
+    "hora": "19:50",
+    "titulo": "Desactivar la imagen",
+    "descripcion": "Connors comunica el límite de cuatro metros a Spider-Man y Yuri. Spider-Man entra en la sala, coloca el inhibidor a tres metros y espera la confirmación de señal anulada de Connors; entonces desconecta HELIOS. Yuri ve salir a Beck y presencia su detención en la escalera del terminal. Comunica la detención a Spider-Man. MJ, fuera del perímetro, observa que desaparecen las proyecciones, pero todavía no sabe cómo se realizó la maniobra ni si Beck fue detenido."
+  },
+  {
+    "evento_id": "E12",
+    "momento_narrativo": 12,
+    "hora": "20:00",
+    "titulo": "Lo que queda después",
+    "descripcion": "Yuri certifica la recuperación de HELIOS en el acta de custodia, informa a MJ y Connors de la detención de Beck y les entrega un extracto del acta. Connors comunica a MJ que la señal terminó y que el apagado fue seguro. MJ no recibe el límite de alcance corregido ni la ubicación exacta de la sala. El hecho de que el incidente haya terminado no vuelve omniscientes a los personajes."
+  }
+]
