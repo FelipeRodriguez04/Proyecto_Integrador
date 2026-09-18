@@ -100,7 +100,7 @@ Vi a Quentin Beck sin máscara y lo grabé ordenando activar la falsa figura de 
 
 ### MJ_M011 · responsable_incidente
 
-Quentin Beck dirige la operación: lo vi y grabé dando la orden de activar la figura falsa y conectar HELIOS.
+Quentin Beck dirige la operación que utiliza la falsa figura de Shocker y HELIOS.
 
 - Adquisición: T07. Hecho de referencia: T07.
 - Fuente: Mary Jane Watson. Medio: observación directa y grabación.
@@ -127,7 +127,7 @@ Entregué copias de mi grabación a Spider-Man y a Yuri.
 
 ### MJ_M014 · coartada_schultz
 
-Yuri me informó que verificó registro y cámara: Herman Schultz estaba bajo custodia antes del apagón. No lo comprobé personalmente.
+Yuri me informó de la coartada de Herman Schultz: verificó el registro y la cámara de la comisaría y confirmó que estaba bajo custodia antes del apagón. Yo no lo comprobé personalmente
 
 - Adquisición: T08. Hecho de referencia: T00.
 - Fuente: Yuri Watanabe. Medio: comunicación policial.
@@ -259,7 +259,7 @@ La última recepción confirmada sitúa HELIOS en el almacén 42; todavía no he
 
 ### YURI_M006 · recepcion_historica
 
-El manifiesto registra la recepción de HELIOS en el almacén 42 a las 18:00.
+La llegada y recepción original de HELIOS fue en el almacén 42 a las 18:00, según el manifiesto de recepción. Ese documento registra el lugar y la hora de recepción del prototipo.
 
 - Adquisición: T02. Hecho de referencia: T00.
 - Fuente: control logístico del puerto. Medio: manifiesto de recepción.
@@ -277,7 +277,7 @@ Comprobé que HELIOS ya no está en el almacén 42. Una tira de ruta apunta al a
 
 ### YURI_M008 · salida_almacen
 
-El registro automático del almacén marca una salida a las 18:12. Leí el registro; no presencié el traslado.
+HELIOS salió del almacén 42 a las 18:12, según el registro automático de salida que leí. Conozco la hora de salida por ese registro; no presencié personalmente el traslado.
 
 - Adquisición: T05. Hecho de referencia: T01.
 - Fuente: registro automático del almacén 42. Medio: inspección documental.
@@ -490,7 +490,7 @@ Advertí a Spider-Man que mis propuestas de causa y apagado eran provisionales.
 
 ### CONNORS_M009 · registrador
 
-Spider-Man me entregó un registrador recuperado del almacén 42. No fui yo quien lo recogió allí.
+Recibí de manos de Spider-Man el registrador de HELIOS recuperado del almacén 42. Spider-Man me entregó físicamente el registrador; yo no fui al almacén a recogerlo.
 
 - Adquisición: T06. Hecho de referencia: T06.
 - Fuente: Spider-Man. Medio: entrega física y explicación.
@@ -499,7 +499,7 @@ Spider-Man me entregó un registrador recuperado del almacén 42. No fui yo quie
 
 ### CONNORS_M010 · causa_helios
 
-Medí en el registrador una señal externa de 18,4 kHz que gobierna el núcleo. La sobrecarga interna no es la causa de este incidente.
+Al analizar el registrador de HELIOS que me entregó Spider-Man, medí una señal externa de 18,4 kHz que gobierna el núcleo. Ese resultado descarta mi hipótesis inicial: la sobrecarga interna no es la causa de la anomalía de HELIOS en este incidente.
 
 - Adquisición: T06. Hecho de referencia: T06.
 - Fuente: registrador entregado por Spider-Man. Medio: medición propia.
@@ -508,7 +508,7 @@ Medí en el registrador una señal externa de 18,4 kHz que gobierna el núcleo. 
 
 ### CONNORS_M011 · apagado_helios
 
-Mis pruebas muestran que el interruptor local no basta mientras siga la señal externa; primero hay que anular esa señal.
+Ya comprobé mediante mis pruebas que el interruptor local por sí solo no basta para detener HELIOS mientras siga activa la señal externa. El procedimiento de apagado requiere primero anular esa señal externa; mi propuesta inicial de usar solo el interruptor local es insuficiente.
 
 - Adquisición: T06. Hecho de referencia: T06.
 - Fuente: Curt Connors. Medio: pruebas instrumentales propias.

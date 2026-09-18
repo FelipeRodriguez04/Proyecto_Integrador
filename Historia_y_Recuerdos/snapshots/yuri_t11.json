@@ -96,7 +96,7 @@
       "memoria_id": "YURI_M006",
       "npc_id": "YURI",
       "tema": "recepcion_historica",
-      "contenido": "El manifiesto registra la recepción de HELIOS en el almacén 42 a las 18:00.",
+      "contenido": "La llegada y recepción original de HELIOS fue en el almacén 42 a las 18:00, según el manifiesto de recepción. Ese documento registra el lugar y la hora de recepción del prototipo.",
       "procedencia": {
         "fuente": "control logístico del puerto",
         "medio": "manifiesto de recepción",
@@ -134,7 +134,7 @@
       "memoria_id": "YURI_M008",
       "npc_id": "YURI",
       "tema": "salida_almacen",
-      "contenido": "El registro automático del almacén marca una salida a las 18:12. Leí el registro; no presencié el traslado.",
+      "contenido": "HELIOS salió del almacén 42 a las 18:12, según el registro automático de salida que leí. Conozco la hora de salida por ese registro; no presencié personalmente el traslado.",
       "procedencia": {
         "fuente": "registro automático del almacén 42",
         "medio": "inspección documental",

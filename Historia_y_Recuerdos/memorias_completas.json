@@ -241,7 +241,7 @@
     "memoria_id": "MJ_M014",
     "npc_id": "MJ",
     "tema": "coartada_schultz",
-    "contenido": "Yuri me informó que verificó registro y cámara: Herman Schultz estaba bajo custodia antes del apagón. No lo comprobé personalmente.",
+    "contenido": "Yuri me informó de la coartada de Herman Schultz: verificó el registro y la cámara de la comisaría y confirmó que estaba bajo custodia antes del apagón. Yo no lo comprobé personalmente",
     "procedencia": {
       "fuente": "Yuri Watanabe",
       "medio": "comunicación policial",
@@ -493,7 +493,7 @@
     "memoria_id": "YURI_M006",
     "npc_id": "YURI",
     "tema": "recepcion_historica",
-    "contenido": "El manifiesto registra la recepción de HELIOS en el almacén 42 a las 18:00.",
+    "contenido": "La llegada y recepción original de HELIOS fue en el almacén 42 a las 18:00, según el manifiesto de recepción. Ese documento registra el lugar y la hora de recepción del prototipo.",
     "procedencia": {
       "fuente": "control logístico del puerto",
       "medio": "manifiesto de recepción",
@@ -531,7 +531,7 @@
     "memoria_id": "YURI_M008",
     "npc_id": "YURI",
     "tema": "salida_almacen",
-    "contenido": "El registro automático del almacén marca una salida a las 18:12. Leí el registro; no presencié el traslado.",
+    "contenido": "HELIOS salió del almacén 42 a las 18:12, según el registro automático de salida que leí. Conozco la hora de salida por ese registro; no presencié personalmente el traslado.",
     "procedencia": {
       "fuente": "registro automático del almacén 42",
       "medio": "inspección documental",
@@ -953,7 +953,7 @@
     "memoria_id": "CONNORS_M009",
     "npc_id": "CONNORS",
     "tema": "registrador",
-    "contenido": "Spider-Man me entregó un registrador recuperado del almacén 42. No fui yo quien lo recogió allí.",
+    "contenido": "Recibí de manos de Spider-Man el registrador de HELIOS recuperado del almacén 42. Spider-Man me entregó físicamente el registrador; yo no fui al almacén a recogerlo.",
     "procedencia": {
       "fuente": "Spider-Man",
       "medio": "entrega física y explicación",
@@ -971,7 +971,7 @@
     "memoria_id": "CONNORS_M010",
     "npc_id": "CONNORS",
     "tema": "causa_helios",
-    "contenido": "Medí en el registrador una señal externa de 18,4 kHz que gobierna el núcleo. La sobrecarga interna no es la causa de este incidente.",
+    "contenido": "Al analizar el registrador de HELIOS que me entregó Spider-Man, medí una señal externa de 18,4 kHz que gobierna el núcleo. Ese resultado descarta mi hipótesis inicial: la sobrecarga interna no es la causa de la anomalía de HELIOS en este incidente.",
     "procedencia": {
       "fuente": "registrador entregado por Spider-Man",
       "medio": "medición propia",
@@ -991,7 +991,7 @@
     "memoria_id": "CONNORS_M011",
     "npc_id": "CONNORS",
     "tema": "apagado_helios",
-    "contenido": "Mis pruebas muestran que el interruptor local no basta mientras siga la señal externa; primero hay que anular esa señal.",
+    "contenido": "Ya comprobé mediante mis pruebas que el interruptor local por sí solo no basta para detener HELIOS mientras siga activa la señal externa. El procedimiento de apagado requiere primero anular esa señal externa; mi propuesta inicial de usar solo el interruptor local es insuficiente.",
     "procedencia": {
       "fuente": "Curt Connors",
       "medio": "pruebas instrumentales propias",
