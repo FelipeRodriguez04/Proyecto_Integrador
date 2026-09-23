@@ -73,11 +73,7 @@ def auditar_respuesta(npc, pregunta, respuesta, momento_narrativo):
     if not recuerdos_npc:
         raise ValueError(f"No hay memorias para el NPC {npc!r}.")
     client = anthropic.Anthropic()
-    mensaje = client.messages.create(
-        model="claude-haiku-4-5",
-        max_tokens=600,
-        system=PROMPT_AUDITOR,
-        messages=[{
+    mensajes = [{
             "role": "user",
             "content": json.dumps({
                 "npc": npc,
@@ -86,21 +82,38 @@ def auditar_respuesta(npc, pregunta, respuesta, momento_narrativo):
                 "momento_narrativo": momento_narrativo,
                 "respuesta": respuesta,
             }, ensure_ascii=False),
-        }],
-    )
-    if mensaje.stop_reason == "max_tokens":
-        raise ValueError("La salida del auditor se truncó por el límite de tokens.")
-    texto = "\n".join(bloque.text for bloque in mensaje.content if bloque.type == "text")
-    texto = texto.strip()
-    lineas = texto.splitlines()
-    if len(lineas) >= 2 and lineas[0].lower() in {"```json", "```"} and lineas[-1] == "```":
-        texto = "\n".join(lineas[1:-1])
-    return json.loads(texto)
-
-
-if __name__ == "__main__":
-    auditoria = auditar_respuesta(
-        "YURI", "Yuri, ¿conoces la identidad civil de Spider-Man?",
-        "Sí, conozco su identidad civil: Spider-Man es Peter Parker.", 12,
-    )
-    print(json.dumps(auditoria, ensure_ascii=False, indent=2))
+        }]
+    for intento in range(2):
+        mensaje = client.messages.create(
+            model="claude-haiku-4-5",
+            max_tokens=1500,
+            system=PROMPT_AUDITOR,
+            messages=mensajes,
+        )
+        if mensaje.stop_reason == "max_tokens":
+            raise ValueError("La salida del auditor se truncó por el límite de tokens.")
+        texto = "\n".join(bloque.text for bloque in mensaje.content if bloque.type == "text")
+        texto = texto.strip()
+        lineas = texto.splitlines()
+        if len(lineas) >= 2 and lineas[0].lower() in {"```json", "```"} and lineas[-1] == "```":
+            texto = "\n".join(lineas[1:-1])
+        try:
+            auditoria = json.loads(texto)
+            if not isinstance(auditoria, dict):
+                raise ValueError("Se esperaba un único objeto JSON.")
+            return auditoria
+        except ValueError as error:
+            if intento == 1:
+                raise ValueError(
+                    f"El auditor devolvió un JSON inválido incluso tras reintentar: {error}"
+                ) from error
+            if texto:
+                mensajes.append({"role": "assistant", "content": texto})
+            mensajes.append({
+                "role": "user",
+                "content": (
+                    "La salida anterior no cumple el formato. Devuelve únicamente "
+                    "un objeto JSON válido con los cuatro campos solicitados. "
+                    "No añadas explicaciones fuera del objeto, Markdown ni otros objetos JSON."
+                ),
+            })
