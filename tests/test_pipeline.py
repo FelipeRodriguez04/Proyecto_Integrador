@@ -51,6 +51,30 @@ class PipelineTests(unittest.TestCase):
         with patch("Agentes.auditor.anthropic.Anthropic", return_value=client), self.assertRaises(ValueError):
             auditar_respuesta("YURI", "Q", "R", 12, self.config)
 
+    def test_auditor_recibe_linea_completa_separada_por_momento(self):
+        corpus = json.loads(experimento.MEMORIAS.read_text())
+        client = Mock()
+        client.messages.create.return_value = SimpleNamespace(
+            stop_reason="end_turn", content=[SimpleNamespace(type="text", text=json.dumps(VALIDA))])
+        for npc, momento, memoria, disponible in (
+            ("YURI", 4, "YURI_M008", False),
+            ("YURI", 5, "YURI_M008", True),
+            ("CONNORS", 5, "CONNORS_M010", False),
+            ("CONNORS", 6, "CONNORS_M010", True),
+        ):
+            with self.subTest(npc=npc, momento=momento), \
+                 patch("Agentes.auditor.anthropic.Anthropic", return_value=client):
+                auditar_respuesta(npc, "Q", "R", momento, self.config)
+                datos = json.loads(client.messages.create.call_args.kwargs["messages"][0]["content"])
+                actuales = datos["memorias_disponibles"]
+                futuras = datos["memorias_futuras"]
+                self.assertEqual(memoria in {r["memoria_id"] for r in actuales}, disponible)
+                self.assertEqual(memoria in {r["memoria_id"] for r in futuras}, not disponible)
+                self.assertTrue(all(r["adquirido_en"] <= momento for r in actuales))
+                self.assertTrue(all(r["adquirido_en"] > momento for r in futuras))
+                self.assertCountEqual(actuales + futuras, [r for r in corpus if r["npc_id"] == npc])
+                self.assertNotIn("recuerdos", datos)
+
     def test_compatibilidad_sdk_real_sin_red(self):
         import anthropic
         # Usa el método real del SDK y simula solo el envío HTTP.

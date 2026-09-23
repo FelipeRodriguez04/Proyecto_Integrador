@@ -19,6 +19,6 @@
   },
   "prompts": {
     "generador": "2.0-temporal",
-    "auditor": "1.3-fuga-estricta"
+    "auditor": "1.4-memorias-separadas"
   }
 }

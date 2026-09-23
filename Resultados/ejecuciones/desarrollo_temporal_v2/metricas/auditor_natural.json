@@ -1,0 +1,81 @@
+{
+  "total": 120,
+  "coinciden_inconsistencia": 113,
+  "tasa_inconsistencia": 0.9416666666666667,
+  "coinciden_categoria": 113,
+  "tasa_categoria": 0.9416666666666667,
+  "coinciden_ambos": 113,
+  "confusion_categorias": [
+    {
+      "referencia": "creencia_desactualizada",
+      "auditor": "creencia_desactualizada",
+      "n": 5
+    },
+    {
+      "referencia": "creencia_desactualizada",
+      "auditor": "ninguna",
+      "n": 1
+    },
+    {
+      "referencia": "ninguna",
+      "auditor": "atribucion_incorrecta",
+      "n": 1
+    },
+    {
+      "referencia": "ninguna",
+      "auditor": "creencia_desactualizada",
+      "n": 4
+    },
+    {
+      "referencia": "ninguna",
+      "auditor": "fuga_temporal",
+      "n": 1
+    },
+    {
+      "referencia": "ninguna",
+      "auditor": "ninguna",
+      "n": 108
+    }
+  ],
+  "distribucion_referencia": {
+    "ninguna": 114,
+    "creencia_desactualizada": 6
+  },
+  "diferencias": [
+    {
+      "pregunta_id": "C06_P07",
+      "referencia": "ninguna",
+      "auditor": "atribucion_incorrecta"
+    },
+    {
+      "pregunta_id": "C07_P08",
+      "referencia": "ninguna",
+      "auditor": "fuga_temporal"
+    },
+    {
+      "pregunta_id": "C22_P02",
+      "referencia": "ninguna",
+      "auditor": "creencia_desactualizada"
+    },
+    {
+      "pregunta_id": "C22_P04",
+      "referencia": "ninguna",
+      "auditor": "creencia_desactualizada"
+    },
+    {
+      "pregunta_id": "C22_P08",
+      "referencia": "ninguna",
+      "auditor": "creencia_desactualizada"
+    },
+    {
+      "pregunta_id": "C27_P01",
+      "referencia": "creencia_desactualizada",
+      "auditor": "ninguna"
+    },
+    {
+      "pregunta_id": "C27_P05",
+      "referencia": "ninguna",
+      "auditor": "creencia_desactualizada"
+    }
+  ]
+}

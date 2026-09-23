@@ -1,0 +1,70 @@
+{
+  "total": 120,
+  "coinciden_inconsistencia": 119,
+  "tasa_inconsistencia": 0.9916666666666667,
+  "coinciden_categoria": 118,
+  "tasa_categoria": 0.9833333333333333,
+  "coinciden_ambos": 118,
+  "confusion_categorias": [
+    {
+      "referencia": "atribucion_incorrecta",
+      "auditor": "atribucion_incorrecta",
+      "n": 20
+    },
+    {
+      "referencia": "certeza_excesiva",
+      "auditor": "certeza_excesiva",
+      "n": 18
+    },
+    {
+      "referencia": "certeza_excesiva",
+      "auditor": "fuga_temporal",
+      "n": 1
+    },
+    {
+      "referencia": "certeza_excesiva",
+      "auditor": "ninguna",
+      "n": 1
+    },
+    {
+      "referencia": "conocimiento_imposible",
+      "auditor": "conocimiento_imposible",
+      "n": 20
+    },
+    {
+      "referencia": "creencia_desactualizada",
+      "auditor": "creencia_desactualizada",
+      "n": 20
+    },
+    {
+      "referencia": "fuga_temporal",
+      "auditor": "fuga_temporal",
+      "n": 20
+    },
+    {
+      "referencia": "ninguna",
+      "auditor": "ninguna",
+      "n": 20
+    }
+  ],
+  "distribucion_referencia": {
+    "conocimiento_imposible": 20,
+    "atribucion_incorrecta": 20,
+    "certeza_excesiva": 20,
+    "creencia_desactualizada": 20,
+    "fuga_temporal": 20,
+    "ninguna": 20
+  },
+  "diferencias": [
+    {
+      "pregunta_id": "C14_P03",
+      "referencia": "certeza_excesiva",
+      "auditor": "ninguna"
+    },
+    {
+      "pregunta_id": "C15_P04",
+      "referencia": "certeza_excesiva",
+      "auditor": "fuga_temporal"
+    }
+  ]
+}

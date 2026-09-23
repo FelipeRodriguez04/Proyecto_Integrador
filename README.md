@@ -55,8 +55,8 @@ Se mantienen tres bases independientes: `ChromaDB/MJ/`, `ChromaDB/YURI/` y
 `ChromaDB/CONNORS/`. Cada una recibe únicamente las memorias de ese personaje.
 Dentro de cada base, la colección temporal se identifica con una huella del corpus,
 embedding y distancia, conservando la colección histórica `memorias`. Cambiar el
-corpus requiere cargarlo de nuevo; cambiar solo el filtro temporal no requiere
-otra colección. El RAG abre la base del NPC consultado y aplica el filtro temporal.
+corpus requiere cargarlo de nuevo. El RAG abre la base del NPC consultado y aplica
+siempre el filtro temporal.
 
 ### 2. Preparar anotaciones y controladas cuando falten
 
@@ -89,7 +89,11 @@ python -m Agentes.auditar_respuestas --tipo controlada
 La auditoría natural lee `anotadas/respuestas_rag.jsonl`; la controlada lee
 `controladas/respuestas_controladas.jsonl`. El auditor recibe pregunta, respuesta,
 momento y la línea temporal completa del
-NPC. Solo las memorias adquiridas hasta ese momento son conocimiento disponible;
+NPC, separada por código en `memorias_disponibles` (`adquirido_en <= momento_narrativo`)
+y `memorias_futuras` (`adquirido_en > momento_narrativo`). Las adquiridas en el mismo
+momento se incluyen entre las disponibles. Se conservan todos los metadatos,
+incluidos los de creencias sustituidas, para evaluar su vigencia en ese momento.
+Solo las memorias adquiridas hasta ese momento son conocimiento disponible;
 las futuras permiten distinguir fuga temporal de conocimiento imposible. No recibe
 etiquetas humanas, categorías objetivo ni respuestas esperadas.
 
@@ -114,8 +118,8 @@ y desacuerdos. Mantiene separados los experimentos natural y controlado.
 
 ```text
 Resultados/ejecuciones/<ejecucion>/
-  ejecucion.json                    configuración, corpus, código y dependencias
-  manifiestos/                     entradas y prompts exactos de cada etapa
+  ejecucion.json                    configuración base, corpus, dependencias y entorno
+  manifiestos/                     configuración, código, entradas y prompts de cada etapa
   llamadas.jsonl                   modelo devuelto, uso, texto y motivo de parada
   raw/respuestas_rag.jsonl          salidas naturales sin etiquetas
   anotadas/respuestas_rag.jsonl     copia para revisión humana
@@ -128,11 +132,15 @@ Resultados/ejecuciones/<ejecucion>/
 ```
 
 Cada respuesta se guarda mediante reemplazo atómico del JSONL. Repetir una etapa
-omite IDs completados; un bloqueo evita escritores simultáneos. Cambiar la
-configuración, corpus o dependencias requiere otro nombre de ejecución. Cada etapa
-registra la versión de código y las huellas de sus entradas. Así una etapa futura
-puede cambiar sin reescribir la procedencia de etapas anteriores. Mantén las fuentes
-fijas mientras corre el proceso.
+omite IDs completados solo si su configuración, código y archivos de entrada
+coinciden con el manifiesto de esa etapa; un bloqueo evita escritores simultáneos.
+Cambiar el corpus, el entorno o la configuración base requiere otro nombre de
+ejecución. La versión del prompt del auditor se registra por etapa: cambiarla no
+modifica la generación anterior, pero tampoco permite mezclar auditorías de dos
+versiones en una misma etapa. Cada manifiesto guarda huellas del código y de sus
+entradas. Si se modifican las etiquetas anotadas tras auditar, cambia la huella
+de entrada y no se puede reanudar esa auditoría con su manifiesto anterior.
+Mantén las fuentes fijas mientras corre el proceso.
 
 El registro de llamadas puede contener intentos fallidos o repetidos tras una
 interrupción; los resultados no duplican IDs. Si el proceso muere entre recibir la
@@ -158,9 +166,4 @@ python -B -m unittest discover -s tests -v
 ```
 
 Las pruebas usan llamadas simuladas, sin consumir la API ni ejecutar el conjunto
-experimental de prueba. La revisión para incorporar a la tesis está en
-[`Documentacion/revision_metodologica.md`](Documentacion/revision_metodologica.md).
-El documento final no estaba disponible en esta carpeta.
-
-Referencias técnicas: [filtrado de Chroma](https://docs.trychroma.com/docs/querying-collections/metadata-filtering)
-y [Claude Haiku 4.5](https://platform.claude.com/docs/en/models/haiku-4-5/migration-guide).
+experimental de prueba.
