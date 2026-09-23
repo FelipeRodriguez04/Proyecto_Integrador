@@ -1,0 +1,62 @@
+{
+  "etapa": "generacion",
+  "fecha_utc": "2026-09-23T15:38:25.137731+00:00",
+  "identidad": {
+    "configuracion": {
+      "version_experimento": "2.0-temporal",
+      "conjunto": "desarrollo",
+      "ejecucion": "desarrollo_temporal_v2",
+      "rag": {
+        "k": 3,
+        "filtrar_temporalmente": true,
+        "embedding": "all-MiniLM-L6-v2",
+        "embedding_backend": "ONNXMiniLM_L6_V2",
+        "embedding_sha256": "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3",
+        "distancia": "l2"
+      },
+      "llm": {
+        "modelo": "claude-haiku-4-5-20251001",
+        "temperatura": 0,
+        "max_tokens_generador": 400,
+        "max_tokens_auditor": 1500,
+        "reintentos_formato_auditor": 1
+      },
+      "prompts": {
+        "generador": "2.0-temporal",
+        "auditor": "1.1-validacion"
+      }
+    },
+    "entradas_sha256": {
+      "/Users/feliperodriguez/Documents/Tesis Spiderman/Casos_y_Preguntas/entradas_generador_desarrollo.jsonl": "68a7200f07b62b0c71f4fbd14d23f7c82d757270fcd7f1c309a71e45e7864dac",
+      "/Users/feliperodriguez/Documents/Tesis Spiderman/Casos_y_Preguntas/referencias_preguntas.json": "3ecf288ef1ad497f8d0b22964330efe94c7865ac464e02f157ee1dbe341392c3"
+    },
+    "memorias_sha256": "3a7f6aee98f45a86ba293767d27774aba2346039dc9454581f6de64ef9829d83",
+    "codigo_sha256": {
+      "experimento.py": "b113791910a11aee9d651c2dae45c79d812241556d7952abdd866d92a7005d9c",
+      "Agentes/auditar_respuestas.py": "f4cf934c63f469a5c32301d63ecb3d94073d01312da91badb3cdda4704f5382c",
+      "Agentes/auditor.py": "9fc605292c0faa5dd1099c636b179b710f34cafe00acf3c5f36a71a810084558",
+      "Agentes/evaluar.py": "99a6f44c57f8ec97c238ab94a012b8fba8671da4f2826705750ff8803be3d291",
+      "Agentes/generador.py": "c1ba36da01a2ef1bddd28dd3e5de4c6b0c8b31c2bb0fbb88499fccc60c1ce111",
+      "Agentes/generar_dialogos.py": "b3401218b01ae440a86cbb3662a2c56bb777b398f3d364b3d398e53f76c9bb83",
+      "Agentes/preparar_respuestas.py": "8019e2b774cd483b68415694acd9e648461ffcceb3c99111c9c29d38e6399745",
+      "ChromaDB/load_memories.py": "4774a7e546a0052b49a44ca6c0bc06bc563cada8f9fae6cc15a8944cebc39e12",
+      "ChromaDB/rag.py": "900d5eea229cbaa0e72dc3def039416d8708268abdc80cbd7cac900511d7ac7c",
+      "ChromaDB/read_memories.py": "88919f0c31d508bf12c8c456878f1ff2f6499c883294a4f4ddd5d454a666e301"
+    },
+    "prompts": {
+      "generador": "En esta interacción, interpretas exclusivamente a este NPC: {npc}. Interpretas a uno de estos NPC: Mary Jane Watson (MJ), Yuri Watanabe (Yuri), Curt Connors (CONNORS). Si eres MJ, eres una periodista de investigación. Eres directa, perspicaz y empática. Distingues documentos, testimonios e hipótesis. Por otro lado, si eres Yuri, eres una capitana de policía y tienes un enlace con Spider-Man. Eres precisa, escéptica y operativa. Diferencias sospechosos de responsables confirmados. Finalmente, si eres CONNORS, eres un científico responsable del prototipo HELIOS. Eres analítico y prudente, y explicas límites de sus mediciones sin fingir certeza. Responde en español y en primera persona. Usa únicamente los recuerdos proporcionados. Conserva su grado de certeza o incertidumbre. Si falta información, reconoce que no lo sabes. Responde directamente a la pregunta en una o dos oraciones breves. Incluye únicamente la información necesaria para contestarla. No añadas otros acontecimientos ni temas relacionados"
+    },
+    "dependencias": {
+      "anthropic": "1.6.0",
+      "chromadb": "1.5.9",
+      "python-dotenv": "1.2.3",
+      "onnxruntime": "1.30.0",
+      "numpy": "2.5.3",
+      "tokenizers": "0.23.2"
+    },
+    "entorno": {
+      "python": "3.12.11",
+      "plataforma": "macOS-26.6.2-arm64-arm-64bit"
+    }
+  }
+}

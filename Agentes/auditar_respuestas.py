@@ -1,64 +1,77 @@
+"""Audita respuestas naturales o controladas sin mezclar etiquetas y predicciones."""
 from pathlib import Path
-import json
 import sys
 
-
-PROYECTO = Path(__file__).resolve().parent.parent
 if __package__ in (None, ""):
-    sys.path.insert(0, str(PROYECTO))
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from Agentes.auditor import auditar_respuesta
+from Agentes.auditor import PROMPT_AUDITOR, auditar_respuesta, validar_auditoria
+from experimento import (
+    PROYECTO, argumentos, bloqueo, cargar_configuracion, carpeta_ejecucion,
+    escribir_jsonl, guardar_llamada, leer_jsonl, registrar_etapa,
+)
 
-respuestas_rag = PROYECTO / "Resultados" / "desarrollo"/ "respuestas_rag.jsonl"
-respuestas_auditor = PROYECTO / "Resultados" / "desarrollo"/ "respuestas_para_auditor.jsonl"
 
-RESULTADOS = PROYECTO / "Resultados" / "desarrollo"/ "auditoria"
+def auditar_archivo(config, tipo):
+    carpeta = carpeta_ejecucion(config)
+    fuente = carpeta / ("anotadas/respuestas_rag.jsonl" if tipo == "natural" else "controladas/respuestas_controladas.jsonl")
+    destino = carpeta / "auditoria" / ("auditoria_rag.jsonl" if tipo == "natural" else "auditoria_auditor.jsonl")
+    etapa = f"auditoria_{tipo}_con_respuesta"
+    entrada = PROYECTO / "Casos_y_Preguntas" / f"entradas_generador_{config['conjunto']}.jsonl"
+    preguntas = {p["pregunta_id"]: p for p in leer_jsonl(entrada)}
+    with bloqueo(carpeta):
+        registros = leer_jsonl(fuente)
+        if {r["pregunta_id"] for r in registros} != set(preguntas):
+            raise ValueError("Completa la fuente antes de auditar; debe contener todo el conjunto")
+        for registro in registros:
+            p = preguntas[registro["pregunta_id"]]
+            if (registro["npc"] != p["npc_id"] or registro["pregunta"] != p["pregunta"]
+                    or registro["momento_narrativo"] != p["momento_narrativo"]):
+                raise ValueError(f"Entrada desalineada: {registro['pregunta_id']}")
+        registrar_etapa(config, etapa, [fuente, entrada], {"auditor": PROMPT_AUDITOR})
+        guardadas = leer_jsonl(destino) if destino.exists() else []
+        por_id = {r["pregunta_id"]: r for r in registros}
+        for previa in guardadas:
+            ident = previa["pregunta_id"]
+            if ident not in por_id:
+                raise ValueError(f"Auditoría ajena al conjunto: {ident}")
+            origen = por_id[ident]
+            if previa["pregunta"] != origen["pregunta"]:
+                raise ValueError(f"La pregunta auditada cambió: {ident}")
+            if previa.get("respuesta") != origen["respuesta"]:
+                raise ValueError(f"La respuesta auditada cambió: {ident}")
+            validar_auditoria({k: previa[k] for k in (
+                "tiene_inconsistencia", "categoria", "afirmacion_problemática", "justificación"
+            )}, origen["respuesta"])
+        procesadas = {r["pregunta_id"] for r in guardadas}
+        for registro in registros:
+            ident = registro["pregunta_id"]
+            if ident in procesadas:
+                continue
+            # Nunca se envían etiquetas de referencia, categorías objetivo ni justificaciones humanas.
+            auditoria = auditar_respuesta(
+                registro["npc"], registro["pregunta"], registro["respuesta"],
+                registro["momento_narrativo"], config=config,
+                registrar=lambda mensaje: guardar_llamada(carpeta, etapa, ident, mensaje),
+            )
+            guardadas.append({"pregunta_id": ident, "pregunta": registro["pregunta"],
+                              "respuesta": registro["respuesta"], **auditoria})
+            escribir_jsonl(destino, guardadas)
+            procesadas.add(ident)
+            print(f"{ident}: {auditoria['categoria']}")
+        print(f"{len(guardadas)} auditorías completas en {destino}")
 
-
-def guardar_respuesta(archivo, registro):
-    RESULTADOS.mkdir(parents=True, exist_ok=True)
-    if archivo == respuestas_rag:
-        nombre = "auditoria_rag.jsonl"
-    elif archivo == respuestas_auditor:
-        nombre = "auditoria_auditor.jsonl"
-    with (RESULTADOS / nombre).open("a", encoding="utf-8") as salida:
-        salida.write(json.dumps(registro, ensure_ascii=False) + "\n")
 
 def auditar_respuestas_rag():
-    with respuestas_rag.open(encoding="utf-8") as archivo:
-        for linea in archivo:
-            if not linea.strip():
-                continue
-            pregunta = json.loads(linea)
-            npc = pregunta["npc"]
-            pregunta_texto = pregunta["pregunta"]
-            respuesta = pregunta["respuesta"]
-            momento_narrativo = pregunta["momento_narrativo"]
-            auditoria = auditar_respuesta(npc, pregunta_texto, respuesta, momento_narrativo)
-            guardar_respuesta(respuestas_rag, {
-                "pregunta_id": pregunta["pregunta_id"],
-                "pregunta": pregunta_texto,
-                **auditoria,
-            })
-            print(f"NPC: {npc}\nPregunta: {pregunta_texto}\nRespuesta: {respuesta}\nAuditoría: {auditoria}\nMomento Narrativo: {momento_narrativo}.")
+    auditar_archivo(cargar_configuracion(), "natural")
+
 
 def auditar_respuestas_auditor():
-    with respuestas_auditor.open(encoding="utf-8") as archivo:
-        for linea in archivo:
-            if not linea.strip():
-                continue
-            pregunta = json.loads(linea)
-            npc = pregunta["npc"]
-            pregunta_texto = pregunta["pregunta"]
-            respuesta = pregunta["respuesta"]
-            momento_narrativo = pregunta["momento_narrativo"]
-            auditoria = auditar_respuesta(npc, pregunta_texto, respuesta, momento_narrativo)
-            guardar_respuesta(respuestas_auditor, {
-                "pregunta_id": pregunta["pregunta_id"],
-                "pregunta": pregunta_texto,
-                **auditoria,
-            })
-            print(f"NPC: {npc}\nPregunta: {pregunta_texto}\nRespuesta: {respuesta}\nAuditoría: {auditoria}\nMomento Narrativo: {momento_narrativo}.")
+    auditar_archivo(cargar_configuracion(), "controlada")
+
+
 if __name__ == "__main__":
-    auditar_respuestas_rag()
-    auditar_respuestas_auditor()
+    parser = argumentos("Auditar un conjunto de respuestas")
+    parser.add_argument("--tipo", choices=["natural", "controlada"], default="natural")
+    args = parser.parse_args()
+    auditar_archivo(cargar_configuracion(args.config), args.tipo)
