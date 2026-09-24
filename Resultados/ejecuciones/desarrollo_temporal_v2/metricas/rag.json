@@ -1,5 +1,5 @@
 {
-  "metrica": "Evidence Recall@3 (al menos una evidencia; Hit@3)",
+  "metrica": "Evidence Hit@3",
   "preguntas_procesadas": 120,
   "preguntas_esperadas": 120,
   "ejecucion_completa": true,

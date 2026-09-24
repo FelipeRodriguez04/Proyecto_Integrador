@@ -150,9 +150,10 @@ API y guardar su resultado, la reanudación puede repetir esa llamada y su costo
 
 `metricas/rag.json` se produce al completar o reanudar la generación. Cada fila raw
 conserva IDs, distancias, adquisición, evidencias de referencia y `evidence_hit`.
-Evidence Recall@3 usa la definición solicitada: preguntas con **al menos una**
-evidencia entre los tres recuerdos recuperados. Es binaria por pregunta, también
-llamada Hit@3, no el recall fraccional sobre todas sus evidencias.
+Evidence Hit@3 mide la proporción de preguntas evaluables con **al menos una**
+evidencia de referencia entre los tres recuerdos recuperados. Cada pregunta
+aporta un acierto o un fallo, independientemente de cuántas evidencias tenga.
+
 
 Las preguntas con evidencia directa vacía reciben `null`, se excluyen del
 denominador y se cuentan por separado. Con otro k cambia el nombre de la métrica.

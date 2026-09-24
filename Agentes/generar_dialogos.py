@@ -15,14 +15,14 @@ from experimento import (
 
 
 def evidencia_recuperada(ids, evidencias):
-    # Es la definición binaria solicitada por Ricardo (también llamada Hit@k).
+    # Evidence Hit@k: al menos una evidencia de referencia entre las recuperadas.
     return bool(set(ids) & set(evidencias)) if evidencias else None
 
 
 def resumen_evidencia(registros, k, total_esperado):
     evaluables = [r["evidence_hit"] for r in registros if r["evidence_hit"] is not None]
     return {
-        "metrica": f"Evidence Recall@{k} (al menos una evidencia; Hit@{k})",
+        "metrica": f"Evidence Hit@{k}",
         "preguntas_procesadas": len(registros), "preguntas_esperadas": total_esperado,
         "ejecucion_completa": len(registros) == total_esperado,
         "evaluables": len(evaluables), "sin_evidencia_directa": len(registros) - len(evaluables),
