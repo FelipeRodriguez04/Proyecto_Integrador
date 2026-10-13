@@ -3,6 +3,9 @@
 Recuperación, generación y auditoría para la historia de Spider-Man. La reparación
 todavía no está implementada ni se ejecuta en esta versión.
 
+La revisión de etiquetas, los criterios de referencia y los desacuerdos finales de
+desarrollo se documentan en [Fase 1: anotación y revisión](Documentacion/ANOTACION_Y_REVISION_DESARROLLO.md).
+
 ## Instalación
 
 Python 3.12 en macOS/Linux (el bloqueo de ejecuciones usa `fcntl`). Desde la raíz:
