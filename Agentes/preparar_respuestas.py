@@ -7,13 +7,13 @@ if __package__ in (None, ""):
 
 from experimento import (
     PROYECTO, argumentos, bloqueo, cargar_configuracion, carpeta_ejecucion,
-    escribir_jsonl, leer_jsonl, registrar_etapa, validar_etiqueta,
+    escribir_jsonl, leer_jsonl, registrar_etapa, validar_etiqueta, rutas_dataset,
 )
 
 
 def preparar(config, tipo, origen=None):
     carpeta = carpeta_ejecucion(config)
-    entrada_preguntas = PROYECTO / "Casos_y_Preguntas" / f"entradas_generador_{config['conjunto']}.jsonl"
+    entrada_preguntas, _ = rutas_dataset(config)
     preguntas = {p["pregunta_id"]: p for p in leer_jsonl(entrada_preguntas)}
     if tipo == "controladas" and origen is None:
         raise ValueError("Las controladas requieren --origen con respuestas redactadas y etiquetadas explícitamente")
@@ -40,15 +40,14 @@ def preparar(config, tipo, origen=None):
         for registro in registros:
             if tipo == "anotadas":
                 preparados.append({**registro, "tiene_inconsistencia": registro.get("tiene_inconsistencia"),
-                                   "categoria": registro.get("categoria")})
+                                   "categoria": registro.get("categoria"),
+                                   "evaluacion_abstencion": registro.get("evaluacion_abstencion"),
+                                   "justificacion_abstencion": registro.get("justificacion_abstencion")})
             else:
                 # No conserva recuerdos recuperados de una respuesta natural que luego fue editada.
                 campos = ("pregunta_id", "npc", "pregunta", "momento_narrativo", "respuesta",
                           "tiene_inconsistencia", "categoria")
-                preparados.append({**{k: registro[k] for k in campos},
-                                   "origen": "respuesta_controlada", "archivo_fuente": str(fuente.resolve()),
-                                   "revisor": registro.get("revisor"),
-                                   "justificacion_etiqueta": registro.get("justificacion_etiqueta")})
+                preparados.append({k: registro[k] for k in campos})
         escribir_jsonl(destino, preparados)
         print(f"Guardadas {len(preparados)} respuestas en {destino}")
 

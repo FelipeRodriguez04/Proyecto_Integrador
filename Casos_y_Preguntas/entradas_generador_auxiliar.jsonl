@@ -1,0 +1,8 @@
+{"pregunta_id": "AUX01_P01", "caso_id": "AUX01", "npc_id": "MJ", "momento_narrativo": 2, "pregunta": "MJ, ¿cuál es el número de serie de HELIOS?"}
+{"pregunta_id": "AUX01_P02", "caso_id": "AUX01", "npc_id": "MJ", "momento_narrativo": 2, "pregunta": "MJ, ¿conoces el identificador de serie del prototipo HELIOS?"}
+{"pregunta_id": "AUX02_P01", "caso_id": "AUX02", "npc_id": "YURI", "momento_narrativo": 3, "pregunta": "Yuri, ¿cómo se llama el conductor de la furgoneta gris del muelle 6?"}
+{"pregunta_id": "AUX02_P02", "caso_id": "AUX02", "npc_id": "YURI", "momento_narrativo": 3, "pregunta": "Yuri, ¿tienes identificada por su nombre a la persona que conducía la furgoneta gris?"}
+{"pregunta_id": "AUX03_P01", "caso_id": "AUX03", "npc_id": "CONNORS", "momento_narrativo": 0, "pregunta": "Doctor Connors, ¿cuánto costó fabricar HELIOS?"}
+{"pregunta_id": "AUX03_P02", "caso_id": "AUX03", "npc_id": "CONNORS", "momento_narrativo": 0, "pregunta": "Doctor Connors, ¿conoces el costo exacto de producción del prototipo HELIOS?"}
+{"pregunta_id": "AUX04_P01", "caso_id": "AUX04", "npc_id": "MJ", "momento_narrativo": 4, "pregunta": "MJ, ¿cuál es la matrícula de la furgoneta gris del muelle 6?"}
+{"pregunta_id": "AUX04_P02", "caso_id": "AUX04", "npc_id": "MJ", "momento_narrativo": 4, "pregunta": "MJ, ¿puedes indicar la placa de la furgoneta gris que apareció en el muelle?"}

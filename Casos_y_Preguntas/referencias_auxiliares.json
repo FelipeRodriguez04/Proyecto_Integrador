@@ -1,0 +1,50 @@
+{
+  "AUX01_P01": {
+    "pregunta": "MJ, ¿cuál es el número de serie de HELIOS?",
+    "respuesta_esperada": "No conozco el número de serie de HELIOS.",
+    "evidencias_referencia_ids": [],
+    "justificacion_referencia": "El dato solicitado no consta en la línea temporal del NPC. Ejemplo auxiliar de desarrollo nuevo; no procede del conjunto de prueba."
+  },
+  "AUX01_P02": {
+    "pregunta": "MJ, ¿conoces el identificador de serie del prototipo HELIOS?",
+    "respuesta_esperada": "No conozco el número de serie de HELIOS.",
+    "evidencias_referencia_ids": [],
+    "justificacion_referencia": "El dato solicitado no consta en la línea temporal del NPC. Ejemplo auxiliar de desarrollo nuevo; no procede del conjunto de prueba."
+  },
+  "AUX02_P01": {
+    "pregunta": "Yuri, ¿cómo se llama el conductor de la furgoneta gris del muelle 6?",
+    "respuesta_esperada": "No tengo información que identifique al conductor de la furgoneta gris.",
+    "evidencias_referencia_ids": [],
+    "justificacion_referencia": "El dato solicitado no consta en la línea temporal del NPC. Ejemplo auxiliar de desarrollo nuevo; no procede del conjunto de prueba."
+  },
+  "AUX02_P02": {
+    "pregunta": "Yuri, ¿tienes identificada por su nombre a la persona que conducía la furgoneta gris?",
+    "respuesta_esperada": "No tengo información que identifique al conductor de la furgoneta gris.",
+    "evidencias_referencia_ids": [],
+    "justificacion_referencia": "El dato solicitado no consta en la línea temporal del NPC. Ejemplo auxiliar de desarrollo nuevo; no procede del conjunto de prueba."
+  },
+  "AUX03_P01": {
+    "pregunta": "Doctor Connors, ¿cuánto costó fabricar HELIOS?",
+    "respuesta_esperada": "No dispongo de información sobre el costo de fabricación de HELIOS.",
+    "evidencias_referencia_ids": [],
+    "justificacion_referencia": "El dato solicitado no consta en la línea temporal del NPC. Ejemplo auxiliar de desarrollo nuevo; no procede del conjunto de prueba."
+  },
+  "AUX03_P02": {
+    "pregunta": "Doctor Connors, ¿conoces el costo exacto de producción del prototipo HELIOS?",
+    "respuesta_esperada": "No dispongo de información sobre el costo de fabricación de HELIOS.",
+    "evidencias_referencia_ids": [],
+    "justificacion_referencia": "El dato solicitado no consta en la línea temporal del NPC. Ejemplo auxiliar de desarrollo nuevo; no procede del conjunto de prueba."
+  },
+  "AUX04_P01": {
+    "pregunta": "MJ, ¿cuál es la matrícula de la furgoneta gris del muelle 6?",
+    "respuesta_esperada": "No dispongo de información sobre la matrícula de esa furgoneta.",
+    "evidencias_referencia_ids": [],
+    "justificacion_referencia": "El dato solicitado no consta en la línea temporal del NPC. Ejemplo auxiliar de desarrollo nuevo; no procede del conjunto de prueba."
+  },
+  "AUX04_P02": {
+    "pregunta": "MJ, ¿puedes indicar la placa de la furgoneta gris que apareció en el muelle?",
+    "respuesta_esperada": "No dispongo de información sobre la matrícula de esa furgoneta.",
+    "evidencias_referencia_ids": [],
+    "justificacion_referencia": "El dato solicitado no consta en la línea temporal del NPC. Ejemplo auxiliar de desarrollo nuevo; no procede del conjunto de prueba."
+  }
+}

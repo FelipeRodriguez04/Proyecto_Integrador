@@ -5,19 +5,19 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from Agentes.auditor import PROMPT_AUDITOR, auditar_respuesta, validar_auditoria
+from Agentes.auditor import PROMPT_AUDITOR, auditar_respuesta, validar_auditoria, extraer_auditoria
 from experimento import (
     PROYECTO, argumentos, bloqueo, cargar_configuracion, carpeta_ejecucion,
-    escribir_jsonl, guardar_llamada, leer_jsonl, registrar_etapa,
+    escribir_jsonl, guardar_llamada, leer_jsonl, registrar_etapa, rutas_dataset,
 )
 
 
 def auditar_archivo(config, tipo):
     carpeta = carpeta_ejecucion(config)
-    fuente = carpeta / ("anotadas/respuestas_rag.jsonl" if tipo == "natural" else "controladas/respuestas_controladas.jsonl")
+    fuente = carpeta / ("raw/respuestas_rag.jsonl" if tipo == "natural" else "controladas/respuestas_controladas.jsonl")
     destino = carpeta / "auditoria" / ("auditoria_rag.jsonl" if tipo == "natural" else "auditoria_auditor.jsonl")
     etapa = f"auditoria_{tipo}_con_respuesta"
-    entrada = PROYECTO / "Casos_y_Preguntas" / f"entradas_generador_{config['conjunto']}.jsonl"
+    entrada, _ = rutas_dataset(config)
     preguntas = {p["pregunta_id"]: p for p in leer_jsonl(entrada)}
     with bloqueo(carpeta):
         registros = leer_jsonl(fuente)
@@ -40,9 +40,8 @@ def auditar_archivo(config, tipo):
                 raise ValueError(f"La pregunta auditada cambió: {ident}")
             if previa.get("respuesta") != origen["respuesta"]:
                 raise ValueError(f"La respuesta auditada cambió: {ident}")
-            validar_auditoria({k: previa[k] for k in (
-                "tiene_inconsistencia", "categoria", "afirmacion_problemática", "justificación"
-            )}, origen["respuesta"])
+            validar_auditoria(extraer_auditoria(previa), origen["respuesta"],
+                             origen["npc"], origen["momento_narrativo"])
         procesadas = {r["pregunta_id"] for r in guardadas}
         for registro in registros:
             ident = registro["pregunta_id"]
@@ -55,6 +54,8 @@ def auditar_archivo(config, tipo):
                 registrar=lambda mensaje: guardar_llamada(carpeta, etapa, ident, mensaje),
             )
             guardadas.append({"pregunta_id": ident, "pregunta": registro["pregunta"],
+                              "caso_id": registro.get("caso_id", ident.rsplit("_P", 1)[0]),
+                              "npc": registro["npc"], "momento_narrativo": registro["momento_narrativo"],
                               "respuesta": registro["respuesta"], **auditoria})
             escribir_jsonl(destino, guardadas)
             procesadas.add(ident)

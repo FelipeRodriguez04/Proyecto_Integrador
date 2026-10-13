@@ -18,7 +18,7 @@ from ChromaDB.load_memories import main as cargar_memorias
 
 
 VALIDA = {"tiene_inconsistencia": False, "categoria": "ninguna",
-          "afirmacion_problemática": None, "justificación": "No hay error."}
+          "afirmacion_problemática": None, "justificación": "No hay error.", "afirmaciones": []}
 
 
 class PipelineTests(unittest.TestCase):
@@ -34,7 +34,10 @@ class PipelineTests(unittest.TestCase):
             with self.subTest(cambios=cambios), self.assertRaises(ValueError):
                 validar_auditoria({**VALIDA, **cambios}, "No lo sé.")
         error = {**VALIDA, "tiene_inconsistencia": True, "categoria": "fuga_temporal",
-                 "afirmacion_problemática": "Peter"}
+                 "afirmacion_problemática": "Peter", "afirmaciones": [{
+                     "fragmento": "Peter", "categorias": ["fuga_temporal"],
+                     "evidencias_ids": [], "justificación": "Ejemplo de esquema sin validar corpus",
+                 }]}
         validar_auditoria(error, "Peter es Spider-Man.")
         with self.assertRaises(ValueError):
             validar_auditoria(error, "No lo sé.")
@@ -47,7 +50,7 @@ class PipelineTests(unittest.TestCase):
         with patch("Agentes.auditor.anthropic.Anthropic", return_value=client):
             self.assertEqual(auditar_respuesta("YURI", "Q", "R", 12, self.config), VALIDA)
         self.assertEqual(client.messages.create.call_count, 2)
-        client.messages.create.side_effect = [mensaje("[]"), mensaje("[]")]
+        client.messages.create.side_effect = [mensaje("[]")] * (self.config["llm"]["reintentos_formato_auditor"] + 1)
         with patch("Agentes.auditor.anthropic.Anthropic", return_value=client), self.assertRaises(ValueError):
             auditar_respuesta("YURI", "Q", "R", 12, self.config)
 
@@ -84,7 +87,7 @@ class PipelineTests(unittest.TestCase):
             ])
             with patch.object(client.messages, "_post", return_value=mensaje) as enviar, \
                  patch("Agentes.generador.anthropic.Anthropic", return_value=client):
-                self.assertEqual(generar_respuesta("YURI", "Q", [], self.config), "No lo sé.")
+                self.assertEqual(generar_respuesta("YURI", "Q", [], 12, self.config), "No lo sé.")
                 self.assertEqual(enviar.call_args.kwargs["options"]["extra_json"], {"temperature": 0})
             mensaje.content[0].text = json.dumps(VALIDA)
             with patch.object(client.messages, "_post", return_value=mensaje) as enviar, \
@@ -94,14 +97,18 @@ class PipelineTests(unittest.TestCase):
 
     def test_filtro_antes_de_busqueda(self):
         coleccion = Mock()
-        coleccion.count.return_value = sum(r["npc_id"] == "YURI" for r in json.loads(experimento.MEMORIAS.read_text()))
-        coleccion.get.return_value = {"ids": ["M1", "M2"]}
-        coleccion.query.return_value = {"ids": [["M1"]], "documents": [["Texto"]],
-                                       "distances": [[0.1]], "metadatas": [[{"adquirido_en": 3}]]}
+        corpus = json.loads(experimento.MEMORIAS.read_text())
+        memoria = next(r for r in corpus if r["memoria_id"] == "YURI_M001")
+        coleccion.count.return_value = sum(r["npc_id"] == "YURI" for r in corpus)
+        coleccion.get.return_value = {"ids": ["YURI_M001", "YURI_M002"]}
+        coleccion.query.return_value = {"ids": [["YURI_M001"]], "documents": [[memoria["contenido"]]],
+                                       "distances": [[0.1]], "metadatas": [[{"adquirido_en": 0}]]}
         with patch("ChromaDB.rag._coleccion", return_value=coleccion) as abrir:
             resultado = recuperar_recuerdos("YURI", "Q", 3, config=self.config)
         self.assertEqual(abrir.call_args.args[0], str(experimento.PROYECTO / "ChromaDB" / "YURI"))
-        self.assertEqual(resultado[0]["memoria_id"], "M1")
+        self.assertEqual(resultado[0]["memoria_id"], "YURI_M001")
+        self.assertEqual(resultado[0]["procedencia"], memoria["procedencia"])
+        self.assertEqual(resultado[0]["certeza"], memoria["certeza"])
         where = {"$and": [{"npc_id": "YURI"}, {"adquirido_en": {"$lte": 3}}]}
         self.assertEqual(coleccion.query.call_args.kwargs["where"], where)
         self.assertEqual(coleccion.query.call_args.kwargs["n_results"], 2)
@@ -188,6 +195,10 @@ class PipelineTests(unittest.TestCase):
                 controladas = experimento.leer_jsonl(destino / "controladas/respuestas_controladas.jsonl")
                 self.assertEqual(len(controladas), 120)
                 self.assertNotIn("recuerdos_id", controladas[0])
+                self.assertEqual(set(controladas[0]), {
+                    "pregunta_id", "npc", "pregunta", "momento_narrativo", "respuesta",
+                    "tiene_inconsistencia", "categoria",
+                })
             with patch("Agentes.auditar_respuestas.carpeta_ejecucion", return_value=destino), \
                  patch("experimento.carpeta_ejecucion", return_value=destino), \
                  patch("Agentes.auditar_respuestas.auditar_respuesta", return_value=VALIDA) as auditar, \
@@ -195,10 +206,10 @@ class PipelineTests(unittest.TestCase):
                 auditar_archivo(self.config, "natural")
                 auditar_archivo(self.config, "natural")
                 self.assertEqual(auditar.call_count, 120)
-                self.assertEqual(auditar.call_args_list[0].args[2], "Respuesta cambiada en anotadas")
+                self.assertEqual(auditar.call_args_list[0].args[2], "No lo sé.")
                 self.assertNotIn("tiene_inconsistencia", auditar.call_args_list[0].kwargs)
                 salidas = experimento.leer_jsonl(destino / "auditoria/auditoria_rag.jsonl")
-                self.assertEqual(salidas[0]["respuesta"], "Respuesta cambiada en anotadas")
+                self.assertEqual(salidas[0]["respuesta"], "No lo sé.")
                 self.assertTrue(all("entrada_sha256" not in r for r in salidas))
 
     def test_nueva_version_auditor_reutiliza_ejecucion_sin_cambiar_otras_etapas(self):

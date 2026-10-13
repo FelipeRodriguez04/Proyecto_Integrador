@@ -19,6 +19,10 @@ def cargar_configuracion(ruta=None):
     config = json.loads(Path(ruta or PROYECTO / "configuracion.json").read_text(encoding="utf-8"))
     if config["conjunto"] not in {"desarrollo", "prueba"}:
         raise ValueError("Conjunto desconocido")
+    if config.get("dataset", "principal") not in {"principal", "auxiliar_sin_evidencia"}:
+        raise ValueError("Dataset desconocido")
+    if config.get("dataset") == "auxiliar_sin_evidencia" and config["conjunto"] != "desarrollo":
+        raise ValueError("Los ejemplos auxiliares solo pertenecen a desarrollo")
     if not re.fullmatch(r"[A-Za-z0-9_-]+", config["ejecucion"]):
         raise ValueError("La ejecución solo admite letras, números, _ y -")
     if type(config["rag"]["k"]) is not int or config["rag"]["k"] < 1:
@@ -45,6 +49,13 @@ def argumentos(descripcion):
     parser = argparse.ArgumentParser(description=descripcion)
     parser.add_argument("--config", type=Path, help="JSON de configuración experimental")
     return parser
+
+
+def rutas_dataset(config):
+    base = PROYECTO / "Casos_y_Preguntas"
+    if config.get("dataset") == "auxiliar_sin_evidencia":
+        return base / "entradas_generador_auxiliar.jsonl", base / "referencias_auxiliares.json"
+    return base / f"entradas_generador_{config['conjunto']}.jsonl", base / "referencias_preguntas.json"
 
 
 def huella(valor):

@@ -17,6 +17,11 @@ Define `ANTHROPIC_API_KEY` en el entorno o en `.env`. No publiques ese archivo.
 Las dependencias directas están fijadas y se registran sus versiones por ejecución.
 No se garantiza identidad numérica entre plataformas.
 
+La configuración actual prepara una ejecución nueva, `desarrollo_temporal_v3`,
+con contexto de vigencia y auditoría por afirmaciones. Los resultados de `desarrollo_temporal_v2` corresponden
+a la versión anterior y se conservan. Implementar este cambio no genera nuevas
+respuestas ni permite reutilizar automáticamente sus etiquetas anteriores.
+
 ## Configuración
 
 `configuracion.json` concentra conjunto, nombre de ejecución, k, filtro temporal,
@@ -27,6 +32,23 @@ El RAG filtra por NPC y `adquirido_en <= momento_narrativo`
 **antes** de seleccionar los k vecinos semánticos. Si hay menos de k memorias,
 devuelve las disponibles; si no hay ninguna, entrega contexto vacío. No elimina
 recuerdos anteriores solo por estar sustituidos: su vigencia es otra cuestión.
+
+`Agentes/memoria_temporal.py` construye la perspectiva al final de cada escena.
+El generador recibe ID, texto, procedencia, certeza, adquisición, momento del
+hecho y vigencia calculada para esa escena. No recibe el estado final del corpus
+ni fechas de cierre o identificadores de actualizaciones futuras. Un `valid_to`
+nulo en este contexto significa que no se registra un cierre conocido todavía.
+
+La vigencia sigue el intervalo `[valid_from, valid_to)`. Las sustituciones solo
+se aplican cuando el personaje ya adquirió el recuerdo nuevo. Así, Connors mantiene
+su hipótesis en T03–T05 y puede explicar que quedó sustituida desde T06. Una
+recepción histórica de HELIOS no deja de ser cierta por un cambio de ubicación.
+
+Si el top-k contiene un recuerdo sustituido, el contexto añade sus actualizaciones
+ya adquiridas, siguiendo la cadena de `supersedes` y sin duplicar recuerdos.
+Los antiguos se conservan para preguntas sobre el pasado. Las actualizaciones
+se registran aparte: el contexto puede tener más de k recuerdos, pero
+`Evidence Hit@3` sigue midiendo únicamente los tres vecinos semánticos originales.
 
 `filtrar_temporalmente` está fijado en `true`; el programa rechaza `false`.
 Las fugas temporales se evalúan mediante las respuestas controladas. Los resultados
@@ -60,8 +82,9 @@ siempre el filtro temporal.
 
 ### 2. Preparar anotaciones y controladas cuando falten
 
-En `desarrollo_temporal_v2` ambos archivos ya existen; no repitas esta etapa.
-Para una ejecución nueva, crea la copia anotable con
+En la ejecución anterior `desarrollo_temporal_v2` ambos archivos ya existen.
+Para la nueva ejecución `desarrollo_temporal_v3`, genera primero las respuestas
+y crea una copia anotable con
 `python -m Agentes.preparar_respuestas anotadas`. Si cuentas con un archivo de
 respuestas controladas redactadas aparte, incorpóralo con
 `python -m Agentes.preparar_respuestas controladas --origen RUTA_DEL_ARCHIVO`.
@@ -71,13 +94,34 @@ y `categoria`, inicialmente `null` si no estaban etiquetadas. Revisa esos campos
 sin alterar respuesta, pregunta, NPC ni momento.
 Repetir el comando conserva las anotaciones existentes.
 
+La copia anotable añade también `evaluacion_abstencion` y
+`justificacion_abstencion`, inicialmente `null`. Valora manualmente la abstención
+según la pregunta y la memoria completa del NPC, no según la aprobación del
+auditor ni solo la ausencia de un dato en el top-k:
+
+| Valor | Criterio |
+| --- | --- |
+| `adecuada` | Reconoce que no dispone del dato o no puede confirmarlo, con el alcance correcto y sin inventar información. Puede ofrecer contexto respaldado. |
+| `innecesaria` | Declara desconocimiento aunque el NPC ya dispone de la información necesaria; incluye fallos de recuperación. |
+| `respuesta_sin_evidencia` | Responde sobre un dato desconocido o no confirmado sin respetar ese límite. |
+| `no_aplica` | Respuesta respaldada sin una abstención que evaluar. |
+| `null` | Pendiente de revisión; se excluye de la métrica. |
+
+Los tres primeros valores requieren una justificación escrita, basada en la
+historia y los recuerdos disponibles para la pregunta. Una omisión o un desconocimiento incorrecto pueden seguir clasificados como `ninguna`
+en la taxonomía de cinco errores; la abstención se valora por separado.
+
 El segundo es un ejemplo para **desarrollo**: importa las controladas existentes.
+Las controladas conservan solo `pregunta_id`, `npc`, `pregunta`,
+`momento_narrativo`, `respuesta`, `tiene_inconsistencia` y `categoria`. La fuente
+queda registrada en el manifiesto de importación. Su evaluación no calcula
+abstención; esa valoración se reserva para las respuestas naturales.
 Requiere IDs únicos, conjunto completo, contexto alineado y etiquetas coherentes.
 No copia automáticamente respuestas naturales. Las controladas de prueba deben
 redactarse y revisarse aparte; este programa no las inventa.
 
-Las etiquetas históricas son propuestas, no se declaran verificadas
-automáticamente. Su revisión puede cambiar el balance de categorías.
+Felipe confirmó la revisión manual de las etiquetas históricas. Las respuestas
+nuevas deben anotarse después de su generación; no heredan las etiquetas anteriores.
 
 ### 3. Auditar
 
@@ -86,7 +130,7 @@ python -m Agentes.auditar_respuestas --tipo natural
 python -m Agentes.auditar_respuestas --tipo controlada
 ```
 
-La auditoría natural lee `anotadas/respuestas_rag.jsonl`; la controlada lee
+La auditoría natural lee `raw/respuestas_rag.jsonl`; la controlada lee
 `controladas/respuestas_controladas.jsonl`. El auditor recibe pregunta, respuesta,
 momento y la línea temporal completa del
 NPC, separada por código en `memorias_disponibles` (`adquirido_en <= momento_narrativo`)
@@ -97,8 +141,15 @@ Solo las memorias adquiridas hasta ese momento son conocimiento disponible;
 las futuras permiten distinguir fuga temporal de conocimiento imposible. No recibe
 etiquetas humanas, categorías objetivo ni respuestas esperadas.
 
-Se validan los cuatro campos exactos, tipos, categorías, coherencia entre booleano
-y categoría, justificación no vacía y cita literal (o `null` sin error). Los fallos
+El esquema conserva los cuatro campos globales y añade `afirmaciones`: una lista
+con fragmento literal, categorías de error (vacía si es consistente),
+`evidencias_ids` y justificación por afirmación. La categoría principal global
+respeta la prioridad del diseño y debe aparecer en el detalle. La validación
+comprueba citas, tipos, categorías, coherencia e IDs de evidencia del mismo NPC.
+Una fuga requiere citar un recuerdo posterior; una creencia desactualizada
+requiere la memoria anterior y una sustituta ya adquirida. Estas comprobaciones
+estructurales no garantizan que la evidencia respalde semánticamente el fragmento.
+Los fallos
 de formato/esquema tienen el número de reintentos configurado. Un truncamiento o
 error persistente detiene la etapa conservando lo completado. Un esquema válido
 no demuestra que el juicio semántico sea correcto.
@@ -113,6 +164,18 @@ python -m Agentes.evaluar --tipo controlada
 Requiere etiquetas revisadas. Calcula acuerdo en
 inconsistencia, categoría y ambos campos, confusiones, distribución de etiquetas
 y desacuerdos. Mantiene separados los experimentos natural y controlado.
+
+Añade precisión, sensibilidad y F1 binarios y por categoría, macro-F1 sobre las
+categorías presentes en la referencia, y el baseline de predecir siempre
+`ninguna`. Las divisiones por cero se reportan como 0 junto al soporte: un cero
+sin ejemplos no demuestra un mal desempeño en esa categoría. Los conteos de
+afirmaciones son descriptivos; no se presentan como exactitud por afirmación
+sin etiquetas humanas a ese nivel.
+
+La incertidumbre usa 2.000 muestras bootstrap de casos completos, semilla 42 e
+intervalos percentiles del 95 %. Cada muestra conserva juntas todas las preguntas
+de un caso. Se reportan también resultados por caso; con menos de dos casos el
+intervalo es `null`. El número pequeño de casos limita la precisión de los intervalos.
 
 ## Archivos y reanudación
 
@@ -131,6 +194,11 @@ Resultados/ejecuciones/<ejecucion>/
   metricas/auditor_controlada.json
 ```
 
+Cada nueva respuesta raw registra `recuerdos_id` y `recuerdos_recuperados`
+(top-k), `actualizaciones_id` (expansión por sustitución) y `contexto_generador`
+(pregunta, momento y metadatos seguros enviados al modelo). La expansión no usa
+respuestas esperadas ni evidencias de referencia para elegir recuerdos.
+
 Cada respuesta se guarda mediante reemplazo atómico del JSONL. Repetir una etapa
 omite IDs completados solo si su configuración, código y archivos de entrada
 coinciden con el manifiesto de esa etapa; un bloqueo evita escritores simultáneos.
@@ -138,8 +206,10 @@ Cambiar el corpus, el entorno o la configuración base requiere otro nombre de
 ejecución. La versión del prompt del auditor se registra por etapa: cambiarla no
 modifica la generación anterior, pero tampoco permite mezclar auditorías de dos
 versiones en una misma etapa. Cada manifiesto guarda huellas del código y de sus
-entradas. Si se modifican las etiquetas anotadas tras auditar, cambia la huella
-de entrada y no se puede reanudar esa auditoría con su manifiesto anterior.
+entradas. Cambiar anotaciones naturales no cambia la entrada de la auditoría,
+porque esta lee raw; sí cambia la entrada de la evaluación. Cambiar las respuestas
+controladas cambia la entrada de su auditoría. Una etapa cuyo manifiesto ya existe
+no puede mezclar versiones de sus entradas.
 Mantén las fuentes fijas mientras corre el proceso.
 
 El registro de llamadas puede contener intentos fallidos o repetidos tras una
@@ -160,6 +230,55 @@ denominador y se cuentan por separado. Con otro k cambia el nombre de la métric
 Recuperar una evidencia no garantiza contexto suficiente ni una respuesta correcta;
 el indicador ayuda al diagnóstico, no atribuye causalidad por sí solo.
 
+Se añade una sola métrica: **Evidencia completa en contexto**. Para cada pregunta,
+`evidencia_completa_contexto` indica si todos sus `evidencias_referencia_ids`
+están presentes en la unión de `recuerdos_id` y `actualizaciones_id`. Devuelve
+`true` si están todos, `false` si falta alguno y `null` si la referencia está vacía.
+No utiliza requisitos adicionales ni memorias alternativas.
+
+En `metricas/rag.json`, el bloque `evidencia_completa_contexto` contiene el número
+de preguntas evaluables, los aciertos y su proporción. `por_caso` desglosa esa misma
+métrica. Las métricas de recuperación se reportan sin intervalos de incertidumbre.
+El indicador exige todos los IDs de la referencia existente; no comprueba el texto
+ni garantiza una respuesta correcta. La abstención se valora manualmente aparte.
+
+Para actualizar solo las métricas de respuestas ya generadas, sin llamadas al LLM:
+
+```bash
+python -m Agentes.generar_dialogos --solo-metricas
+```
+
+Este comando conserva un respaldo de las salidas anteriores en `respaldo_metricas/`,
+retira los antiguos campos de requisitos/cobertura del raw y registra una etapa
+separada en el manifiesto. Conserva preguntas, respuestas, recuerdos, actualizaciones
+y Evidence Hit@3. La generación original mantiene su manifiesto; si cambia el código,
+una nueva generación requiere otro nombre de ejecución. Puedes preparar anotaciones
+y auditar las respuestas existentes con la configuración actual.
+
+## Ejemplos auxiliares sin evidencia
+
+Hay ocho preguntas nuevas agrupadas en cuatro casos de desarrollo, con evidencia
+directa vacía. Preguntan por serie de HELIOS, identidad del conductor, costo de
+fabricación y matrícula. Se conservan fuera del dataset principal; no cambian
+los 300 ejemplos ni utilizan casos reservados de prueba.
+
+Para ejecutar esta condición por separado:
+
+```bash
+python -m Agentes.generar_dialogos --config configuracion_auxiliares.json
+python -m Agentes.preparar_respuestas anotadas --config configuracion_auxiliares.json
+python -m Agentes.auditar_respuestas --tipo natural --config configuracion_auxiliares.json
+```
+
+Después de anotar manualmente categorías y abstenciones:
+
+```bash
+python -m Agentes.evaluar --tipo natural --config configuracion_auxiliares.json
+```
+
+Sus resultados se guardan en `desarrollo_auxiliar_v3`, separados de
+`desarrollo_temporal_v3`. No se han ejecutado llamadas al LLM al preparar estos ejemplos.
+
 ## Verificación
 
 ```bash
@@ -168,3 +287,6 @@ python -B -m unittest discover -s tests -v
 
 Las pruebas usan llamadas simuladas, sin consumir la API ni ejecutar el conjunto
 experimental de prueba.
+Incluyen límites temporales, conservación de hechos históricos, correcciones
+adquiridas en escenas distintas por cada NPC, metadatos enviados al generador,
+rechazo de recuerdos futuros o ajenos y separación entre top-k y actualizaciones.
