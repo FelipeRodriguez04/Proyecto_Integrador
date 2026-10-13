@@ -63,14 +63,6 @@ def auditar_archivo(config, tipo):
         print(f"{len(guardadas)} auditorías completas en {destino}")
 
 
-def auditar_respuestas_rag():
-    auditar_archivo(cargar_configuracion(), "natural")
-
-
-def auditar_respuestas_auditor():
-    auditar_archivo(cargar_configuracion(), "controlada")
-
-
 if __name__ == "__main__":
     parser = argumentos("Auditar un conjunto de respuestas")
     parser.add_argument("--tipo", choices=["natural", "controlada"], default="natural")

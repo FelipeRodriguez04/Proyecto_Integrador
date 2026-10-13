@@ -8,7 +8,7 @@ if __package__ in (None, ""):
 
 import json
 from Agentes.auditor import validar_auditoria, extraer_auditoria
-from Agentes.metricas import caso_de, deteccion, intervalos_por_caso, resumen_abstencion
+from Agentes.metricas import caso_de, deteccion, resumen_abstencion
 from experimento import (
     argumentos, bloqueo, cargar_configuracion, carpeta_ejecucion, escribir_json,
     leer_jsonl, registrar_etapa, validar_etiqueta,
@@ -69,9 +69,6 @@ def comparar(referencias, auditorias, evaluar_abstencion=True):
         "baseline_siempre_ninguna": sum(r["categoria"] == "ninguna" for r in referencias) / n,
         "por_caso": [{"caso_id": c, "preguntas": sum(r["caso_id"] == c for r in registros),
                       **calcular([r for r in registros if r["caso_id"] == c])} for c in grupos],
-        "incertidumbre": intervalos_por_caso(registros, calcular, (
-            "exactitud_categoria", "exactitud_binaria", "precision", "sensibilidad", "f1", "macro_f1"
-        )),
         "detalle_afirmaciones": {
             "respuestas_con_detalle": sum("afirmaciones" in p for p in auditorias),
             "total_afirmaciones": len(afirmaciones),
@@ -82,11 +79,6 @@ def comparar(referencias, auditorias, evaluar_abstencion=True):
     }
     if evaluar_abstencion:
         resumen["abstencion"] = resumen_abstencion(referencias)
-        def tasa_abstencion(rs):
-            clases = [r.get("evaluacion_abstencion") for r in rs]
-            evaluables = sum(c in ("adecuada", "innecesaria", "respuesta_sin_evidencia") for c in clases)
-            return {"tasa_adecuada": clases.count("adecuada") / evaluables if evaluables else None}
-        resumen["incertidumbre_abstencion"] = intervalos_por_caso(referencias, tasa_abstencion, ("tasa_adecuada",))
     return resumen
 
 

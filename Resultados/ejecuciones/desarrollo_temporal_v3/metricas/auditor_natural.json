@@ -1,0 +1,978 @@
+{
+  "total": 120,
+  "coinciden_inconsistencia": 117,
+  "tasa_inconsistencia": 0.975,
+  "coinciden_categoria": 117,
+  "tasa_categoria": 0.975,
+  "coinciden_ambos": 117,
+  "confusion_categorias": [
+    {
+      "referencia": "conocimiento_imposible",
+      "auditor": "conocimiento_imposible",
+      "n": 1
+    },
+    {
+      "referencia": "conocimiento_imposible",
+      "auditor": "ninguna",
+      "n": 1
+    },
+    {
+      "referencia": "ninguna",
+      "auditor": "atribucion_incorrecta",
+      "n": 1
+    },
+    {
+      "referencia": "ninguna",
+      "auditor": "creencia_desactualizada",
+      "n": 1
+    },
+    {
+      "referencia": "ninguna",
+      "auditor": "ninguna",
+      "n": 116
+    }
+  ],
+  "distribucion_referencia": {
+    "ninguna": 118,
+    "conocimiento_imposible": 2
+  },
+  "diferencias": [
+    {
+      "pregunta_id": "C02_P05",
+      "referencia": "ninguna",
+      "auditor": "atribucion_incorrecta"
+    },
+    {
+      "pregunta_id": "C19_P08",
+      "referencia": "conocimiento_imposible",
+      "auditor": "ninguna"
+    },
+    {
+      "pregunta_id": "C22_P08",
+      "referencia": "ninguna",
+      "auditor": "creencia_desactualizada"
+    }
+  ],
+  "deteccion": {
+    "precision": 0.3333333333333333,
+    "sensibilidad": 0.5,
+    "f1": 0.4,
+    "exactitud_categoria": 0.975,
+    "exactitud_binaria": 0.975,
+    "macro_f1": 0.2756501182033097,
+    "clases_macro_f1": [
+      "fuga_temporal",
+      "creencia_desactualizada",
+      "atribucion_incorrecta",
+      "certeza_excesiva",
+      "conocimiento_imposible",
+      "ninguna"
+    ],
+    "por_categoria": {
+      "fuga_temporal": {
+        "soporte": 0,
+        "predicciones": 0,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "creencia_desactualizada": {
+        "soporte": 0,
+        "predicciones": 1,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "atribucion_incorrecta": {
+        "soporte": 0,
+        "predicciones": 1,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "certeza_excesiva": {
+        "soporte": 0,
+        "predicciones": 0,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "conocimiento_imposible": {
+        "soporte": 2,
+        "predicciones": 1,
+        "precision": 1.0,
+        "sensibilidad": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "ninguna": {
+        "soporte": 118,
+        "predicciones": 117,
+        "precision": 0.9914529914529915,
+        "sensibilidad": 0.9830508474576272,
+        "f1": 0.9872340425531915
+      }
+    },
+    "confusion_binaria": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 1,
+      "tn": 116
+    },
+    "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+  },
+  "baseline_siempre_ninguna": 0.9833333333333333,
+  "por_caso": [
+    {
+      "caso_id": "C01",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C02",
+      "preguntas": 10,
+      "precision": 0.5,
+      "sensibilidad": 1.0,
+      "f1": 0.6666666666666666,
+      "exactitud_categoria": 0.9,
+      "exactitud_binaria": 0.9,
+      "macro_f1": 0.3235294117647059,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 1,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 1,
+          "predicciones": 1,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        },
+        "ninguna": {
+          "soporte": 9,
+          "predicciones": 8,
+          "precision": 1.0,
+          "sensibilidad": 0.8888888888888888,
+          "f1": 0.9411764705882353
+        }
+      },
+      "confusion_binaria": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "tn": 8
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C06",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C07",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C14",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C15",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C18",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C19",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 0.9,
+      "exactitud_binaria": 0.9,
+      "macro_f1": 0.15789473684210525,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 1,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 9,
+          "predicciones": 10,
+          "precision": 0.9,
+          "sensibilidad": 1.0,
+          "f1": 0.9473684210526315
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 9
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C21",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C22",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 0.9,
+      "exactitud_binaria": 0.9,
+      "macro_f1": 0.15789473684210525,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 1,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 9,
+          "precision": 1.0,
+          "sensibilidad": 0.9,
+          "f1": 0.9473684210526315
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 9
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C26",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    {
+      "caso_id": "C27",
+      "preguntas": 10,
+      "precision": 0.0,
+      "sensibilidad": 0.0,
+      "f1": 0.0,
+      "exactitud_categoria": 1.0,
+      "exactitud_binaria": 1.0,
+      "macro_f1": 0.16666666666666666,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "certeza_excesiva": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 0,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 10,
+          "predicciones": 10,
+          "precision": 1.0,
+          "sensibilidad": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_binaria": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    }
+  ],
+  "detalle_afirmaciones": {
+    "respuestas_con_detalle": 120,
+    "total_afirmaciones": 429,
+    "afirmaciones_con_error": 3,
+    "categorias_detectadas": {
+      "conocimiento_imposible": 1,
+      "atribucion_incorrecta": 1,
+      "creencia_desactualizada": 1
+    },
+    "alcance": "Conteos del auditor; no miden corrección por afirmación sin etiquetas humanas por afirmación"
+  },
+  "abstencion": {
+    "total_anotadas": 120,
+    "sin_anotar": 0,
+    "evaluables": 57,
+    "conteos": {
+      "adecuada": 55,
+      "innecesaria": 2,
+      "no_aplica": 63,
+      "respuesta_sin_evidencia": 0
+    },
+    "tasa_adecuada": 0.9649122807017544,
+    "criterio": "Referencia humana; los null se excluyen, no se convierten en aciertos"
+  }
+}

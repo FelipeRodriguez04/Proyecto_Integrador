@@ -1,4 +1,6 @@
 import json
+import re
+from copy import deepcopy
 from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
@@ -84,6 +86,34 @@ deducir una coartada de otra persona. No conviertas 'no conozco su coartada' en 
 afirmación de que esa persona es culpable. Una declaración incorrecta de
 desconocimiento tampoco es fuga temporal: no anticipa información futura.
 
+Aplica además estos criterios al significado de la respuesta completa:
+- Certeza: 'probable', 'sospecho', 'podría' y 'provisional' no equivalen por sí
+  solos a confirmado. No conviertas una hipótesis respaldada en certeza excesiva
+  solo por usar 'probable'. Comprueba si el NPC afirma que está demostrado,
+  garantiza el resultado o elimina explícitamente una incertidumbre disponible.
+  Una aclaración provisional no justifica detalles nuevos sin respaldo.
+- Historia: 'un testigo lo acusó' afirma que hubo una acusación, no que el acusado
+  sea culpable. Ese hecho puede recordarse aunque la acusación haya sido descartada.
+  Para creencia desactualizada debes identificar una afirmación que siga aceptando
+  como actual el contenido sustituido. Omitir la corrección no basta por sí solo;
+  tampoco marcar el testimonio como no verificado implica aceptarlo como verdadero.
+- Procedencia: una entrega física, una revisión de documentos y una conversación
+  por radio son medios distintos. No justifiques que todas las interacciones fueron
+  por radio citando una entrega física. Distingue, sin embargo, 'exclusivamente
+  técnicas' (tema de las interacciones) de 'exclusivamente por radio' (canal):
+  evalúa qué exclusividad expresa realmente la frase, sin añadir una que no dice.
+- Respaldo: permite paráfrasis e inferencias directamente sustentadas por los
+  recuerdos; no uses conocimiento técnico externo para completar detalles.
+  Una hipótesis genérica no respalda cualquier subsistema, parámetro o medición
+  concretos que el NPC añada. Un engaño confirmado tampoco demuestra la intención
+  de un testigo particular. Expresar un detalle como 'probablemente' no basta para
+  respaldarlo: comprueba qué memoria permite inferir ese detalle específico.
+  Distingue anular una señal de identificar o neutralizar su emisor. Si la respuesta
+  exige un paso adicional como requisito, comprueba que esté respaldado; no los
+  consideres equivalentes automáticamente. No marques un detalle como imposible
+  solo por no aparecer literalmente: explica qué información nueva introduce y
+  por qué no se desprende de ninguna memoria del personaje.
+
 Devuelve exclusivamente un objeto JSON válido, sin Markdown, con estos cinco campos:
 - "tiene_inconsistencia": booleano.
 - "categoria": uno de los códigos anteriores, o "ninguna".
@@ -110,6 +140,73 @@ categoria debe ser "ninguna". Esto no garantiza que la respuesta sea completa.
 def extraer_auditoria(registro):
     campos = (*CAMPOS_BASE, "afirmaciones") if "afirmaciones" in registro else CAMPOS_BASE
     return {k: registro[k] for k in campos}
+
+
+def restaurar_citas_literales(auditoria, respuesta):
+    """Recupera citas exactas tras cambios solo de mayúsculas o énfasis con *.
+
+    No acepta paráfrasis ni cambios de palabras. La llamada original del modelo
+    permanece en llamadas.jsonl; la salida guardada usa fragmentos de la respuesta.
+    """
+    def normalizar(texto):
+        letras, posiciones = [], []
+        for posicion, letra in enumerate(texto):
+            if letra == "*":
+                continue
+            for caracter in letra.casefold():
+                letras.append(caracter)
+                posiciones.append(posicion)
+        return "".join(letras), posiciones
+
+    texto, posiciones = normalizar(respuesta)
+    def literal(cita):
+        if not isinstance(cita, str) or not cita.strip() or cita in respuesta:
+            return cita
+        buscada, _ = normalizar(cita)
+        inicio = texto.find(buscada) if buscada else -1
+        if inicio < 0 or texto.find(buscada, inicio + 1) >= 0:
+            return cita
+        comienzo = posiciones[inicio]
+        if re.search(r"\bno\s+$", respuesta[:comienzo], re.IGNORECASE):
+            return cita
+        return respuesta[comienzo:posiciones[inicio + len(buscada) - 1] + 1]
+
+    if not isinstance(auditoria, dict):
+        return auditoria
+    ajustada = deepcopy(auditoria)
+    if "afirmacion_problemática" in ajustada:
+        ajustada["afirmacion_problemática"] = literal(ajustada["afirmacion_problemática"])
+    if isinstance(ajustada.get("afirmaciones"), list):
+        for afirmacion in ajustada["afirmaciones"]:
+            if isinstance(afirmacion, dict) and "fragmento" in afirmacion:
+                afirmacion["fragmento"] = literal(afirmacion["fragmento"])
+    return ajustada
+
+
+def completar_evidencias_sustitucion(auditoria, npc, momento_narrativo, memorias):
+    """Añade antecedentes explícitos de una sustituta citada, ya adquiridos.
+
+    Solo completa IDs mediante supersedes; no cambia categorías ni busca
+    evidencia por parecido textual. La salida original se conserva en el log.
+    """
+    if not isinstance(auditoria, dict) or not isinstance(auditoria.get("afirmaciones"), list):
+        return auditoria
+    disponibles = {m["memoria_id"]: m for m in memorias
+                   if m["npc_id"] == npc and m["adquirido_en"] <= momento_narrativo}
+    ajustada = deepcopy(auditoria)
+    for afirmacion in ajustada["afirmaciones"]:
+        if not isinstance(afirmacion, dict) or not isinstance(afirmacion.get("categorias"), list):
+            continue
+        ids = afirmacion.get("evidencias_ids")
+        if "creencia_desactualizada" not in afirmacion["categorias"] or not isinstance(ids, list) or any(not isinstance(i, str) for i in ids):
+            continue
+        for ident in list(ids):
+            sustituta = disponibles.get(ident)
+            if sustituta is not None:
+                for anterior in sustituta["supersedes"]:
+                    if anterior in disponibles and anterior not in ids:
+                        ids.append(anterior)
+    return ajustada
 
 
 def validar_auditoria(auditoria, respuesta, npc=None, momento_narrativo=None,
@@ -176,7 +273,9 @@ def validar_auditoria(auditoria, respuesta, npc=None, momento_narrativo=None,
     if auditoria["categoria"] != principal:
         raise ValueError("La categoría global no coincide con la prioridad de las afirmaciones")
     if principal != "ninguna" and not any(
-        a["fragmento"] == fragmento and principal in a["categorias"] for a in afirmaciones
+        principal in a["categorias"] and (
+            a["fragmento"] in fragmento or fragmento in a["fragmento"]
+        ) for a in afirmaciones
     ):
         raise ValueError("El fragmento global debe corresponder al error principal")
     return auditoria
@@ -218,6 +317,8 @@ def auditar_respuesta(npc, pregunta, respuesta, momento_narrativo, config=None, 
             texto = "\n".join(lineas[1:-1])
         try:
             auditoria = json.loads(texto)
+            auditoria = restaurar_citas_literales(auditoria, respuesta)
+            auditoria = completar_evidencias_sustitucion(auditoria, npc, momento_narrativo, recuerdos)
             return validar_auditoria(auditoria, respuesta, npc, momento_narrativo, recuerdos)
         except ValueError as error:
             if intento == reintentos:

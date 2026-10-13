@@ -1,6 +1,5 @@
-"""Métricas descriptivas y bootstrap que mantiene juntas las preguntas de un caso."""
-from collections import Counter, defaultdict
-import random
+"""Métricas descriptivas de detección, recuperación y abstención."""
+from collections import Counter
 from statistics import mean
 
 CATEGORIAS = ("fuga_temporal", "creencia_desactualizada", "atribucion_incorrecta",
@@ -36,7 +35,7 @@ def deteccion(pares, clases_macro=None):
             "precision": dividir(aciertos, predicciones), "sensibilidad": dividir(aciertos, soporte),
             "f1": dividir(2 * aciertos, soporte + predicciones),
         }
-    clases_macro = clases_macro or [c for c in CATEGORIAS if categorias[c]["soporte"]]
+    clases_macro = list(CATEGORIAS) if clases_macro is None else clases_macro
     return {
         "precision": dividir(tp, tp + fp), "sensibilidad": dividir(tp, tp + fn),
         "f1": dividir(2 * tp, 2 * tp + fp + fn),
@@ -47,36 +46,6 @@ def deteccion(pares, clases_macro=None):
         "confusion_binaria": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
         "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones",
     }
-
-
-def intervalos_por_caso(registros, calcular, campos, repeticiones=2000, semilla=42):
-    grupos = defaultdict(list)
-    for registro in registros:
-        grupos[caso_de(registro)].append(registro)
-    salida = {"unidad": "caso", "casos": len(grupos), "nivel": 0.95,
-              "metodo": "bootstrap_percentil_por_casos", "semilla": semilla,
-              "repeticiones": repeticiones, "intervalos": {c: None for c in campos}}
-    if len(grupos) < 2:
-        salida["motivo"] = "Se requieren al menos dos casos para estimar incertidumbre entre casos"
-        return salida
-    rng = random.Random(semilla)
-    bloques = list(grupos.values())
-    valores = {c: [] for c in campos}
-    for _ in range(repeticiones):
-        muestra = [r for bloque in rng.choices(bloques, k=len(bloques)) for r in bloque]
-        metricas = calcular(muestra)
-        for campo in campos:
-            if metricas[campo] is not None:
-                valores[campo].append(float(metricas[campo]))
-    for campo, datos in valores.items():
-        if datos:
-            datos.sort()
-            salida["intervalos"][campo] = {
-                "inferior": datos[int((len(datos) - 1) * 0.025)],
-                "superior": datos[int((len(datos) - 1) * 0.975)],
-                "repeticiones_validas": len(datos),
-            }
-    return salida
 
 
 def evidencia_completa(ids, referencias):

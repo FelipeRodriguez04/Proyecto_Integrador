@@ -146,9 +146,19 @@ con fragmento literal, categorías de error (vacía si es consistente),
 `evidencias_ids` y justificación por afirmación. La categoría principal global
 respeta la prioridad del diseño y debe aparecer en el detalle. La validación
 comprueba citas, tipos, categorías, coherencia e IDs de evidencia del mismo NPC.
+La cita global puede contener la cita de una afirmación con el error principal,
+o estar contenida en ella; ambas deben aparecer literalmente en la respuesta.
 Una fuga requiere citar un recuerdo posterior; una creencia desactualizada
-requiere la memoria anterior y una sustituta ya adquirida. Estas comprobaciones
+requiere la memoria anterior y una sustituta ya adquirida.
+Cuando una afirmación desactualizada cita solo la sustituta, se añaden los IDs de
+sus antecedentes explícitos en `supersedes`, siempre que ya estén adquiridos por
+el mismo NPC. No se cambian categorías ni se infieren relaciones nuevas. La salida
+original del modelo permanece en el registro de llamadas. Estas comprobaciones
 estructurales no garantizan que la evidencia respalde semánticamente el fragmento.
+Si el modelo cambia únicamente mayúsculas o los asteriscos de énfasis de una cita,
+se recupera el fragmento literal de la respuesta original antes de validarlo,
+siempre que la coincidencia normalizada sea única. No se sustituyen palabras ni
+se aceptan paráfrasis. La salida original del modelo permanece en `llamadas.jsonl`.
 Los fallos
 de formato/esquema tienen el número de reintentos configurado. Un truncamiento o
 error persistente detiene la etapa conservando lo completado. Un esquema válido
@@ -166,16 +176,24 @@ inconsistencia, categoría y ambos campos, confusiones, distribución de etiquet
 y desacuerdos. Mantiene separados los experimentos natural y controlado.
 
 Añade precisión, sensibilidad y F1 binarios y por categoría, macro-F1 sobre las
-categorías presentes en la referencia, y el baseline de predecir siempre
+seis clases definidas (las cinco categorías de error y `ninguna`), y el baseline de predecir siempre
 `ninguna`. Las divisiones por cero se reportan como 0 junto al soporte: un cero
 sin ejemplos no demuestra un mal desempeño en esa categoría. Los conteos de
 afirmaciones son descriptivos; no se presentan como exactitud por afirmación
 sin etiquetas humanas a ese nivel.
 
-La incertidumbre usa 2.000 muestras bootstrap de casos completos, semilla 42 e
-intervalos percentiles del 95 %. Cada muestra conserva juntas todas las preguntas
-de un caso. Se reportan también resultados por caso; con menos de dos casos el
-intervalo es `null`. El número pequeño de casos limita la precisión de los intervalos.
+El auditor `2.1-criterios` distingue hipótesis de certezas, hechos históricos de
+creencias actuales y detalles añadidos de inferencias respaldadas. La auditoría
+natural anterior de v3 y sus manifiestos se conservan en
+`auditoria/anteriores/auditor_2_0/`. Para comparar las instrucciones nuevas, vuelve
+a auditar las mismas respuestas de desarrollo; no hace falta regenerarlas ni
+cambiar sus etiquetas. Los resultados anteriores no se reutilizan como predicciones
+del nuevo auditor. Los casos de prueba siguen reservados.
+
+Para esta entrega se reportan métricas descriptivas generales y por caso, sin
+intervalos de confianza ni bootstrap. La abstención de las respuestas naturales
+también se resume sin intervalos. Las diez preguntas de un caso comparten
+información; no se interpretan como diez casos independientes.
 
 ## Archivos y reanudación
 

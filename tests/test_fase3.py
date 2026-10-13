@@ -7,9 +7,9 @@ import unittest
 from unittest.mock import Mock, patch
 
 import experimento
-from Agentes.auditor import validar_auditoria, auditar_respuesta, PROMPT_AUDITOR
+from Agentes.auditor import validar_auditoria, auditar_respuesta, PROMPT_AUDITOR, restaurar_citas_literales, completar_evidencias_sustitucion
 from Agentes.auditar_respuestas import auditar_archivo
-from Agentes.metricas import evidencia_completa, resumen_recuperacion, deteccion, intervalos_por_caso, resumen_abstencion
+from Agentes.metricas import evidencia_completa, resumen_recuperacion, deteccion, resumen_abstencion
 from Agentes.generar_dialogos import recalcular_metricas
 from Agentes.evaluar import comparar
 from Agentes.preparar_respuestas import preparar
@@ -31,6 +31,43 @@ class Fase3Tests(unittest.TestCase):
         self.config = experimento.cargar_configuracion()
         self.corpus = json.loads(experimento.MEMORIAS.read_text())
 
+    def test_restaurar_citas_solo_corrige_formato_sin_cambiar_diagnostico(self):
+        respuesta = 'Es *posible* que baste. Mientras tanto, sospecho una sobrecarga.'
+        original = resultado(afirmaciones=[
+            afirmacion('Es posible que baste.', [], ['CONNORS_M007']),
+            afirmacion('Sospecho una sobrecarga.', [], ['CONNORS_M006']),
+        ])
+        copia = copy.deepcopy(original)
+        ajustada = restaurar_citas_literales(original, respuesta)
+        validar_auditoria(ajustada, respuesta, 'CONNORS', 3, self.corpus)
+        self.assertEqual(original, copia)
+        self.assertEqual(ajustada['afirmaciones'][0]['fragmento'], 'Es *posible* que baste.')
+        self.assertEqual(ajustada['afirmaciones'][1]['fragmento'], 'sospecho una sobrecarga.')
+        for antes, despues in zip(original['afirmaciones'], ajustada['afirmaciones']):
+            self.assertEqual({k: v for k, v in antes.items() if k != 'fragmento'},
+                             {k: v for k, v in despues.items() if k != 'fragmento'})
+
+    def test_restaurar_citas_no_acepta_parafrasis_negaciones_ni_evidencia_invalida(self):
+        respuesta = 'No puedo confirmarlo. Es *posible* que baste.'
+        for cita in ('Puedo confirmarlo.', 'Es seguro que baste.'):
+            r = resultado(afirmaciones=[afirmacion(cita, [], [])])
+            with self.subTest(cita=cita), self.assertRaises(ValueError):
+                validar_auditoria(restaurar_citas_literales(r, respuesta), respuesta)
+        r = resultado(afirmaciones=[afirmacion('Es posible que baste.', [], ['CONNORS_M010'])])
+        with self.assertRaises(ValueError):
+            validar_auditoria(restaurar_citas_literales(r, respuesta), respuesta, 'CONNORS', 3, self.corpus)
+
+    def test_api_restauracion_evitar_reintento_por_formato(self):
+        respuesta = 'Es *posible* que baste.'
+        r = resultado(afirmaciones=[afirmacion('Es posible que baste.', [], ['CONNORS_M007'])])
+        client = Mock()
+        client.messages.create.return_value = SimpleNamespace(stop_reason='end_turn', content=[
+            SimpleNamespace(type='text', text=json.dumps(r))])
+        with patch('Agentes.auditor.anthropic.Anthropic', return_value=client):
+            salida = auditar_respuesta('CONNORS', '¿Basta?', respuesta, 3, self.config)
+        self.assertEqual(salida['afirmaciones'][0]['fragmento'], respuesta)
+        self.assertEqual(client.messages.create.call_count, 1)
+
     def test_conserva_varios_errores_y_afirmaciones_correctas(self):
         respuesta = 'El diagnóstico es definitivo. Vi a Beck dar órdenes. La telemetría está incompleta.'
         r = resultado('fuga_temporal', 'Vi a Beck dar órdenes.', [
@@ -49,6 +86,26 @@ class Fase3Tests(unittest.TestCase):
         r = resultado('ninguna', None, [afirmacion('Definitivo', ['certeza_excesiva'], ['CONNORS_M006'])])
         with self.assertRaises(ValueError):
             validar_auditoria(r, 'Definitivo')
+
+    def test_fragmento_global_admite_frase_completa_o_subfragmento_del_mismo_error(self):
+        respuesta = 'Sí, la causa está demostrada: una sobrecarga interna provoca la anomalía.'
+        r = resultado('certeza_excesiva', respuesta, [
+            afirmacion('la causa está demostrada', ['certeza_excesiva'], ['CONNORS_M005', 'CONNORS_M006']),
+            afirmacion('una sobrecarga interna provoca la anomalía', ['certeza_excesiva'], ['CONNORS_M006']),
+        ])
+        self.assertEqual(validar_auditoria(r, respuesta, 'CONNORS', 3, self.corpus), r)
+        r['afirmaciones'] = [afirmacion(respuesta, ['certeza_excesiva'], ['CONNORS_M006'])]
+        r['afirmacion_problemática'] = 'la causa está demostrada'
+        self.assertEqual(validar_auditoria(r, respuesta, 'CONNORS', 3, self.corpus), r)
+
+    def test_fragmento_global_no_puede_corresponder_a_otra_afirmacion(self):
+        respuesta = 'El diagnóstico es definitivo. La telemetría está incompleta.'
+        r = resultado('certeza_excesiva', 'La telemetría está incompleta.', [
+            afirmacion('El diagnóstico es definitivo.', ['certeza_excesiva'], ['CONNORS_M006']),
+            afirmacion('La telemetría está incompleta.', [], ['CONNORS_M005']),
+        ])
+        with self.assertRaisesRegex(ValueError, 'fragmento global'):
+            validar_auditoria(r, respuesta, 'CONNORS', 3, self.corpus)
 
     def test_legacy_solo_se_admite_explicitamente(self):
         viejo = {k: v for k, v in resultado().items() if k != 'afirmaciones'}
@@ -77,6 +134,31 @@ class Fase3Tests(unittest.TestCase):
         r['afirmaciones'][0]['evidencias_ids'] = ['CONNORS_M011']
         with self.assertRaises(ValueError):
             validar_auditoria(r, 'Basta el interruptor', 'CONNORS', 6, self.corpus)
+
+    def test_completa_antecedente_explicito_sin_cambiar_el_diagnostico(self):
+        r = resultado('creencia_desactualizada', 'Basta el interruptor', [
+            afirmacion('Basta el interruptor', ['creencia_desactualizada'], ['CONNORS_M011'])])
+        original = copy.deepcopy(r)
+        ajustada = completar_evidencias_sustitucion(r, 'CONNORS', 6, self.corpus)
+        validar_auditoria(ajustada, 'Basta el interruptor', 'CONNORS', 6, self.corpus)
+        self.assertEqual(r, original)
+        self.assertEqual(ajustada['afirmaciones'][0]['evidencias_ids'], ['CONNORS_M011', 'CONNORS_M007'])
+        self.assertEqual(ajustada['categoria'], r['categoria'])
+        self.assertEqual(ajustada['afirmaciones'][0]['justificación'], r['afirmaciones'][0]['justificación'])
+        self.assertEqual(completar_evidencias_sustitucion(ajustada, 'CONNORS', 6, self.corpus), ajustada)
+
+    def test_no_completa_sustitucion_futura_ajena_ni_no_documentada(self):
+        for npc, momento, ident in [('CONNORS', 5, 'CONNORS_M011'),
+                                    ('MJ', 6, 'CONNORS_M011'),
+                                    ('CONNORS', 6, 'CONNORS_M009'),
+                                    ('CONNORS', 6, 'CONNORS_M007')]:
+            r = resultado('creencia_desactualizada', 'Basta el interruptor', [
+                afirmacion('Basta el interruptor', ['creencia_desactualizada'], [ident])])
+            ajustada = completar_evidencias_sustitucion(r, npc, momento, self.corpus)
+            with self.subTest(npc=npc, momento=momento, ident=ident):
+                self.assertEqual(ajustada, r)
+                with self.assertRaises(ValueError):
+                    validar_auditoria(ajustada, 'Basta el interruptor', npc, momento, self.corpus)
 
     def test_reintenta_diagnostico_con_evidencia_temporal_invalida(self):
         incorrecto = resultado('fuga_temporal', 'Sé la hora', [afirmacion('Sé la hora', ['fuga_temporal'], ['YURI_M008'])])
@@ -160,22 +242,12 @@ class Fase3Tests(unittest.TestCase):
         self.assertEqual(m['f1'], 0.5)
         self.assertEqual(m['por_categoria']['certeza_excesiva']['f1'], 1)
 
-    def test_bootstrap_resamplea_casos_enteros_y_es_reproducible(self):
-        rows = [{'caso_id': c, 'valor': v} for c, v in [('A', 0), ('B', 1)] for _ in range(10)]
-        tamanos = []
-        def calcular(rs):
-            tamanos.append(len(rs))
-            for c in ('A', 'B'):
-                self.assertEqual(sum(r['caso_id'] == c for r in rs) % 10, 0)
-            return {'media': sum(r['valor'] for r in rs) / len(rs)}
-        primero = intervalos_por_caso(rows, calcular, ('media',), repeticiones=100)
-        segundo = intervalos_por_caso(rows, calcular, ('media',), repeticiones=100)
-        self.assertEqual(primero, segundo)
-        self.assertEqual(set(tamanos), {20})
-        self.assertEqual(primero['casos'], 2)
-        self.assertEqual(primero['intervalos']['media']['inferior'], 0)
-        self.assertEqual(primero['intervalos']['media']['superior'], 1)
-        self.assertIsNone(intervalos_por_caso(rows[:10], calcular, ('media',))['intervalos']['media'])
+    def test_macro_f1_conserva_seis_clases_aunque_no_haya_errores(self):
+        m = deteccion([('ninguna', 'ninguna')])
+        self.assertEqual(len(m['clases_macro_f1']), 6)
+        self.assertEqual(m['macro_f1'], 1 / 6)
+        m = deteccion([('ninguna', 'ninguna')], ['ninguna'])
+        self.assertEqual(m['macro_f1'], 1)
 
     def test_abstencion_sin_etiquetas_no_se_declara_correcta(self):
         self.assertIsNone(resumen_abstencion([{}, {}])['tasa_adecuada'])
@@ -194,7 +266,10 @@ class Fase3Tests(unittest.TestCase):
         pred = {'pregunta_id': 'C01_P01', 'pregunta': 'Q', 'respuesta': 'No lo sé', **resultado()}
         resumen = comparar([ref], [pred])
         self.assertEqual(resumen['deteccion']['exactitud_categoria'], 1)
-        self.assertEqual(resumen['incertidumbre']['casos'], 1)
+        self.assertNotIn('incertidumbre', resumen)
+        self.assertNotIn('incertidumbre_abstencion', resumen)
+        self.assertEqual(resumen['por_caso'][0]['caso_id'], 'C01')
+        self.assertEqual(resumen['por_caso'][0]['preguntas'], 1)
         controlada = comparar([ref], [pred], evaluar_abstencion=False)
         self.assertNotIn('abstencion', controlada)
         self.assertNotIn('incertidumbre_abstencion', controlada)
@@ -230,7 +305,7 @@ class Fase3Tests(unittest.TestCase):
             anotadas = experimento.leer_jsonl(carpeta / 'anotadas/respuestas_rag.jsonl')
             self.assertTrue(all(r['categoria'] is None and r['evaluacion_abstencion'] is None for r in anotadas))
 
-    def test_incertidumbre_no_permite_separar_artificialmente_preguntas_del_caso(self):
+    def test_caso_no_permite_separar_artificialmente_preguntas(self):
         from Agentes.metricas import caso_de
         with self.assertRaises(ValueError):
             caso_de({'pregunta_id': 'C01_P03', 'caso_id': 'OTRO'})

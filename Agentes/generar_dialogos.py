@@ -96,13 +96,6 @@ def generar_dialogos(config):
         print(json.dumps(resumen, ensure_ascii=False, indent=2))
 
 
-def generar_dialogos_desarollo():
-    config = cargar_configuracion()
-    if config["conjunto"] != "desarrollo":
-        raise ValueError("Esta función es solo para desarrollo; usa generar_dialogos(config)")
-    generar_dialogos(config)
-
-
 def recalcular_metricas(config):
     """Actualiza solo métricas de una ejecución completa, sin llamar al modelo.
 

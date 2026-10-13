@@ -19,6 +19,6 @@
   },
   "prompts": {
     "generador": "2.1-vigencia",
-    "auditor": "2.0-afirmaciones"
+    "auditor": "2.1-criterios"
   }
 }

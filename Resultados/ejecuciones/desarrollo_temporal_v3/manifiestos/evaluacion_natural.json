@@ -1,0 +1,63 @@
+{
+  "etapa": "evaluacion_natural",
+  "fecha_utc": "2026-10-13T22:28:32.465978+00:00",
+  "identidad": {
+    "configuracion": {
+      "version_experimento": "2.2-evaluacion",
+      "conjunto": "desarrollo",
+      "ejecucion": "desarrollo_temporal_v3",
+      "rag": {
+        "k": 3,
+        "filtrar_temporalmente": true,
+        "embedding": "all-MiniLM-L6-v2",
+        "embedding_backend": "ONNXMiniLM_L6_V2",
+        "embedding_sha256": "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3",
+        "distancia": "l2"
+      },
+      "llm": {
+        "modelo": "claude-haiku-4-5-20251001",
+        "temperatura": 0,
+        "max_tokens_generador": 400,
+        "max_tokens_auditor": 3000,
+        "reintentos_formato_auditor": 2
+      },
+      "prompts": {
+        "generador": "2.1-vigencia",
+        "auditor": "2.1-criterios"
+      }
+    },
+    "entradas_sha256": {
+      "/Users/feliperodriguez/Documents/Tesis Spiderman/Resultados/ejecuciones/desarrollo_temporal_v3/anotadas/respuestas_rag.jsonl": "edeb278a0aa278b12f7a05c6bcffc3de986e237733004829e4a76d189073b866",
+      "/Users/feliperodriguez/Documents/Tesis Spiderman/Resultados/ejecuciones/desarrollo_temporal_v3/auditoria/auditoria_rag.jsonl": "ab8acc11f5387fa5223490c2b3a1bfa93d16a664e4339e5946fff1eef7207879",
+      "/Users/feliperodriguez/Documents/Tesis Spiderman/Resultados/ejecuciones/desarrollo_temporal_v3/raw/respuestas_rag.jsonl": "cd55a551623182c90e6dd2d169dc8bb2ea1c911494b9e6bd42e1c197947705b6"
+    },
+    "memorias_sha256": "3a7f6aee98f45a86ba293767d27774aba2346039dc9454581f6de64ef9829d83",
+    "codigo_sha256": {
+      "experimento.py": "1a84e08b5d809c1a6904045acf41b6d977c1a9f1ae48bbd3a6f6b63caa274c9c",
+      "Agentes/auditar_respuestas.py": "8c59eec491ed4da79d7652943559c43c97ad81ec70e85904e96a6767100ed58b",
+      "Agentes/auditor.py": "1a07ec689d809b35e9ec74bd02d6e9167e42a1686bbda024981ef3b0b77f3e79",
+      "Agentes/evaluar.py": "957646cb7c4e7705b9a8e58bf2de88aac0528958e1fca562fc3a98a6e620d343",
+      "Agentes/generador.py": "a784b8c9d74c92d32260ac72f3eeda86d56fab472fa95119738436a578a6bba3",
+      "Agentes/generar_dialogos.py": "2dbd0c19e7ec8295e160632591df98d51402911b01e9aafecfbab316a222336c",
+      "Agentes/memoria_temporal.py": "6fb2ca7a0de43bf06596c55b4f39fe49b34011f4afbbf73854ca29f7375f81cf",
+      "Agentes/metricas.py": "c3cca3b738d06e902f3e9fc556b773ce83b734d5cb490779ad57f62774c65664",
+      "Agentes/preparar_respuestas.py": "45ee1c0ea5a70e44738985c458f44d5c91efa1cc8318433028eb856d77044cb5",
+      "ChromaDB/load_memories.py": "4774a7e546a0052b49a44ca6c0bc06bc563cada8f9fae6cc15a8944cebc39e12",
+      "ChromaDB/rag.py": "ce8bb443239b8da4b407ff572483e3e37e20c9aab415c3df6a3ce512f736902d",
+      "ChromaDB/read_memories.py": "88919f0c31d508bf12c8c456878f1ff2f6499c883294a4f4ddd5d454a666e301"
+    },
+    "prompts": {},
+    "dependencias": {
+      "anthropic": "1.6.0",
+      "chromadb": "1.5.9",
+      "python-dotenv": "1.2.3",
+      "onnxruntime": "1.30.0",
+      "numpy": "2.5.3",
+      "tokenizers": "0.23.2"
+    },
+    "entorno": {
+      "python": "3.12.11",
+      "plataforma": "macOS-26.6.2-arm64-arm-64bit"
+    }
+  }
+}
