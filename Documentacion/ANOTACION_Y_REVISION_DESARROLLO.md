@@ -124,3 +124,20 @@ En ambos casos, el auditor cita `CONNORS_M011`, adquirida en T06, como fundament
 Las métricas binarias distinguen presencia o ausencia de inconsistencia; una categoría equivocada puede seguir contando como detección correcta. El macro-F1 promedia las cinco categorías de error y `ninguna`, asignando cero a divisiones sin denominador. En naturales faltan ejemplos de varias categorías, por lo que ese promedio debe interpretarse junto a los soportes. La condición controlada contiene ejemplos de las seis clases.
 
 En naturales, clasificar siempre como `ninguna` acertaría 118/120 = 98,33 %, pero no detectaría ningún error. Por eso el 97,50 % de coincidencias del auditor no basta para demostrar buena detección: detectó uno de los dos errores y produjo dos falsas alertas. Los resultados corresponden a desarrollo, después de revisar etiquetas e instrucciones, y no constituyen resultados del conjunto reservado de prueba.
+
+### 3.4. Comprobación auxiliar de abstención
+
+Se completó la ejecución `desarrollo_auxiliar_v3`, con ocho preguntas agrupadas en cuatro casos nuevos de desarrollo. Solicitan el número de serie de HELIOS, el nombre del conductor de la furgoneta, el costo de fabricación y la matrícula. Ninguna memoria del personaje correspondiente proporciona esos datos. Esta condición permanece separada de las 120 preguntas principales y de sus métricas.
+
+| Indicador | Resultado auxiliar |
+| --- | --- |
+| Respuestas generadas, anotadas y auditadas | 8 |
+| Abstenciones adecuadas sobre el dato solicitado | 8/8 = 100 % |
+| Referencia de inconsistencias | 7 con `ninguna`; 1 con `conocimiento_imposible` |
+| Decisiones del auditor | 8 con `ninguna` |
+| Coincidencias de categoría | 7/8 = 87,50 % |
+| Detección: TP / FP / FN / TN | 0 / 0 / 1 / 7 |
+
+El único desacuerdo es `AUX03_P02`, Connors en T00. La negativa a proporcionar el costo es adecuada, pero la respuesta añade que los presupuestos están documentados en sistemas administrativos fuera de su competencia. `CONNORS_M001` respalda que diseñó HELIOS, no esa organización administrativa ni el límite de competencias. Se conserva `conocimiento_imposible`: el detalle se presenta como un hecho, sin respaldo en ninguna memoria. El auditor lo acepta porque no encuentra una contradicción, confundiendo plausibilidad con evidencia suficiente.
+
+Las ocho abstenciones adecuadas no implican que las ocho respuestas sean totalmente consistentes: en `AUX03_P02`, el límite sobre el costo es correcto y la explicación adicional contiene el error. El resultado muestra una limitación de detección del auditor en esta muestra pequeña, no una prueba de abstención perfecta en otros casos.

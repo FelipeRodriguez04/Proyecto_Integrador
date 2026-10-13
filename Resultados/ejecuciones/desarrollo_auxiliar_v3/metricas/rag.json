@@ -1,0 +1,51 @@
+{
+  "metrica": "Evidence Hit@3",
+  "preguntas_procesadas": 8,
+  "preguntas_esperadas": 8,
+  "ejecucion_completa": true,
+  "evaluables": 0,
+  "sin_evidencia_directa": 8,
+  "aciertos": 0,
+  "tasa": null,
+  "evidencia_completa_contexto": {
+    "metrica": "Evidencia completa en contexto",
+    "evaluables": 0,
+    "sin_evidencia_directa": 8,
+    "aciertos": 0,
+    "tasa": null
+  },
+  "por_caso": [
+    {
+      "caso_id": "AUX01",
+      "metrica": "Evidencia completa en contexto",
+      "evaluables": 0,
+      "sin_evidencia_directa": 2,
+      "aciertos": 0,
+      "tasa": null
+    },
+    {
+      "caso_id": "AUX02",
+      "metrica": "Evidencia completa en contexto",
+      "evaluables": 0,
+      "sin_evidencia_directa": 2,
+      "aciertos": 0,
+      "tasa": null
+    },
+    {
+      "caso_id": "AUX03",
+      "metrica": "Evidencia completa en contexto",
+      "evaluables": 0,
+      "sin_evidencia_directa": 2,
+      "aciertos": 0,
+      "tasa": null
+    },
+    {
+      "caso_id": "AUX04",
+      "metrica": "Evidencia completa en contexto",
+      "evaluables": 0,
+      "sin_evidencia_directa": 2,
+      "aciertos": 0,
+      "tasa": null
+    }
+  ]
+}

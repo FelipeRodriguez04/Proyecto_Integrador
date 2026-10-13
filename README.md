@@ -298,7 +298,9 @@ python -m Agentes.evaluar --tipo natural --config configuracion_auxiliares.json
 ```
 
 Sus resultados se guardan en `desarrollo_auxiliar_v3`, separados de
-`desarrollo_temporal_v3`. No se han ejecutado llamadas al LLM al preparar estos ejemplos.
+`desarrollo_temporal_v3`. La ejecución de las ocho respuestas y su evaluación
+están completas; sus resultados se documentan en el apartado 3.4 de
+[Anotación y revisión](Documentacion/ANOTACION_Y_REVISION_DESARROLLO.md).
 
 ## Verificación
 
