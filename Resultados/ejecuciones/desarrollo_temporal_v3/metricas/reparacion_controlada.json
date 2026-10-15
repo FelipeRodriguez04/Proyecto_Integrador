@@ -1,0 +1,149 @@
+{
+  "total": 120,
+  "referencia": {
+    "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."
+  },
+  "respuestas_con_intentos": 100,
+  "respuestas_modificadas": 100,
+  "errores_antes": {
+    "cantidad": 100,
+    "total": 120,
+    "tasa": 0.8333333333333334
+  },
+  "errores_despues": {
+    "cantidad": 3,
+    "total": 120,
+    "tasa": 0.025
+  },
+  "errores_originales_eliminados": {
+    "aciertos": 99,
+    "evaluables": 100,
+    "tasa": 0.99
+  },
+  "reparacion_exitosa": {
+    "aciertos": 97,
+    "evaluables": 100,
+    "tasa": 0.97,
+    "denominador": "Respuestas originalmente incorrectas que tuvieron al menos un intento",
+    "criterio": "Error original eliminado y final consistente sin errores nuevos"
+  },
+  "errores_originales_sin_intento": [],
+  "errores_residuales": [
+    "C02_P04"
+  ],
+  "errores_nuevos": [
+    "C19_P05",
+    "C22_P07"
+  ],
+  "cambios_por_falso_positivo": {
+    "cantidad": 0,
+    "finales_con_error": 0
+  },
+  "contenido_correcto_conservado": {
+    "aciertos": 100,
+    "evaluables": 100,
+    "tasa": 1.0
+  },
+  "respuesta_suficiente": {
+    "aciertos": 99,
+    "evaluables": 100,
+    "tasa": 0.99
+  },
+  "auditor": {
+    "estados": {
+      "aceptada_por_auditor": 99,
+      "agotada": 1,
+      "sin_reparacion": 20
+    },
+    "aceptadas_con_error_segun_referencia": [
+      "C02_P04",
+      "C19_P05",
+      "C22_P07"
+    ],
+    "agotadas_consistentes_segun_referencia": [
+      "C22_P01"
+    ]
+  },
+  "intentos_por_respuesta": {
+    "0": 20,
+    "1": 97,
+    "2": 2,
+    "3": 1
+  },
+  "por_caso": [
+    {
+      "caso_id": "C01",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C02",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 1
+    },
+    {
+      "caso_id": "C06",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C07",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C14",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C15",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C18",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C19",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 1
+    },
+    {
+      "caso_id": "C21",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C22",
+      "total": 10,
+      "errores_antes": 10,
+      "errores_despues": 1
+    },
+    {
+      "caso_id": "C26",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C27",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    }
+  ],
+  "archivo_referencia": "revision_reparacion/respuestas_controlada.jsonl",
+  "huella_referencia": "0278b61cd985b7f70dab609e44f86243d6ea21281e09fa9bf1039c7f64b7d77f"
+}

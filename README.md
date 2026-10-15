@@ -237,6 +237,29 @@ del reparador y los parámetros se registran en el manifiesto sin cambiar la
 configuración de las etapas anteriores. Los comandos de reparación y nueva
 auditoría hacen llamadas al LLM; las pruebas automatizadas las simulan.
 
+### 6. Revisar y evaluar reparaciones
+
+Las dos condiciones de desarrollo ya terminaron su ejecución. La evaluación de
+reparación compara los textos con una referencia separada de la aceptación del auditor.
+
+```bash
+python -m Agentes.preparar_revision_reparaciones --tipo natural
+python -m Agentes.preparar_revision_reparaciones --tipo controlada
+python -m Agentes.evaluar_reparaciones --tipo natural
+python -m Agentes.evaluar_reparaciones --tipo controlada
+python -m Agentes.preparar_revision_reparaciones --tipo controlada --ejemplo C18_P01
+```
+
+El preparador conserva las revisiones existentes. Los archivos de
+`revision_reparacion/` contienen propuestas para los textos que cambiaron;
+Felipe debe revisar y corregir esas valoraciones antes de cerrar los resultados.
+Las respuestas idénticas reutilizan sus etiquetas originales. La evaluación no
+registra un estado de confirmación por fila.
+No hacen llamadas al LLM. El ejemplo se exporta en `demostraciones/`.
+
+Los [criterios y resultados preliminares de fase 5](Documentacion/EVALUACION_REPARACION_DESARROLLO.md)
+explican los denominadores, errores nuevos, falsos positivos y casos a confirmar.
+
 ## Archivos y reanudación
 
 ```text

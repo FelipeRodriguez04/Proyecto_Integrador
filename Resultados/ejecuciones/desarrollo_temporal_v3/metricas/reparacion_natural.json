@@ -1,0 +1,152 @@
+{
+  "total": 120,
+  "referencia": {
+    "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."
+  },
+  "respuestas_con_intentos": 3,
+  "respuestas_modificadas": 3,
+  "errores_antes": {
+    "cantidad": 2,
+    "total": 120,
+    "tasa": 0.016666666666666666
+  },
+  "errores_despues": {
+    "cantidad": 1,
+    "total": 120,
+    "tasa": 0.008333333333333333
+  },
+  "errores_originales_eliminados": {
+    "aciertos": 1,
+    "evaluables": 2,
+    "tasa": 0.5
+  },
+  "reparacion_exitosa": {
+    "aciertos": 1,
+    "evaluables": 1,
+    "tasa": 1.0,
+    "denominador": "Respuestas originalmente incorrectas que tuvieron al menos un intento",
+    "criterio": "Error original eliminado y final consistente sin errores nuevos"
+  },
+  "errores_originales_sin_intento": [
+    "C19_P08"
+  ],
+  "errores_residuales": [
+    "C19_P08"
+  ],
+  "errores_nuevos": [],
+  "cambios_por_falso_positivo": {
+    "cantidad": 2,
+    "finales_con_error": 0
+  },
+  "contenido_correcto_conservado": {
+    "aciertos": 3,
+    "evaluables": 3,
+    "tasa": 1.0
+  },
+  "respuesta_suficiente": {
+    "aciertos": 3,
+    "evaluables": 3,
+    "tasa": 1.0
+  },
+  "auditor": {
+    "estados": {
+      "sin_reparacion": 117,
+      "aceptada_por_auditor": 3
+    },
+    "aceptadas_con_error_segun_referencia": [],
+    "agotadas_consistentes_segun_referencia": []
+  },
+  "intentos_por_respuesta": {
+    "0": 117,
+    "1": 3
+  },
+  "por_caso": [
+    {
+      "caso_id": "C01",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C02",
+      "total": 10,
+      "errores_antes": 1,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C06",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C07",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C14",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C15",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C18",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C19",
+      "total": 10,
+      "errores_antes": 1,
+      "errores_despues": 1
+    },
+    {
+      "caso_id": "C21",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C22",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C26",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C27",
+      "total": 10,
+      "errores_antes": 0,
+      "errores_despues": 0
+    }
+  ],
+  "abstencion_final": {
+    "total_anotadas": 120,
+    "sin_anotar": 0,
+    "evaluables": 57,
+    "conteos": {
+      "adecuada": 55,
+      "innecesaria": 2,
+      "no_aplica": 63,
+      "respuesta_sin_evidencia": 0
+    },
+    "tasa_adecuada": 0.9649122807017544,
+    "criterio": "Referencia humana; los null se excluyen, no se convierten en aciertos"
+  },
+  "archivo_referencia": "revision_reparacion/respuestas_natural.jsonl",
+  "huella_referencia": "4db343f7a33c49d3a82360fb6ee3b5151958f808a81a994ab99548280b8bd364"
+}
