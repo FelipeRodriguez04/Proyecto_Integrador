@@ -1,7 +1,8 @@
 # Experimentos de coherencia narrativa de NPCs
 
-Recuperación, generación y auditoría para la historia de Spider-Man. La reparación
-todavía no está implementada ni se ejecuta en esta versión.
+Recuperación, generación, auditoría y reparación para la historia de Spider-Man.
+El reparador está implementado y verificado con llamadas simuladas; sus resultados
+reales se obtienen al ejecutar la etapa de reparación.
 
 La revisión de etiquetas, los criterios de referencia y los desacuerdos finales de
 desarrollo se documentan en [Fase 1: anotación y revisión](Documentacion/ANOTACION_Y_REVISION_DESARROLLO.md).
@@ -198,6 +199,44 @@ intervalos de confianza ni bootstrap. La abstención de las respuestas naturales
 también se resume sin intervalos. Las diez preguntas de un caso comparten
 información; no se interpretan como diez casos independientes.
 
+### 5. Reparar y volver a auditar
+
+Requiere respuestas originales y auditorías completas. Solo repara las respuestas
+que el auditor señala; las demás se conservan en la salida sin llamar al modelo.
+No utiliza las etiquetas humanas para decidir qué corregir.
+
+Para probar primero una respuesta controlada:
+
+```bash
+python -m Agentes.reparar_respuestas --tipo controlada --limite 1
+```
+
+Para continuar con las restantes y procesar las naturales:
+
+```bash
+python -m Agentes.reparar_respuestas --tipo controlada
+python -m Agentes.reparar_respuestas --tipo natural
+```
+
+Se permiten hasta tres rondas por respuesta: reparación y nueva auditoría. El
+reparador recibe toda la memoria ya adquirida con su vigencia calculada, no solo
+el top-k. El diagnóstico se reconstruye con categorías y fragmentos del texto:
+no se envían las justificaciones libres ni los IDs futuros del auditor. Esto no
+cambia la recuperación ni las respuestas originales.
+
+Los resultados se guardan en `reparacion/respuestas_natural.jsonl` y
+`reparacion/respuestas_controlada.jsonl`, con original, resultado final y todos los
+intentos. `aceptada_por_auditor` significa que una nueva auditoría no detectó error;
+no es una etiqueta de reparación exitosa. Esa comprobación manual corresponde a la
+fase 5. Una respuesta con error no detectado permanece sin reparar.
+
+`--limite` limita las respuestas pendientes por invocación, incluyendo las que no
+necesitan reparación. Se puede ampliar u omitir al continuar. `--max-intentos`
+permite entre 1 y 3 rondas; mantén el mismo valor al reanudar la etapa. La versión
+del reparador y los parámetros se registran en el manifiesto sin cambiar la
+configuración de las etapas anteriores. Los comandos de reparación y nueva
+auditoría hacen llamadas al LLM; las pruebas automatizadas las simulan.
+
 ## Archivos y reanudación
 
 ```text
@@ -210,6 +249,8 @@ Resultados/ejecuciones/<ejecucion>/
   controladas/respuestas_controladas.jsonl
   auditoria/auditoria_rag.jsonl
   auditoria/auditoria_auditor.jsonl
+  reparacion/respuestas_natural.jsonl
+  reparacion/respuestas_controlada.jsonl
   metricas/rag.json
   metricas/auditor_natural.json
   metricas/auditor_controlada.json
