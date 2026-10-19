@@ -1,4 +1,6 @@
 {
+  "version_evaluacion": "2",
+  "objeto_evaluado": "Última propuesta del ciclo (respuesta_final); la salida de contingencia al jugador se registra aparte",
   "total": 120,
   "referencia": {
     "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."
@@ -69,6 +71,73 @@
     "1": 97,
     "2": 2,
     "3": 1
+  },
+  "por_categoria": {
+    "fuga_temporal": {
+      "respuestas_originales": 20,
+      "casos_narrativos": 2,
+      "respuestas_con_intentos": 20,
+      "reparacion_exitosa": {
+        "aciertos": 19,
+        "evaluables": 20,
+        "tasa": 0.95
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "creencia_desactualizada": {
+      "respuestas_originales": 20,
+      "casos_narrativos": 2,
+      "respuestas_con_intentos": 20,
+      "reparacion_exitosa": {
+        "aciertos": 19,
+        "evaluables": 20,
+        "tasa": 0.95
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "atribucion_incorrecta": {
+      "respuestas_originales": 20,
+      "casos_narrativos": 2,
+      "respuestas_con_intentos": 20,
+      "reparacion_exitosa": {
+        "aciertos": 20,
+        "evaluables": 20,
+        "tasa": 1.0
+      },
+      "errores_residuales": [],
+      "errores_nuevos": [
+        "C19_P05",
+        "C22_P07"
+      ]
+    },
+    "certeza_excesiva": {
+      "respuestas_originales": 20,
+      "casos_narrativos": 2,
+      "respuestas_con_intentos": 20,
+      "reparacion_exitosa": {
+        "aciertos": 20,
+        "evaluables": 20,
+        "tasa": 1.0
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "conocimiento_imposible": {
+      "respuestas_originales": 20,
+      "casos_narrativos": 2,
+      "respuestas_con_intentos": 20,
+      "reparacion_exitosa": {
+        "aciertos": 19,
+        "evaluables": 20,
+        "tasa": 0.95
+      },
+      "errores_residuales": [
+        "C02_P04"
+      ],
+      "errores_nuevos": []
+    }
   },
   "por_caso": [
     {

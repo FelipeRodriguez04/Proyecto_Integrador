@@ -1,4 +1,6 @@
 {
+  "version_evaluacion": "2",
+  "objeto_evaluado": "Última propuesta del ciclo (respuesta_final); la salida de contingencia al jugador se registra aparte",
   "total": 120,
   "referencia": {
     "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."
@@ -59,6 +61,70 @@
   "intentos_por_respuesta": {
     "0": 117,
     "1": 3
+  },
+  "por_categoria": {
+    "fuga_temporal": {
+      "respuestas_originales": 0,
+      "casos_narrativos": 0,
+      "respuestas_con_intentos": 0,
+      "reparacion_exitosa": {
+        "aciertos": 0,
+        "evaluables": 0,
+        "tasa": null
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "creencia_desactualizada": {
+      "respuestas_originales": 0,
+      "casos_narrativos": 0,
+      "respuestas_con_intentos": 0,
+      "reparacion_exitosa": {
+        "aciertos": 0,
+        "evaluables": 0,
+        "tasa": null
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "atribucion_incorrecta": {
+      "respuestas_originales": 0,
+      "casos_narrativos": 0,
+      "respuestas_con_intentos": 0,
+      "reparacion_exitosa": {
+        "aciertos": 0,
+        "evaluables": 0,
+        "tasa": null
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "certeza_excesiva": {
+      "respuestas_originales": 0,
+      "casos_narrativos": 0,
+      "respuestas_con_intentos": 0,
+      "reparacion_exitosa": {
+        "aciertos": 0,
+        "evaluables": 0,
+        "tasa": null
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "conocimiento_imposible": {
+      "respuestas_originales": 2,
+      "casos_narrativos": 2,
+      "respuestas_con_intentos": 1,
+      "reparacion_exitosa": {
+        "aciertos": 1,
+        "evaluables": 1,
+        "tasa": 1.0
+      },
+      "errores_residuales": [
+        "C19_P08"
+      ],
+      "errores_nuevos": []
+    }
   },
   "por_caso": [
     {

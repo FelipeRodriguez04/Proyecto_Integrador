@@ -7,7 +7,7 @@ import sys
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from Agentes.metricas import caso_de, resumen_abstencion
+from Agentes.metricas import CATEGORIAS, caso_de, resumen_abstencion
 from Agentes.reparar_respuestas import TERMINADOS, validar_guardado
 from Agentes.auditor import extraer_auditoria
 from experimento import (MEMORIAS, argumentos, bloqueo, cargar_configuracion,
@@ -16,6 +16,7 @@ from experimento import (MEMORIAS, argumentos, bloqueo, cargar_configuracion,
 CALIDAD = ("inconsistencia_original_eliminada", "sin_nuevas_inconsistencias",
            "contenido_correcto_conservado", "respuesta_suficiente")
 ABSTENCIONES = {"adecuada", "innecesaria", "respuesta_sin_evidencia", "no_aplica"}
+VERSION_EVALUACION = "2"
 
 
 def rutas(carpeta, tipo):
@@ -92,8 +93,19 @@ def validar_revision(revision, original, reparacion, memorias):
                 or error_inicial and revision["inconsistencia_original_eliminada"]):
             raise ValueError("Un texto idéntico debe conservar su referencia y contenido")
     ids = revision.get("evidencias_revision_ids")
-    if not isinstance(ids, list) or not ids or any(not isinstance(i, str) for i in ids) or len(set(ids)) != len(ids):
+    if not isinstance(ids, list) or any(not isinstance(i, str) for i in ids) or len(set(ids)) != len(ids):
         raise ValueError("Cita IDs de evidencia únicos para justificar la revisión")
+    fundamento = revision.get("fundamento_revision")
+    if fundamento is not None and (not isinstance(fundamento, str) or
+                                   fundamento not in {"respaldo_positivo", "ausencia_conocimiento"}):
+        raise ValueError("Fundamento de revisión desconocido")
+    if not ids:
+        if fundamento != "ausencia_conocimiento":
+            raise ValueError("Sin IDs, declara ausencia_conocimiento y justifica qué dato falta en la perspectiva del NPC")
+        if not any(m["npc_id"] == original["npc"] for m in memorias.values()):
+            raise ValueError("No se puede comprobar ausencia sin el corpus del NPC")
+        # La ausencia es un juicio humano sobre la perspectiva completa, no una
+        # inferencia automática a partir de una lista vacía o del top-k.
     for ident_memoria in ids:
         m = memorias.get(ident_memoria)
         if m is None or m["npc_id"] != original["npc"] or m["adquirido_en"] > original["momento_narrativo"]:
@@ -135,7 +147,23 @@ def resumir(referencias, reparaciones, revisiones, memorias):
     for campo in ("contenido_correcto_conservado", "respuesta_suficiente"):
         valores = [revs[i][campo] for i in intentadas if revs[i][campo] is not None]
         calidad[campo] = proporcion(sum(valores), len(valores))
+    por_categoria = {}
+    for categoria in CATEGORIAS[:-1]:
+        originales = [i for i in errores if refs[i]["categoria"] == categoria]
+        tratados = [i for i in abordados if i in originales]
+        por_categoria[categoria] = {
+            "respuestas_originales": len(originales),
+            "casos_narrativos": len({caso_de(refs[i]) for i in originales}),
+            "respuestas_con_intentos": len(tratados),
+            "reparacion_exitosa": proporcion(sum(i in exitosas for i in tratados), len(tratados)),
+            "errores_residuales": [i for i in originales if not revs[i]["inconsistencia_original_eliminada"]],
+            # Los nuevos se agrupan por su categoría FINAL, no por la original.
+            "errores_nuevos": [i for i in refs if not revs[i]["sin_nuevas_inconsistencias"]
+                               and revs[i]["categoria_final"] == categoria],
+        }
     return {
+        "version_evaluacion": VERSION_EVALUACION,
+        "objeto_evaluado": "Última propuesta del ciclo (respuesta_final); la salida de contingencia al jugador se registra aparte",
         "total": n, "referencia": {
             "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."},
         "respuestas_con_intentos": len(intentadas),
@@ -156,6 +184,7 @@ def resumir(referencias, reparaciones, revisiones, memorias):
             "aceptadas_con_error_segun_referencia": [i for i in aceptadas if revs[i]["tiene_inconsistencia_final"]],
             "agotadas_consistentes_segun_referencia": [i for i in agotadas if not revs[i]["tiene_inconsistencia_final"]]},
         "intentos_por_respuesta": dict(sorted(Counter(str(len(r["intentos"])) for r in reparaciones).items())),
+        "por_categoria": por_categoria,
         "por_caso": [{"caso_id": caso, "total": sum(caso_de(r) == caso for r in referencias),
             "errores_antes": sum(caso_de(refs[i]) == caso for i in errores),
             "errores_despues": sum(caso_de(r) == caso and r["tiene_inconsistencia_final"] for r in revisiones)}
@@ -179,7 +208,7 @@ def evaluar(config, tipo):
         resumen["huella_referencia"] = sha_archivo(revision)
         # Una revisión corregida es una evaluación nueva. No se
         # sobrescribe el manifiesto de la valoración preliminar anterior.
-        registrar_etapa(config, f"evaluacion_reparacion_{tipo}_{resumen['huella_referencia'][:12]}",
+        registrar_etapa(config, f"evaluacion_reparacion_v{VERSION_EVALUACION}_{tipo}_{resumen['huella_referencia'][:12]}",
                         [referencia, fuente, revision, auditorias])
         destino = carpeta / "metricas" / f"reparacion_{tipo}.json"
         escribir_json(destino, resumen)

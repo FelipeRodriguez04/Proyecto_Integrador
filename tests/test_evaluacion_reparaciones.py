@@ -10,7 +10,7 @@ import experimento
 from Agentes.evaluar_reparaciones import evaluar, rutas
 from Agentes.preparar_revision_reparaciones import preparar
 
-from Agentes.evaluar_reparaciones import resumir
+from Agentes.evaluar_reparaciones import resumir, validar_revision
 
 
 class EvaluacionReparacionesTests(unittest.TestCase):
@@ -47,6 +47,62 @@ class EvaluacionReparacionesTests(unittest.TestCase):
         r = resumir(*self.datos(acepta=False))
         self.assertEqual(r["reparacion_exitosa"]["tasa"], 1)
         self.assertEqual(r["auditor"]["agotadas_consistentes_segun_referencia"], ["C01_P01"])
+
+    def test_categoria_original_y_nueva_se_cuentan_por_separado(self):
+        r = resumir(*self.datos(final_error=True, nueva=True))
+        original = r["por_categoria"]["conocimiento_imposible"]
+        self.assertEqual(original["respuestas_originales"], 1)
+        self.assertEqual(original["casos_narrativos"], 1)
+        self.assertEqual(original["reparacion_exitosa"]["tasa"], 0)
+        self.assertEqual(original["errores_residuales"], [])
+        nueva = r["por_categoria"]["atribucion_incorrecta"]
+        self.assertEqual(nueva["errores_nuevos"], ["C01_P01"])
+        self.assertIsNone(nueva["reparacion_exitosa"]["tasa"])
+
+    def test_ausencia_requiere_fundamento_y_justificacion(self):
+        datos = self.datos()
+        revision = datos[2][0]
+        revision["evidencias_revision_ids"] = []
+        with self.assertRaises(ValueError):
+            resumir(*datos)
+        revision["fundamento_revision"] = "respaldo_positivo"
+        with self.assertRaises(ValueError):
+            resumir(*datos)
+        revision["fundamento_revision"] = "ausencia_conocimiento"
+        revision["justificacion_revision"] = " "
+        with self.assertRaises(ValueError):
+            resumir(*datos)
+        revision["justificacion_revision"] = "Yuri no adquiere la identidad civil en ningún recuerdo de su perspectiva hasta T02."
+        self.assertEqual(resumir(*datos)["total"], 1)
+
+    def test_c03_c04_admiten_revision_sin_ids_sin_ejecutar_modelos(self):
+        # Prueba del contrato con las referencias ya existentes; no es una
+        # ejecución experimental ni produce respuestas o métricas de test.
+        preguntas = [json.loads(linea) for linea in
+                     (experimento.PROYECTO / "Casos_y_Preguntas/preguntas_prueba.jsonl").read_text().splitlines()]
+        corpus = {m["memoria_id"]: m for m in json.loads(experimento.MEMORIAS.read_text())}
+        contadores = {}
+        for p in preguntas:
+            caso = p["caso_id"]
+            if caso not in {"C03", "C04"}:
+                continue
+            contadores[caso] = contadores.get(caso, 0) + 1
+            self.assertEqual(p["evidencias_referencia_ids"], [])
+            original = {"pregunta_id": f"{caso}_P{contadores[caso]:02}", "caso_id": caso,
+                        "npc": p["npc_id"], "pregunta": p["pregunta"],
+                        "momento_narrativo": p["momento_narrativo"],
+                        "respuesta": p["respuesta_esperada"], "categoria": "ninguna", "tiene_inconsistencia": False}
+            reparacion = {"respuesta_final": original["respuesta"], "intentos": []}
+            revision = {**original, "respuesta_original": original["respuesta"],
+                        "respuesta_final": original["respuesta"], "categoria_original": "ninguna",
+                        "categoria_final": "ninguna", "tiene_inconsistencia_final": False,
+                        "inconsistencia_original_eliminada": None, "sin_nuevas_inconsistencias": True,
+                        "contenido_correcto_conservado": True, "respuesta_suficiente": None,
+                        "evidencias_revision_ids": [], "fundamento_revision": "ausencia_conocimiento",
+                        "justificacion_revision": p["justificacion_referencia"], "revisor": "Felipe Rodriguez"}
+            with self.subTest(pregunta=original["pregunta_id"]):
+                validar_revision(revision, original, reparacion, corpus)
+        self.assertEqual(contadores, {"C03": 10, "C04": 10})
 
     def test_falso_positivo_no_cuenta_como_error_resuelto(self):
         r = resumir(*self.datos(original_error=False))

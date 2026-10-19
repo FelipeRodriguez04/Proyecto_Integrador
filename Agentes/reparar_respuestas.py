@@ -20,6 +20,20 @@ from experimento import (
 )
 
 TERMINADOS = {"sin_reparacion", "aceptada_por_auditor", "agotada"}
+VERSION_SALIDA = "1"
+ABSTENCION_CONTINGENCIA = "No puedo dar una respuesta fiable a esa pregunta con la información que tengo."
+
+
+def salida_jugador(registro):
+    """Decisión automática de entrega; no equivale a corrección humana."""
+    estado = registro["estado"]
+    if estado not in TERMINADOS:
+        return {"version_politica": VERSION_SALIDA, "tipo": "pendiente", "respuesta": None}
+    if estado == "agotada":
+        return {"version_politica": VERSION_SALIDA, "tipo": "abstencion_por_agotamiento",
+                "respuesta": ABSTENCION_CONTINGENCIA}
+    return {"version_politica": VERSION_SALIDA, "tipo": estado,
+            "respuesta": registro["respuesta_final"]}
 
 
 def actualizar_estado(registro, max_intentos):
@@ -48,6 +62,7 @@ def actualizar_estado(registro, max_intentos):
     registro["aceptada_por_auditor"] = (
         True if estado == "aceptada_por_auditor" else False if estado == "agotada" else None
     )
+    registro["salida_jugador"] = salida_jugador(registro)
 
 
 def validar_guardado(registro, original, auditoria, max_intentos, memorias):
@@ -93,6 +108,26 @@ def validar_guardado(registro, original, auditoria, max_intentos, memorias):
         "respuesta_final", "auditoria_final", "modificacion", "estado", "aceptada_por_auditor"
     )):
         raise ValueError("El resumen guardado no coincide con sus intentos")
+    # Los registros históricos anteriores a esta política se conservan intactos.
+    if "salida_jugador" in registro and registro["salida_jugador"] != esperado["salida_jugador"]:
+        raise ValueError("La salida al jugador no coincide con la política de terminación")
+
+
+def exportar_salidas(config, tipo):
+    """Aplica la política actual a trazas completas sin ejecutar el modelo ni alterarlas."""
+    from Agentes.evaluar_reparaciones import cargar_fuentes, rutas
+    carpeta = carpeta_ejecucion(config)
+    with bloqueo(carpeta):
+        _, reparaciones = cargar_fuentes(carpeta, tipo)
+        _, fuente, _, _ = rutas(carpeta, tipo)
+        registros = [{"pregunta_id": r["pregunta_id"], "caso_id": caso_de(r),
+                      "estado_ciclo": r["estado"], **salida_jugador(r)} for r in reparaciones]
+        registrar_etapa(config, f"salidas_jugador_v{VERSION_SALIDA}_{tipo}", [fuente])
+        destino = carpeta / "salidas_jugador" / f"respuestas_{tipo}.jsonl"
+        escribir_jsonl(destino, registros)
+        print(json.dumps({"archivo": str(destino), "total": len(registros),
+                          "tipos": dict(Counter(r["tipo"] for r in registros))}, ensure_ascii=False))
+    return registros
 
 
 def reparar_archivo(config, tipo, max_intentos=MAX_INTENTOS, limite=None):
@@ -207,5 +242,11 @@ if __name__ == "__main__":
     parser.add_argument("--tipo", choices=["natural", "controlada"], default="natural")
     parser.add_argument("--max-intentos", type=int, default=MAX_INTENTOS, help="Máximo de rondas de reparación, entre 1 y 3")
     parser.add_argument("--limite", type=int, help="Procesar como máximo N respuestas pendientes en esta invocación")
+    parser.add_argument("--exportar-salidas", action="store_true",
+                        help="Aplicar la política de salida a trazas terminadas, sin llamadas al modelo")
     args = parser.parse_args()
-    reparar_archivo(cargar_configuracion(args.config), args.tipo, args.max_intentos, args.limite)
+    config = cargar_configuracion(args.config)
+    if args.exportar_salidas:
+        exportar_salidas(config, args.tipo)
+    else:
+        reparar_archivo(config, args.tipo, args.max_intentos, args.limite)

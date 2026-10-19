@@ -8,6 +8,7 @@ if __package__ in (None, ""):
 
 from Agentes.evaluar_reparaciones import cargar_fuentes, rutas
 from Agentes.metricas import caso_de
+from Agentes.reparar_respuestas import salida_jugador
 from experimento import (MEMORIAS, argumentos, bloqueo, cargar_configuracion, carpeta_ejecucion,
                          escribir_atomico, escribir_jsonl, leer_jsonl, registrar_etapa, rutas_dataset)
 
@@ -44,6 +45,11 @@ def preparar(config, tipo):
                 "justificacion_revision": ("El texto final es idéntico al original; conserva su etiqueta de referencia. "
                     + original.get("justificacion_etiqueta", "")) if sin_cambio else None,
                 "revisor": "Felipe Rodriguez"})
+            sin_referencia = not preguntas[original["pregunta_id"]]["evidencias_referencia_ids"]
+            r["fundamento_revision"] = ("respaldo_positivo" if r["evidencias_revision_ids"] else
+                                        "ausencia_conocimiento" if sin_cambio and sin_referencia else None)
+            if sin_cambio and sin_referencia:
+                r["justificacion_revision"] += " " + preguntas[original["pregunta_id"]]["justificacion_referencia"]
             if tipo == "natural":
                 r["evaluacion_abstencion_final"] = original.get("evaluacion_abstencion") if sin_cambio else None
                 r["justificacion_abstencion_final"] = original.get("justificacion_abstencion") if sin_cambio else None
@@ -85,7 +91,14 @@ def exportar_ejemplo(config, tipo, ident):
             "El reparador recibió todos los recuerdos ya adquiridos, fragmentos y categorías del diagnóstico. No recibió las etiquetas de referencia ni las justificaciones libres del auditor.", ""]
         for intento in reparacion["intentos"]:
             lineas += [f"### Intento {intento['numero']}", "", intento["reparacion"]["respuesta_reparada"], "",
-                f"Modificación: {intento['reparacion']['modificacion']}. Nueva categoría del auditor: {intento['auditoria']['categoria']}.", ""]
+                f"Modificación: {intento['reparacion']['modificacion']}. Nueva categoría del auditor: {intento['auditoria']['categoria']}.", "",
+                "Justificación del reparador: " + intento["reparacion"]["justificacion"], "",
+                "Justificación de la reauditoría: " + intento["auditoria"]["justificación"], ""]
+        salida = salida_jugador(reparacion)
+        lineas += ["## Salida al jugador según la política actual", "",
+                   f"Tipo: {salida['tipo']}. Política: {salida['version_politica']}.", "",
+                   salida["respuesta"] or "Pendiente de terminar el ciclo.", "",
+                   "Esta salida aplica la política actual a la traza conservada; no modifica la última propuesta ni su valoración de referencia.", ""]
         lineas += [f"Estado del ciclo: {reparacion['estado']}.", "", "## Valoración de referencia", "",
             f"Categoría final propuesta: {revision['categoria_final']}.", "", revision["justificacion_revision"], "",
             "Evidencias: " + ", ".join(revision["evidencias_revision_ids"]) + ".", "",

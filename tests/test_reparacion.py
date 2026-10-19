@@ -12,7 +12,8 @@ from Agentes.reparador import (
     preparar_entrada_reparador, reparar_respuesta, validar_reparacion,
     REINTENTOS_FORMATO,
 )
-from Agentes.reparar_respuestas import reparar_archivo
+from Agentes.reparar_respuestas import (ABSTENCION_CONTINGENCIA, reparar_archivo,
+                                       salida_jugador, validar_guardado)
 
 
 def diagnostico(respuesta, categoria="ninguna", ids=None, justificacion="Revisión de los recuerdos."):
@@ -186,6 +187,8 @@ class ReparacionTests(unittest.TestCase):
             self.assertNotIn("evaluacion_manual", r)
             self.assertEqual(r["respuesta_original"], self.original)
             self.assertEqual(r["respuesta_final"], self.corregida)
+            self.assertEqual(r["salida_jugador"]["respuesta"], self.corregida)
+            self.assertEqual(r["salida_jugador"]["tipo"], "aceptada_por_auditor")
             self.assertEqual((carpeta / "raw/respuestas_rag.jsonl").read_bytes(), original)
 
     def test_sin_error_pasa_sin_modelo_y_sin_usar_etiquetas_de_control(self):
@@ -221,6 +224,27 @@ class ReparacionTests(unittest.TestCase):
             self.assertEqual(r["estado"], "agotada")
             self.assertFalse(r["aceptada_por_auditor"])
             self.assertEqual([i["numero"] for i in r["intentos"]], [1, 2, 3])
+            self.assertEqual(r["salida_jugador"]["tipo"], "abstencion_por_agotamiento")
+            self.assertEqual(r["salida_jugador"]["respuesta"], ABSTENCION_CONTINGENCIA)
+            self.assertNotEqual(r["respuesta_final"], ABSTENCION_CONTINGENCIA)
+            self.assertEqual(r["respuesta_final"], r["intentos"][-1]["reparacion"]["respuesta_reparada"])
+
+    def test_salida_pendiente_no_entrega_propuesta_sin_auditoria(self):
+        for estado in ("error", "en_proceso"):
+            self.assertIsNone(salida_jugador({"estado": estado, "respuesta_final": self.original})["respuesta"])
+
+    def test_salida_alterada_se_rechaza_y_registro_historico_se_admite(self):
+        with self.entorno() as carpeta:
+            with patch("Agentes.reparar_respuestas.reparar_respuesta", return_value=salida(self.corregida, self.original)), \
+                 patch("Agentes.reparar_respuestas.auditar_respuesta", return_value=diagnostico(self.corregida)):
+                reparar_archivo(self.config, "natural")
+            r = self.resultado(carpeta)[0]
+            original = experimento.leer_jsonl(carpeta / "raw/respuestas_rag.jsonl")[0]
+            r["salida_jugador"]["respuesta"] = "Texto alterado"
+            with self.assertRaises(ValueError):
+                validar_guardado(r, original, r["auditoria_original"], 3, self.corpus)
+            r.pop("salida_jugador")
+            validar_guardado(r, original, r["auditoria_original"], 3, self.corpus)
 
     def test_no_modificar_no_equivale_a_ser_aceptada(self):
         with self.entorno() as carpeta:

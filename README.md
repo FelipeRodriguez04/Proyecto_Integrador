@@ -1,8 +1,9 @@
 # Experimentos de coherencia narrativa de NPCs
 
 Recuperación, generación, auditoría y reparación para la historia de Spider-Man.
-El reparador está implementado y verificado con llamadas simuladas; sus resultados
-reales se obtienen al ejecutar la etapa de reparación.
+La ejecución `desarrollo_temporal_v3` conserva las auditorías, reparaciones y
+revisiones de las 120 respuestas naturales y las 120 controladas de desarrollo.
+Los casos de prueba siguen reservados.
 
 La revisión de etiquetas, los criterios de referencia y los desacuerdos finales de
 desarrollo se documentan en [Fase 1: anotación y revisión](Documentacion/ANOTACION_Y_REVISION_DESARROLLO.md).
@@ -21,10 +22,9 @@ Define `ANTHROPIC_API_KEY` en el entorno o en `.env`. No publiques ese archivo.
 Las dependencias directas están fijadas y se registran sus versiones por ejecución.
 No se garantiza identidad numérica entre plataformas.
 
-La configuración actual prepara una ejecución nueva, `desarrollo_temporal_v3`,
-con contexto de vigencia y auditoría por afirmaciones. Los resultados de `desarrollo_temporal_v2` corresponden
-a la versión anterior y se conservan. Implementar este cambio no genera nuevas
-respuestas ni permite reutilizar automáticamente sus etiquetas anteriores.
+La configuración actual identifica la ejecución histórica `desarrollo_temporal_v3`.
+Después de modificar código o prompts, una nueva generación, auditoría o reparación
+requiere otro nombre de ejecución.
 
 ## Configuración
 
@@ -224,11 +224,33 @@ el top-k. El diagnóstico se reconstruye con categorías y fragmentos del texto:
 no se envían las justificaciones libres ni los IDs futuros del auditor. Esto no
 cambia la recuperación ni las respuestas originales.
 
+El generador recibe top-3 más actualizaciones y el reparador recibe todos los
+recuerdos adquiridos. Por ello, la mejora observada corresponde al procedimiento
+completo: no aísla el aporte del diagnóstico frente al aporte de más contexto.
+No se ejecutó una condición de regeneración con memoria completa sin diagnóstico.
+
 Los resultados se guardan en `reparacion/respuestas_natural.jsonl` y
 `reparacion/respuestas_controlada.jsonl`, con original, resultado final y todos los
 intentos. `aceptada_por_auditor` significa que una nueva auditoría no detectó error;
 no es una etiqueta de reparación exitosa. Esa comprobación manual corresponde a la
 fase 5. Una respuesta con error no detectado permanece sin reparar.
+
+`respuesta_final` conserva la última propuesta para su evaluación. En las nuevas
+ejecuciones, `salida_jugador` registra por separado la decisión de entrega: ante
+`agotada` devuelve una abstención fija; ante `error` o `en_proceso`, una salida
+pendiente sin texto. La aceptación automática permite entregar la propuesta,
+pero sigue sin demostrar su corrección humana.
+
+Para aplicar esta política a las trazas históricas sin alterarlas ni llamar al modelo:
+
+```bash
+python -m Agentes.reparar_respuestas --tipo natural --exportar-salidas
+python -m Agentes.reparar_respuestas --tipo controlada --exportar-salidas
+```
+
+Se generan archivos separados en `salidas_jugador/`. Las métricas de reparación
+siguen evaluando la última propuesta; las abstenciones por agotamiento no se
+convierten en reparaciones exitosas.
 
 `--limite` limita las respuestas pendientes por invocación, incluyendo las que no
 necesitan reparación. Se puede ampliar u omitir al continuar. `--max-intentos`
@@ -257,8 +279,17 @@ Las respuestas idénticas reutilizan sus etiquetas originales. La evaluación no
 registra un estado de confirmación por fila.
 No hacen llamadas al LLM. El ejemplo se exporta en `demostraciones/`.
 
-Los [criterios y resultados preliminares de fase 5](Documentacion/EVALUACION_REPARACION_DESARROLLO.md)
-explican los denominadores, errores nuevos, falsos positivos y casos a confirmar.
+Una revisión puede citar IDs adquiridos como respaldo positivo. Si no hay IDs,
+debe indicar `fundamento_revision: "ausencia_conocimiento"` y justificar en
+`justificacion_revision` qué dato falta y en qué perspectiva completa del NPC se
+comprobó. No basta con que falte en el top-k. La validación comprueba el contrato;
+el revisor humano debe contrastar el contenido de la explicación con el corpus.
+Las revisiones históricas con IDs válidos se conservan.
+
+`metricas/reparacion_*.json` incorpora un resumen por categoría original con
+respuestas, casos narrativos, éxito entre errores abordados y errores residuales.
+Los errores nuevos se agrupan por su categoría final principal. Una categoría sin
+intentos tiene tasa `null`. Se conservan las métricas generales y por caso.
 
 ## Archivos y reanudación
 
