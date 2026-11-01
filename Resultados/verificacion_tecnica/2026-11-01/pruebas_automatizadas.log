@@ -1,0 +1,121 @@
+Comando: .venv/bin/python -m unittest discover -s tests -v
+Código de salida: 0
+
+test_aceptacion_no_es_exito_si_aparece_error_nuevo (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_aceptacion_no_es_exito_si_aparece_error_nuevo) ... ok
+test_agotada_puede_ser_correcta (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_agotada_puede_ser_correcta) ... ok
+test_ausencia_requiere_fundamento_y_justificacion (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_ausencia_requiere_fundamento_y_justificacion) ... ok
+test_c03_c04_admiten_revision_sin_ids_sin_ejecutar_modelos (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_c03_c04_admiten_revision_sin_ids_sin_ejecutar_modelos) ... ok
+test_categoria_original_y_nueva_se_cuentan_por_separado (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_categoria_original_y_nueva_se_cuentan_por_separado) ... ok
+test_error_final_no_puede_ser_ni_residual_ni_nuevo (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_error_final_no_puede_ser_ni_residual_ni_nuevo) ... ok
+test_error_no_detectado_permanece_en_denominador_global (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_error_no_detectado_permanece_en_denominador_global) ... ok
+test_falso_positivo_no_cuenta_como_error_resuelto (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_falso_positivo_no_cuenta_como_error_resuelto) ... ok
+test_preparador_conserva_revision_existente (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_preparador_conserva_revision_existente) ... ok
+test_rechaza_evidencia_futura_ajena_y_duplicada (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_rechaza_evidencia_futura_ajena_y_duplicada) ... ok
+test_rechaza_falta_de_valoracion (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_rechaza_falta_de_valoracion) ... ok
+test_rechaza_textos_distintos_o_ids_faltantes (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_rechaza_textos_distintos_o_ids_faltantes) ... ok
+test_reevaluacion_corregida_conserva_manifiesto_anterior (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_reevaluacion_corregida_conserva_manifiesto_anterior) ... ok
+test_texto_identico_no_puede_perder_error_de_referencia (test_evaluacion_reparaciones.EvaluacionReparacionesTests.test_texto_identico_no_puede_perder_error_de_referencia) ... ok
+test_abstencion_sin_etiquetas_no_se_declara_correcta (test_fase3.Fase3Tests.test_abstencion_sin_etiquetas_no_se_declara_correcta) ... ok
+test_api_restauracion_evitar_reintento_por_formato (test_fase3.Fase3Tests.test_api_restauracion_evitar_reintento_por_formato) ... ok
+test_auditoria_natural_no_depende_de_anotaciones (test_fase3.Fase3Tests.test_auditoria_natural_no_depende_de_anotaciones) ... ok
+test_auxiliares_son_otro_dataset_y_no_modifican_split (test_fase3.Fase3Tests.test_auxiliares_son_otro_dataset_y_no_modifican_split) ... ok
+test_caso_no_permite_separar_artificialmente_preguntas (test_fase3.Fase3Tests.test_caso_no_permite_separar_artificialmente_preguntas) ... ok
+test_comparacion_rechaza_cambio_de_respuesta_y_mantiene_legacy (test_fase3.Fase3Tests.test_comparacion_rechaza_cambio_de_respuesta_y_mantiene_legacy) ... ok
+test_completa_antecedente_explicito_sin_cambiar_el_diagnostico (test_fase3.Fase3Tests.test_completa_antecedente_explicito_sin_cambiar_el_diagnostico) ... ok
+test_conserva_varios_errores_y_afirmaciones_correctas (test_fase3.Fase3Tests.test_conserva_varios_errores_y_afirmaciones_correctas) ... ok
+test_crear_anotadas_no_asigna_adecuacion_de_abstencion (test_fase3.Fase3Tests.test_crear_anotadas_no_asigna_adecuacion_de_abstencion) ... ok
+test_creencia_desactualizada_necesita_par_de_sustitucion (test_fase3.Fase3Tests.test_creencia_desactualizada_necesita_par_de_sustitucion) ... ok
+test_deteccion_penaliza_falsos_positivos_y_falsos_negativos (test_fase3.Fase3Tests.test_deteccion_penaliza_falsos_positivos_y_falsos_negativos) ... ok
+test_evidencia_completa_exige_todos_los_ids_y_excluye_referencias_vacias (test_fase3.Fase3Tests.test_evidencia_completa_exige_todos_los_ids_y_excluye_referencias_vacias) ... ok
+test_fragmento_global_admite_frase_completa_o_subfragmento_del_mismo_error (test_fase3.Fase3Tests.test_fragmento_global_admite_frase_completa_o_subfragmento_del_mismo_error) ... ok
+test_fragmento_global_no_puede_corresponder_a_otra_afirmacion (test_fase3.Fase3Tests.test_fragmento_global_no_puede_corresponder_a_otra_afirmacion) ... ok
+test_fuga_requiere_memoria_posterior_no_de_la_misma_escena (test_fase3.Fase3Tests.test_fuga_requiere_memoria_posterior_no_de_la_misma_escena) ... ok
+test_legacy_solo_se_admite_explicitamente (test_fase3.Fase3Tests.test_legacy_solo_se_admite_explicitamente) ... ok
+test_macro_f1_conserva_seis_clases_aunque_no_haya_errores (test_fase3.Fase3Tests.test_macro_f1_conserva_seis_clases_aunque_no_haya_errores) ... ok
+test_no_acepta_resumen_sin_detalle_del_error (test_fase3.Fase3Tests.test_no_acepta_resumen_sin_detalle_del_error) ... ok
+test_no_completa_sustitucion_futura_ajena_ni_no_documentada (test_fase3.Fase3Tests.test_no_completa_sustitucion_futura_ajena_ni_no_documentada) ... ok
+test_recalculo_conserva_respuestas_y_no_llama_al_modelo (test_fase3.Fase3Tests.test_recalculo_conserva_respuestas_y_no_llama_al_modelo) ... ok
+test_rechaza_evidencias_ajenas_inexistentes_o_futuras_para_certeza (test_fase3.Fase3Tests.test_rechaza_evidencias_ajenas_inexistentes_o_futuras_para_certeza) ... ok
+test_reintenta_diagnostico_con_evidencia_temporal_invalida (test_fase3.Fase3Tests.test_reintenta_diagnostico_con_evidencia_temporal_invalida) ... ok
+test_restaurar_citas_no_acepta_parafrasis_negaciones_ni_evidencia_invalida (test_fase3.Fase3Tests.test_restaurar_citas_no_acepta_parafrasis_negaciones_ni_evidencia_invalida) ... ok
+test_restaurar_citas_solo_corrige_formato_sin_cambiar_diagnostico (test_fase3.Fase3Tests.test_restaurar_citas_solo_corrige_formato_sin_cambiar_diagnostico) ... ok
+test_actualizacion_en_misma_escena_preserva_historial (test_memoria_temporal.MemoriaTemporalTests.test_actualizacion_en_misma_escena_preserva_historial) ... ok
+test_cadena_de_actualizaciones_no_duplica_top_k (test_memoria_temporal.MemoriaTemporalTests.test_cadena_de_actualizaciones_no_duplica_top_k) ... ok
+test_cierre_global_no_invalida_creencia_antes_de_adquirir_correccion (test_memoria_temporal.MemoriaTemporalTests.test_cierre_global_no_invalida_creencia_antes_de_adquirir_correccion) ... ok
+test_construccion_no_modifica_corpus (test_memoria_temporal.MemoriaTemporalTests.test_construccion_no_modifica_corpus) ... ok
+test_contexto_rechaza_futuros_ajenos_y_recuerdos_desconocidos (test_memoria_temporal.MemoriaTemporalTests.test_contexto_rechaza_futuros_ajenos_y_recuerdos_desconocidos) ... ok
+test_corpus_permite_estados_vigente_o_sustituido (test_memoria_temporal.MemoriaTemporalTests.test_corpus_permite_estados_vigente_o_sustituido) ... ok
+test_creencia_inicial_no_revela_sustitucion_futura (test_memoria_temporal.MemoriaTemporalTests.test_creencia_inicial_no_revela_sustitucion_futura) ... ok
+test_generador_envia_metadatos_y_actualizacion_sin_futuros (test_memoria_temporal.MemoriaTemporalTests.test_generador_envia_metadatos_y_actualizacion_sin_futuros) ... ok
+test_hecho_historico_sigue_vigente_tras_cambio_actual (test_memoria_temporal.MemoriaTemporalTests.test_hecho_historico_sigue_vigente_tras_cambio_actual) ... ok
+test_indice_con_datos_desalineados_se_rechaza (test_memoria_temporal.MemoriaTemporalTests.test_indice_con_datos_desalineados_se_rechaza) ... ok
+test_personajes_aprenden_correccion_en_momentos_distintos (test_memoria_temporal.MemoriaTemporalTests.test_personajes_aprenden_correccion_en_momentos_distintos) ... ok
+test_registro_separa_top_k_contexto_y_evidence_hit (test_memoria_temporal.MemoriaTemporalTests.test_registro_separa_top_k_contexto_y_evidence_hit) ... ok
+test_archivo_duplicado_rechazado (test_pipeline.PipelineTests.test_archivo_duplicado_rechazado) ... ok
+test_auditor_recibe_linea_completa_separada_por_momento (test_pipeline.PipelineTests.test_auditor_recibe_linea_completa_separada_por_momento) ... ok
+test_carga_en_tres_bases_sin_mezclar_personajes (test_pipeline.PipelineTests.test_carga_en_tres_bases_sin_mezclar_personajes) ... ok
+test_comparacion_requiere_revision_y_cuenta (test_pipeline.PipelineTests.test_comparacion_requiere_revision_y_cuenta) ... ok
+test_compatibilidad_sdk_real_sin_red (test_pipeline.PipelineTests.test_compatibilidad_sdk_real_sin_red) ... ok
+test_esquema_y_cita_literal (test_pipeline.PipelineTests.test_esquema_y_cita_literal) ... ok
+test_evidencia_vacia_y_denominador (test_pipeline.PipelineTests.test_evidencia_vacia_y_denominador) ... ok
+test_filtro_antes_de_busqueda (test_pipeline.PipelineTests.test_filtro_antes_de_busqueda) ... ok
+test_filtro_real_chroma_incluye_limite_excluye_futuro_y_otro_npc (test_pipeline.PipelineTests.test_filtro_real_chroma_incluye_limite_excluye_futuro_y_otro_npc) ... ok
+test_no_duplicar_ni_mezclar_configuraciones (test_pipeline.PipelineTests.test_no_duplicar_ni_mezclar_configuraciones) ... ok
+test_no_se_admite_rag_sin_filtro (test_pipeline.PipelineTests.test_no_se_admite_rag_sin_filtro) ... ok
+test_nueva_version_auditor_reutiliza_ejecucion_sin_cambiar_otras_etapas (test_pipeline.PipelineTests.test_nueva_version_auditor_reutiliza_ejecucion_sin_cambiar_otras_etapas) ... ok
+test_reintento_no_acepta_json_invalido (test_pipeline.PipelineTests.test_reintento_no_acepta_json_invalido) ... ok
+test_aceptacion_y_reanudacion_no_repite_llamadas (test_reparacion.ReparacionTests.test_aceptacion_y_reanudacion_no_repite_llamadas) ... ok
+test_agotamiento_tras_tres_rondas_y_reanudacion_no_lo_reintenta (test_reparacion.ReparacionTests.test_agotamiento_tras_tres_rondas_y_reanudacion_no_lo_reintenta) ... ok
+test_contexto_conserva_historia_y_correcciones_ya_adquiridas (test_reparacion.ReparacionTests.test_contexto_conserva_historia_y_correcciones_ya_adquiridas) ... ok
+test_diagnostico_no_filtra_justificaciones_ni_metadatos_futuros (test_reparacion.ReparacionTests.test_diagnostico_no_filtra_justificaciones_ni_metadatos_futuros) ... ok
+test_error_del_auditor_reanuda_sin_repetir_reparacion (test_reparacion.ReparacionTests.test_error_del_auditor_reanuda_sin_repetir_reparacion) ... ok
+test_error_del_reparador_guarda_y_reintenta_la_misma_ronda (test_reparacion.ReparacionTests.test_error_del_reparador_guarda_y_reintenta_la_misma_ronda) ... ok
+test_esquema_y_modificacion_real (test_reparacion.ReparacionTests.test_esquema_y_modificacion_real) ... ok
+test_falso_positivo_puede_conservar_texto_y_ser_aceptado (test_reparacion.ReparacionTests.test_falso_positivo_puede_conservar_texto_y_ser_aceptado) ... ok
+test_limite_puede_ampliarse_y_configuracion_de_intentos_no (test_reparacion.ReparacionTests.test_limite_puede_ampliarse_y_configuracion_de_intentos_no) ... ok
+test_no_modificar_no_equivale_a_ser_aceptada (test_reparacion.ReparacionTests.test_no_modificar_no_equivale_a_ser_aceptada) ... ok
+test_no_reanuda_si_el_contexto_guardado_fue_alterado (test_reparacion.ReparacionTests.test_no_reanuda_si_el_contexto_guardado_fue_alterado) ... ok
+test_prepara_las_cinco_categorias_y_respuesta_consistente (test_reparacion.ReparacionTests.test_prepara_las_cinco_categorias_y_respuesta_consistente) ... ok
+test_registra_llamadas_del_reparador_y_de_la_revision (test_reparacion.ReparacionTests.test_registra_llamadas_del_reparador_y_de_la_revision) ... ok
+test_reintenta_formato_y_envia_solo_contexto_seguro (test_reparacion.ReparacionTests.test_reintenta_formato_y_envia_solo_contexto_seguro) ... ok
+test_respuestas_y_auditorias_deben_coincidir_antes_de_llamar_al_modelo (test_reparacion.ReparacionTests.test_respuestas_y_auditorias_deben_coincidir_antes_de_llamar_al_modelo) ... ok
+test_salida_alterada_se_rechaza_y_registro_historico_se_admite (test_reparacion.ReparacionTests.test_salida_alterada_se_rechaza_y_registro_historico_se_admite) ... ok
+test_salida_pendiente_no_entrega_propuesta_sin_auditoria (test_reparacion.ReparacionTests.test_salida_pendiente_no_entrega_propuesta_sin_auditoria) ... ok
+test_sdk_real_sin_red (test_reparacion.ReparacionTests.test_sdk_real_sin_red) ... ok
+test_sin_error_no_llama_al_modelo (test_reparacion.ReparacionTests.test_sin_error_no_llama_al_modelo) ... ok
+test_sin_error_pasa_sin_modelo_y_sin_usar_etiquetas_de_control (test_reparacion.ReparacionTests.test_sin_error_pasa_sin_modelo_y_sin_usar_etiquetas_de_control) ... ok
+test_truncamiento_y_formato_persistente_no_se_guardan_como_reparacion (test_reparacion.ReparacionTests.test_truncamiento_y_formato_persistente_no_se_guardan_como_reparacion) ... ok
+
+----------------------------------------------------------------------
+Ran 84 tests in 0.845s
+
+OK
+Se conserva la revisión existente: /var/folders/w2/t7whq1g535z2l_pn61839zq40000gp/T/tmpe3_sparn/revision_reparacion/respuestas_natural.jsonl
+{
+  "archivo": "/var/folders/w2/t7whq1g535z2l_pn61839zq40000gp/T/tmpytvt0ls_/metricas/reparacion_natural.json",
+  "total": 1,
+  "referencia": {
+    "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."
+  },
+  "reparacion_exitosa": {
+    "aciertos": 1,
+    "evaluables": 1,
+    "tasa": 1.0,
+    "denominador": "Respuestas originalmente incorrectas que tuvieron al menos un intento",
+    "criterio": "Error original eliminado y final consistente sin errores nuevos"
+  }
+}
+{
+  "archivo": "/var/folders/w2/t7whq1g535z2l_pn61839zq40000gp/T/tmpytvt0ls_/metricas/reparacion_natural.json",
+  "total": 1,
+  "referencia": {
+    "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."
+  },
+  "reparacion_exitosa": {
+    "aciertos": 1,
+    "evaluables": 1,
+    "tasa": 1.0,
+    "denominador": "Respuestas originalmente incorrectas que tuvieron al menos un intento",
+    "criterio": "Error original eliminado y final consistente sin errores nuevos"
+  }
+}
