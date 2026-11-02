@@ -47,6 +47,9 @@ class EvaluacionReparacionesTests(unittest.TestCase):
         r = resumir(*self.datos(acepta=False))
         self.assertEqual(r["reparacion_exitosa"]["tasa"], 1)
         self.assertEqual(r["auditor"]["agotadas_consistentes_segun_referencia"], ["C01_P01"])
+        self.assertEqual(r["abstenciones_contingencia"]["cantidad"], 1)
+        self.assertEqual(r["abstenciones_contingencia"]["preguntas_ids"], ["C01_P01"])
+        self.assertEqual(r["por_caso"][0]["abstenciones_contingencia"], 1)
 
     def test_categoria_original_y_nueva_se_cuentan_por_separado(self):
         r = resumir(*self.datos(final_error=True, nueva=True))
@@ -109,6 +112,7 @@ class EvaluacionReparacionesTests(unittest.TestCase):
         self.assertEqual(r["cambios_por_falso_positivo"]["cantidad"], 1)
         self.assertIsNone(r["reparacion_exitosa"]["tasa"])
         self.assertEqual(r["errores_antes"]["cantidad"], 0)
+        self.assertEqual(r["abstenciones_contingencia"]["cantidad"], 0)
 
     def test_error_no_detectado_permanece_en_denominador_global(self):
         datos = self.datos(final_error=True, intenta=False)

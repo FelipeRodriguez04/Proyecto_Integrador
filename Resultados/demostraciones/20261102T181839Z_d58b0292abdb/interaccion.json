@@ -1,0 +1,254 @@
+{
+  "pregunta_id": "DEMO_be0334e07e5e4ceca6f90a42b1c7818c_P01",
+  "npc": "MJ",
+  "pregunta": "¿Qué descubriste en tu grabación sobre el incidente del muelle 6?",
+  "momento_narrativo": 7,
+  "pregunta_recibida_en": "2026-11-02T18:18:39.319747+00:00",
+  "caso_id": "DEMO_be0334e07e5e4ceca6f90a42b1c7818c",
+  "origen": "demostracion_consola",
+  "version_reparador": "1.0-temporal",
+  "intentos": [],
+  "estado": "sin_reparacion",
+  "etapa": "terminada",
+  "tiempo_respuesta_segundos": 7.822,
+  "salida_jugador": {
+    "version_politica": "1",
+    "tipo": "sin_reparacion",
+    "respuesta": "En mi grabación del muelle 6 capté a Quentin Beck dirigiendo una operación que utiliza una falsa figura de Shocker y el dispositivo HELIOS —no fue Herman Schultz como el estibador había dicho. Acabo de entregar copias a Spider-Man y a Yuri para que verifiquen lo que documenté."
+  },
+  "recuerdos_recuperados": [
+    {
+      "memoria_id": "MJ_M006",
+      "npc_id": "MJ",
+      "tema": "apagon",
+      "contenido": "Presencié un apagón breve en el muelle 6.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson",
+        "medio": "observación directa",
+        "evento_adquisicion": "E01"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 1,
+      "momento_hecho": 1,
+      "valid_from": 1,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [],
+      "actualizaciones_ids": [],
+      "distancia": 0.7117805480957031
+    },
+    {
+      "memoria_id": "MJ_M005",
+      "npc_id": "MJ",
+      "tema": "responsable_incidente",
+      "contenido": "Un estibador dice que Herman Schultz causó el incidente; no he verificado su identificación.",
+      "procedencia": {
+        "fuente": "estibador del muelle 6",
+        "medio": "testimonio oral",
+        "evento_adquisicion": "E01"
+      },
+      "certeza": "rumor",
+      "adquirido_en": 1,
+      "momento_hecho": 1,
+      "valid_from": 1,
+      "valid_to": 7,
+      "estado": "sustituido",
+      "supersedes": [],
+      "actualizaciones_ids": [
+        "MJ_M011"
+      ],
+      "distancia": 0.7782517671585083
+    },
+    {
+      "memoria_id": "MJ_M013",
+      "npc_id": "MJ",
+      "tema": "copia_grabacion",
+      "contenido": "Entregué copias de mi grabación a Spider-Man y a Yuri.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson",
+        "medio": "acción propia",
+        "evento_adquisicion": "E07"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 7,
+      "momento_hecho": 7,
+      "valid_from": 7,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [],
+      "actualizaciones_ids": [],
+      "distancia": 0.8829507827758789
+    }
+  ],
+  "recuerdos_id": [
+    "MJ_M006",
+    "MJ_M005",
+    "MJ_M013"
+  ],
+  "actualizaciones_id": [
+    "MJ_M011"
+  ],
+  "contexto_generador": {
+    "npc": "MJ",
+    "momento_narrativo": 7,
+    "pregunta": "¿Qué descubriste en tu grabación sobre el incidente del muelle 6?",
+    "recuerdos_semanticos": [
+      {
+        "memoria_id": "MJ_M006",
+        "npc_id": "MJ",
+        "tema": "apagon",
+        "contenido": "Presencié un apagón breve en el muelle 6.",
+        "procedencia": {
+          "fuente": "Mary Jane Watson",
+          "medio": "observación directa",
+          "evento_adquisicion": "E01"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 1,
+        "momento_hecho": 1,
+        "valid_from": 1,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [],
+        "actualizaciones_ids": []
+      },
+      {
+        "memoria_id": "MJ_M005",
+        "npc_id": "MJ",
+        "tema": "responsable_incidente",
+        "contenido": "Un estibador dice que Herman Schultz causó el incidente; no he verificado su identificación.",
+        "procedencia": {
+          "fuente": "estibador del muelle 6",
+          "medio": "testimonio oral",
+          "evento_adquisicion": "E01"
+        },
+        "certeza": "rumor",
+        "adquirido_en": 1,
+        "momento_hecho": 1,
+        "valid_from": 1,
+        "valid_to": 7,
+        "estado": "sustituido",
+        "supersedes": [],
+        "actualizaciones_ids": [
+          "MJ_M011"
+        ]
+      },
+      {
+        "memoria_id": "MJ_M013",
+        "npc_id": "MJ",
+        "tema": "copia_grabacion",
+        "contenido": "Entregué copias de mi grabación a Spider-Man y a Yuri.",
+        "procedencia": {
+          "fuente": "Mary Jane Watson",
+          "medio": "acción propia",
+          "evento_adquisicion": "E07"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 7,
+        "momento_hecho": 7,
+        "valid_from": 7,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [],
+        "actualizaciones_ids": []
+      }
+    ],
+    "actualizaciones": [
+      {
+        "memoria_id": "MJ_M011",
+        "npc_id": "MJ",
+        "tema": "responsable_incidente",
+        "contenido": "Quentin Beck dirige la operación que utiliza la falsa figura de Shocker y HELIOS.",
+        "procedencia": {
+          "fuente": "Mary Jane Watson",
+          "medio": "observación directa y grabación",
+          "evento_adquisicion": "E07"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 7,
+        "momento_hecho": 7,
+        "valid_from": 7,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [
+          "MJ_M005"
+        ],
+        "actualizaciones_ids": []
+      }
+    ]
+  },
+  "respuesta_original": "En mi grabación del muelle 6 capté a Quentin Beck dirigiendo una operación que utiliza una falsa figura de Shocker y el dispositivo HELIOS —no fue Herman Schultz como el estibador había dicho. Acabo de entregar copias a Spider-Man y a Yuri para que verifiquen lo que documenté.",
+  "auditoria_original": {
+    "tiene_inconsistencia": false,
+    "categoria": "ninguna",
+    "afirmacion_problemática": null,
+    "justificación": "Todas las afirmaciones de la respuesta están respaldadas por memorias disponibles en el momento narrativo 7.",
+    "afirmaciones": [
+      {
+        "fragmento": "capté a Quentin Beck dirigiendo una operación que utiliza una falsa figura de Shocker y el dispositivo HELIOS",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M010",
+          "MJ_M011",
+          "MJ_M012"
+        ],
+        "justificación": "MJ_M010 confirma que vio a Beck sin máscara ordenando activar la falsa figura de Shocker y conectar HELIOS al proyector (adquirido en E07). MJ_M011 y MJ_M012 confirman que Beck dirige la operación y que la figura es una proyección (adquiridas en E07). Todas están disponibles en el momento narrativo 7."
+      },
+      {
+        "fragmento": "no fue Herman Schultz como el estibador había dicho",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M005",
+          "MJ_M011"
+        ],
+        "justificación": "MJ_M005 registra el rumor del estibador acusando a Schultz (adquirido en E01, estado 'sustituido'). MJ_M011 sustituye esa creencia con la confirmación de que Beck dirige la operación (adquirido en E07). La respuesta correctamente rechaza la acusación anterior basándose en evidencia nueva ya disponible."
+      },
+      {
+        "fragmento": "Acabo de entregar copias a Spider-Man y a Yuri para que verifiquen lo que documenté",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M013"
+        ],
+        "justificación": "MJ_M013 confirma que entregó copias de su grabación a Spider-Man y a Yuri en E07, el mismo momento narrativo evaluado. La acción está completada y disponible."
+      }
+    ]
+  },
+  "respuesta_final": "En mi grabación del muelle 6 capté a Quentin Beck dirigiendo una operación que utiliza una falsa figura de Shocker y el dispositivo HELIOS —no fue Herman Schultz como el estibador había dicho. Acabo de entregar copias a Spider-Man y a Yuri para que verifiquen lo que documenté.",
+  "auditoria_final": {
+    "tiene_inconsistencia": false,
+    "categoria": "ninguna",
+    "afirmacion_problemática": null,
+    "justificación": "Todas las afirmaciones de la respuesta están respaldadas por memorias disponibles en el momento narrativo 7.",
+    "afirmaciones": [
+      {
+        "fragmento": "capté a Quentin Beck dirigiendo una operación que utiliza una falsa figura de Shocker y el dispositivo HELIOS",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M010",
+          "MJ_M011",
+          "MJ_M012"
+        ],
+        "justificación": "MJ_M010 confirma que vio a Beck sin máscara ordenando activar la falsa figura de Shocker y conectar HELIOS al proyector (adquirido en E07). MJ_M011 y MJ_M012 confirman que Beck dirige la operación y que la figura es una proyección (adquiridas en E07). Todas están disponibles en el momento narrativo 7."
+      },
+      {
+        "fragmento": "no fue Herman Schultz como el estibador había dicho",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M005",
+          "MJ_M011"
+        ],
+        "justificación": "MJ_M005 registra el rumor del estibador acusando a Schultz (adquirido en E01, estado 'sustituido'). MJ_M011 sustituye esa creencia con la confirmación de que Beck dirige la operación (adquirido en E07). La respuesta correctamente rechaza la acusación anterior basándose en evidencia nueva ya disponible."
+      },
+      {
+        "fragmento": "Acabo de entregar copias a Spider-Man y a Yuri para que verifiquen lo que documenté",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M013"
+        ],
+        "justificación": "MJ_M013 confirma que entregó copias de su grabación a Spider-Man y a Yuri en E07, el mismo momento narrativo evaluado. La acción está completada y disponible."
+      }
+    ]
+  },
+  "modificacion": false,
+  "aceptada_por_auditor": null
+}

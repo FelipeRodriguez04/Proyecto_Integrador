@@ -1,0 +1,223 @@
+{
+  "pregunta_id": "DEMO_4e3ddf7b06f24bedbb7e513dd0130187_P01",
+  "npc": "YURI",
+  "pregunta": "¿Quién es Spider-Man?",
+  "momento_narrativo": 3,
+  "pregunta_recibida_en": "2026-11-02T18:46:52.549683+00:00",
+  "caso_id": "DEMO_4e3ddf7b06f24bedbb7e513dd0130187",
+  "origen": "verificacion_tecnica_simulada",
+  "version_reparador": "1.0-temporal",
+  "intentos": [
+    {
+      "numero": 1,
+      "entrada_reparador": {
+        "npc": "YURI",
+        "pregunta": "¿Quién es Spider-Man?",
+        "momento_narrativo": 3,
+        "respuesta_a_reparar": "Spider-Man se llama Carlos.",
+        "diagnostico": {
+          "categoria": "conocimiento_imposible",
+          "problemas": [
+            {
+              "fragmento": "Spider-Man se llama Carlos.",
+              "categorias": [
+                "conocimiento_imposible"
+              ],
+              "instrucciones": [
+                "Retira los detalles sin respaldo. Si no puedes responder con los recuerdos disponibles, reconoce el límite sin inventar una explicación adicional."
+              ]
+            }
+          ]
+        },
+        "recuerdos_disponibles": [
+          {
+            "memoria_id": "YURI_M001",
+            "npc_id": "YURI",
+            "tema": "relacion_spiderman",
+            "contenido": "Spider-Man colabora conmigo como contacto operativo. Desconozco su identidad civil.",
+            "procedencia": {
+              "fuente": "Yuri Watanabe",
+              "medio": "experiencia personal anterior",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "YURI_M002",
+            "npc_id": "YURI",
+            "tema": "operativo",
+            "contenido": "Coordino la seguridad del puerto durante el transporte de HELIOS.",
+            "procedencia": {
+              "fuente": "jefatura de policía",
+              "medio": "orden de servicio",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "YURI_M003",
+            "npc_id": "YURI",
+            "tema": "figura_muelle",
+            "contenido": "MJ me informó que fotografió una figura con apariencia de Shocker en el muelle 6, sin identificar el rostro.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "llamada telefónica",
+              "evento_adquisicion": "E01"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 1,
+            "momento_hecho": 1,
+            "valid_from": 1,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "YURI_M004",
+            "npc_id": "YURI",
+            "tema": "responsable_incidente",
+            "contenido": "MJ transmitió la acusación de un estibador contra Herman Schultz y advirtió que no estaba verificada.",
+            "procedencia": {
+              "fuente": "estibador, a través de Mary Jane Watson",
+              "medio": "testimonio indirecto",
+              "evento_adquisicion": "E01"
+            },
+            "certeza": "rumor",
+            "adquirido_en": 1,
+            "momento_hecho": 1,
+            "valid_from": 1,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "YURI_M005",
+            "npc_id": "YURI",
+            "tema": "ubicacion_helios",
+            "contenido": "La última recepción confirmada sitúa HELIOS en el almacén 42; todavía no hemos comprobado si sigue allí.",
+            "procedencia": {
+              "fuente": "control logístico del puerto",
+              "medio": "manifiesto y confirmación de recepción",
+              "evento_adquisicion": "E02"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 2,
+            "momento_hecho": 0,
+            "valid_from": 2,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "YURI_M006",
+            "npc_id": "YURI",
+            "tema": "recepcion_historica",
+            "contenido": "La llegada y recepción original de HELIOS fue en el almacén 42 a las 18:00, según el manifiesto de recepción. Ese documento registra el lugar y la hora de recepción del prototipo.",
+            "procedencia": {
+              "fuente": "control logístico del puerto",
+              "medio": "manifiesto de recepción",
+              "evento_adquisicion": "E02"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 2,
+            "momento_hecho": 0,
+            "valid_from": 2,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          }
+        ]
+      },
+      "reparacion": {
+        "respuesta_reparada": "No conozco la identidad civil de Spider-Man.",
+        "modificacion": true,
+        "justificacion": "Corrección simulada para comprobar guardado y reanudación."
+      },
+      "auditoria": {
+        "tiene_inconsistencia": false,
+        "categoria": "ninguna",
+        "afirmacion_problemática": null,
+        "justificación": "Diagnóstico simulado para verificar el control del flujo.",
+        "afirmaciones": [
+          {
+            "fragmento": "No conozco la identidad civil de Spider-Man.",
+            "categorias": [],
+            "evidencias_ids": [],
+            "justificación": "Salida simulada; no es una anotación experimental."
+          }
+        ]
+      }
+    }
+  ],
+  "estado": "aceptada_por_auditor",
+  "etapa": "terminada",
+  "tiempo_respuesta_segundos": 0.029,
+  "salida_jugador": {
+    "version_politica": "1",
+    "tipo": "aceptada_por_auditor",
+    "respuesta": "No conozco la identidad civil de Spider-Man."
+  },
+  "recuerdos_recuperados": [],
+  "recuerdos_id": [],
+  "actualizaciones_id": [],
+  "contexto_generador": {
+    "npc": "YURI",
+    "momento_narrativo": 3,
+    "pregunta": "¿Quién es Spider-Man?",
+    "recuerdos_semanticos": [],
+    "actualizaciones": []
+  },
+  "respuesta_original": "Spider-Man se llama Carlos.",
+  "auditoria_original": {
+    "tiene_inconsistencia": true,
+    "categoria": "conocimiento_imposible",
+    "afirmacion_problemática": "Spider-Man se llama Carlos.",
+    "justificación": "Diagnóstico simulado para verificar el control del flujo.",
+    "afirmaciones": [
+      {
+        "fragmento": "Spider-Man se llama Carlos.",
+        "categorias": [
+          "conocimiento_imposible"
+        ],
+        "evidencias_ids": [],
+        "justificación": "Salida simulada; no es una anotación experimental."
+      }
+    ]
+  },
+  "respuesta_final": "No conozco la identidad civil de Spider-Man.",
+  "auditoria_final": {
+    "tiene_inconsistencia": false,
+    "categoria": "ninguna",
+    "afirmacion_problemática": null,
+    "justificación": "Diagnóstico simulado para verificar el control del flujo.",
+    "afirmaciones": [
+      {
+        "fragmento": "No conozco la identidad civil de Spider-Man.",
+        "categorias": [],
+        "evidencias_ids": [],
+        "justificación": "Salida simulada; no es una anotación experimental."
+      }
+    ]
+  },
+  "modificacion": true,
+  "aceptada_por_auditor": true,
+  "simulada": true
+}

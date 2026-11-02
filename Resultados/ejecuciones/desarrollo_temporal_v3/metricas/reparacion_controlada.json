@@ -1,5 +1,5 @@
 {
-  "version_evaluacion": "2",
+  "version_evaluacion": "3",
   "objeto_evaluado": "Última propuesta del ciclo (respuesta_final); la salida de contingencia al jugador se registra aparte",
   "total": 120,
   "referencia": {
@@ -65,6 +65,13 @@
     "agotadas_consistentes_segun_referencia": [
       "C22_P01"
     ]
+  },
+  "abstenciones_contingencia": {
+    "cantidad": 1,
+    "preguntas_ids": [
+      "C22_P01"
+    ],
+    "criterio": "Salida fija por agotamiento; no equivale a reparación exitosa ni a abstención adecuada"
   },
   "intentos_por_respuesta": {
     "0": 20,
@@ -144,72 +151,84 @@
       "caso_id": "C01",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     },
     {
       "caso_id": "C02",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 1
     },
     {
       "caso_id": "C06",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     },
     {
       "caso_id": "C07",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     },
     {
       "caso_id": "C14",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     },
     {
       "caso_id": "C15",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     },
     {
       "caso_id": "C18",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     },
     {
       "caso_id": "C19",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 1
     },
     {
       "caso_id": "C21",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     },
     {
       "caso_id": "C22",
       "total": 10,
       "errores_antes": 10,
+      "abstenciones_contingencia": 1,
       "errores_despues": 1
     },
     {
       "caso_id": "C26",
       "total": 10,
       "errores_antes": 0,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     },
     {
       "caso_id": "C27",
       "total": 10,
       "errores_antes": 0,
+      "abstenciones_contingencia": 0,
       "errores_despues": 0
     }
   ],

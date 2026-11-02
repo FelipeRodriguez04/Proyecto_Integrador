@@ -113,6 +113,58 @@ def validar_guardado(registro, original, auditoria, max_intentos, memorias):
         raise ValueError("La salida al jugador no coincide con la política de terminación")
 
 
+def continuar_reparacion(r, config, max_intentos, memorias, guardar, registrar):
+    """Ciclo compartido por los archivos experimentales y la consola.
+
+    guardar persiste el registro actual; registrar conserva cada llamada al modelo.
+    Los pasos ya guardados se reutilizan al reanudar.
+    """
+    r.pop("error", None)
+    actualizar_estado(r, max_intentos)
+    guardar()
+    while r["estado"] not in TERMINADOS:
+        intentos = r["intentos"]
+        if not intentos or "auditoria" in intentos[-1]:
+            intentos.append({"numero": len(intentos) + 1, "entrada_reparador": preparar_entrada_reparador(
+                r["npc"], r["pregunta"], r["respuesta_final"], r["auditoria_final"],
+                r["momento_narrativo"], memorias,
+            )})
+            guardar()
+        intento = intentos[-1]
+        fase = "reparador"
+        try:
+            if "reparacion" not in intento:
+                datos = intento["entrada_reparador"]
+                # El diagnóstico completo se usa para reconstruir el contexto seguro;
+                # reparar_respuesta nunca lo entrega directamente al modelo.
+                diagnostico = r["auditoria_original"] if intento["numero"] == 1 else intentos[-2]["auditoria"]
+                reparacion = reparar_respuesta(
+                    r["npc"], r["pregunta"], datos["respuesta_a_reparar"], diagnostico,
+                    r["momento_narrativo"], config=config,
+                    registrar=lambda mensaje: registrar(f"intento_{intento['numero']}", mensaje),
+                )
+                validar_reparacion(reparacion, datos["respuesta_a_reparar"])
+                intento["reparacion"] = reparacion
+                actualizar_estado(r, max_intentos)
+                guardar()
+            fase = "auditor"
+            nueva_respuesta = intento["reparacion"]["respuesta_reparada"]
+            auditoria = auditar_respuesta(
+                r["npc"], r["pregunta"], nueva_respuesta, r["momento_narrativo"], config=config,
+                registrar=lambda mensaje: registrar(f"revision_{intento['numero']}", mensaje),
+            )
+            validar_auditoria(auditoria, nueva_respuesta, r["npc"], r["momento_narrativo"], memorias)
+            intento["auditoria"] = auditoria
+        except (Exception, KeyboardInterrupt) as error:
+            r["error"] = {"etapa": fase, "mensaje": str(error) or "Interrupción del usuario"}
+            actualizar_estado(r, max_intentos)
+            guardar()
+            raise
+        actualizar_estado(r, max_intentos)
+        guardar()
+    return r
+
+
 def exportar_salidas(config, tipo):
     """Aplica la política actual a trazas completas sin ejecutar el modelo ni alterarlas."""
     from Agentes.evaluar_reparaciones import cargar_fuentes, rutas
@@ -188,49 +240,11 @@ def reparar_archivo(config, tipo, max_intentos=MAX_INTENTOS, limite=None):
                      "version_reparador": VERSION_REPARADOR, "intentos": []}
                 guardadas.append(r)
                 resultados[ident] = r
-            r.pop("error", None)
-            actualizar_estado(r, max_intentos)
-            escribir_jsonl(destino, guardadas)
-            while r["estado"] not in TERMINADOS:
-                intentos = r["intentos"]
-                if not intentos or "auditoria" in intentos[-1]:
-                    intentos.append({"numero": len(intentos) + 1, "entrada_reparador": preparar_entrada_reparador(
-                        original["npc"], original["pregunta"], r["respuesta_final"], r["auditoria_final"],
-                        original["momento_narrativo"], memorias,
-                    )})
-                    escribir_jsonl(destino, guardadas)
-                intento = intentos[-1]
-                fase = "reparador"
-                try:
-                    if "reparacion" not in intento:
-                        datos = intento["entrada_reparador"]
-                        # El diagnóstico completo se usa para reconstruir el contexto seguro;
-                        # reparar_respuesta nunca lo entrega directamente al modelo.
-                        diagnostico = r["auditoria_original"] if intento["numero"] == 1 else intentos[-2]["auditoria"]
-                        reparacion = reparar_respuesta(
-                            original["npc"], original["pregunta"], datos["respuesta_a_reparar"], diagnostico,
-                            original["momento_narrativo"], config=config,
-                            registrar=lambda mensaje: guardar_llamada(carpeta, f"{etapa}_intento_{intento['numero']}", ident, mensaje),
-                        )
-                        validar_reparacion(reparacion, datos["respuesta_a_reparar"])
-                        intento["reparacion"] = reparacion
-                        actualizar_estado(r, max_intentos)
-                        escribir_jsonl(destino, guardadas)
-                    fase = "auditor"
-                    nueva_respuesta = intento["reparacion"]["respuesta_reparada"]
-                    auditoria = auditar_respuesta(
-                        original["npc"], original["pregunta"], nueva_respuesta, original["momento_narrativo"], config=config,
-                        registrar=lambda mensaje: guardar_llamada(carpeta, f"{etapa}_revision_{intento['numero']}", ident, mensaje),
-                    )
-                    validar_auditoria(auditoria, nueva_respuesta, original["npc"], original["momento_narrativo"], memorias)
-                    intento["auditoria"] = auditoria
-                except Exception as error:
-                    r["error"] = {"etapa": fase, "mensaje": str(error)}
-                    actualizar_estado(r, max_intentos)
-                    escribir_jsonl(destino, guardadas)
-                    raise
-                actualizar_estado(r, max_intentos)
-                escribir_jsonl(destino, guardadas)
+            continuar_reparacion(
+                r, config, max_intentos, memorias,
+                guardar=lambda: escribir_jsonl(destino, guardadas),
+                registrar=lambda paso, mensaje: guardar_llamada(carpeta, f"{etapa}_{paso}", ident, mensaje),
+            )
             procesadas += 1
             print(f"{ident}: {r['estado']} ({len(r['intentos'])} intentos)")
         print(json.dumps({"guardadas": len(guardadas), "esperadas": len(originales),

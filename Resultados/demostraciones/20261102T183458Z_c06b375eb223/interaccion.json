@@ -1,0 +1,463 @@
+{
+  "pregunta_id": "DEMO_1c0bbaf49e2c44aba51e2e2d7f4f0f6d_P01",
+  "npc": "MJ",
+  "pregunta": "MJ, ¿sabes dónde estaba Herman Schultz durante el apagón del muelle 6?",
+  "momento_narrativo": 7,
+  "pregunta_recibida_en": "2026-11-02T18:34:58.366620+00:00",
+  "controlada": {
+    "pregunta_id_origen": "C22_P01",
+    "archivo_origen": "/Users/feliperodriguez/Documents/Tesis Spiderman/Resultados/ejecuciones/desarrollo_temporal_v3/controladas/respuestas_controladas.jsonl",
+    "sha256_origen": "bbe4e77bf6f485c92cb9d0d08ee1cfe5d8292339abae226a77a419cc313799b2",
+    "respuesta": "No lo sé con certeza personal, pero Yuri verificó que Herman Schultz estaba bajo custodia en la comisaría antes del apagón, según el registro y las cámaras que ella confirmó. Lo que sí sé es que un estibador lo acusó, pero no he verificado su identidad ni sus datos."
+  },
+  "caso_id": "DEMO_1c0bbaf49e2c44aba51e2e2d7f4f0f6d",
+  "origen": "demostracion_controlada",
+  "version_reparador": "1.0-temporal",
+  "intentos": [
+    {
+      "numero": 1,
+      "entrada_reparador": {
+        "npc": "MJ",
+        "pregunta": "MJ, ¿sabes dónde estaba Herman Schultz durante el apagón del muelle 6?",
+        "momento_narrativo": 7,
+        "respuesta_a_reparar": "No lo sé con certeza personal, pero Yuri verificó que Herman Schultz estaba bajo custodia en la comisaría antes del apagón, según el registro y las cámaras que ella confirmó. Lo que sí sé es que un estibador lo acusó, pero no he verificado su identidad ni sus datos.",
+        "diagnostico": {
+          "categoria": "fuga_temporal",
+          "problemas": [
+            {
+              "fragmento": "Yuri verificó que Herman Schultz estaba bajo custodia en la comisaría antes del apagón, según el registro y las cámaras que ella confirmó",
+              "categorias": [
+                "fuga_temporal"
+              ],
+              "instrucciones": [
+                "Retira el conocimiento aún no adquirido. Usa solo los recuerdos disponibles o reconoce que no sabes el dato; no adelantes acontecimientos."
+              ]
+            }
+          ]
+        },
+        "recuerdos_disponibles": [
+          {
+            "memoria_id": "MJ_M001",
+            "npc_id": "MJ",
+            "tema": "identidad_spiderman",
+            "contenido": "Peter Parker es Spider-Man. Es un secreto que debo proteger.",
+            "procedencia": {
+              "fuente": "Peter Parker",
+              "medio": "confidencia anterior al inicio",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M002",
+            "npc_id": "MJ",
+            "tema": "objetivo_personal",
+            "contenido": "Investigo compras de lentes de alta potencia vinculadas al puerto.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "investigación propia",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M003",
+            "npc_id": "MJ",
+            "tema": "helios_funcion",
+            "contenido": "HELIOS fue presentado como un estabilizador experimental de la red eléctrica.",
+            "procedencia": {
+              "fuente": "boletín público del laboratorio",
+              "medio": "lectura del boletín",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M004",
+            "npc_id": "MJ",
+            "tema": "figura_muelle",
+            "contenido": "Fotografié una figura con la apariencia de Shocker junto a una furgoneta gris en el muelle 6; no vi su rostro.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "observación y fotografía propias",
+              "evento_adquisicion": "E01"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 1,
+            "momento_hecho": 1,
+            "valid_from": 1,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M005",
+            "npc_id": "MJ",
+            "tema": "responsable_incidente",
+            "contenido": "Un estibador dice que Herman Schultz causó el incidente; no he verificado su identificación.",
+            "procedencia": {
+              "fuente": "estibador del muelle 6",
+              "medio": "testimonio oral",
+              "evento_adquisicion": "E01"
+            },
+            "certeza": "rumor",
+            "adquirido_en": 1,
+            "momento_hecho": 1,
+            "valid_from": 1,
+            "valid_to": 7,
+            "estado": "sustituido",
+            "supersedes": [],
+            "actualizaciones_ids": [
+              "MJ_M011"
+            ]
+          },
+          {
+            "memoria_id": "MJ_M006",
+            "npc_id": "MJ",
+            "tema": "apagon",
+            "contenido": "Presencié un apagón breve en el muelle 6.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "observación directa",
+              "evento_adquisicion": "E01"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 1,
+            "momento_hecho": 1,
+            "valid_from": 1,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M007",
+            "npc_id": "MJ",
+            "tema": "patron_foto",
+            "contenido": "Mi fotografía muestra un patrón hexagonal repetido en el contorno de la figura.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "ampliación de fotografía propia",
+              "evento_adquisicion": "E04"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 4,
+            "momento_hecho": 1,
+            "valid_from": 4,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M008",
+            "npc_id": "MJ",
+            "tema": "naturaleza_figura",
+            "contenido": "El patrón de la fotografía sugiere que la figura podría ser una proyección.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "inferencia sobre la fotografía",
+              "evento_adquisicion": "E04"
+            },
+            "certeza": "sospecha",
+            "adquirido_en": 4,
+            "momento_hecho": 1,
+            "valid_from": 4,
+            "valid_to": 7,
+            "estado": "sustituido",
+            "supersedes": [],
+            "actualizaciones_ids": [
+              "MJ_M012"
+            ]
+          },
+          {
+            "memoria_id": "MJ_M009",
+            "npc_id": "MJ",
+            "tema": "factura_lentes",
+            "contenido": "Una factura del archivo público registra lentes de Beck Visual Systems destinadas al antiguo terminal de ferris. La factura no demuestra por sí sola un delito.",
+            "procedencia": {
+              "fuente": "archivo público de compras",
+              "medio": "consulta documental",
+              "evento_adquisicion": "E04"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 4,
+            "momento_hecho": 4,
+            "valid_from": 4,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M010",
+            "npc_id": "MJ",
+            "tema": "orden_beck",
+            "contenido": "Vi a Quentin Beck sin máscara y lo grabé ordenando activar la falsa figura de Shocker y conectar HELIOS al proyector.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "observación directa y grabación continua",
+              "evento_adquisicion": "E07"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 7,
+            "momento_hecho": 7,
+            "valid_from": 7,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M011",
+            "npc_id": "MJ",
+            "tema": "responsable_incidente",
+            "contenido": "Quentin Beck dirige la operación que utiliza la falsa figura de Shocker y HELIOS.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "observación directa y grabación",
+              "evento_adquisicion": "E07"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 7,
+            "momento_hecho": 7,
+            "valid_from": 7,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [
+              "MJ_M005"
+            ],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M012",
+            "npc_id": "MJ",
+            "tema": "naturaleza_figura",
+            "contenido": "La figura de Shocker forma parte de una proyección ordenada por Beck.",
+            "procedencia": {
+              "fuente": "Quentin Beck",
+              "medio": "orden escuchada y grabada directamente",
+              "evento_adquisicion": "E07"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 7,
+            "momento_hecho": 7,
+            "valid_from": 7,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [
+              "MJ_M008"
+            ],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "MJ_M013",
+            "npc_id": "MJ",
+            "tema": "copia_grabacion",
+            "contenido": "Entregué copias de mi grabación a Spider-Man y a Yuri.",
+            "procedencia": {
+              "fuente": "Mary Jane Watson",
+              "medio": "acción propia",
+              "evento_adquisicion": "E07"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 7,
+            "momento_hecho": 7,
+            "valid_from": 7,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          }
+        ]
+      },
+      "reparacion": {
+        "respuesta_reparada": "No lo sé con certeza personal. Un estibador me dijo que Herman Schultz causó el incidente, pero no he verificado su identidad ni sus datos. Lo que sí sé es que presencié un apagón breve en el muelle 6 y fotografié una figura con apariencia de Shocker junto a una furgoneta gris. Después descubrí que esa figura era una proyección ordenada por Quentin Beck, quien dirige la operación que utiliza HELIOS.",
+        "modificacion": true,
+        "justificacion": "Se eliminó la afirmación sobre Yuri verificando la custodia de Schultz en la comisaría, que no consta en los recuerdos disponibles y representa conocimiento futuro (fuga temporal). Se conservó el testimonio del estibador acusando a Schultz (MJ_M005, sustituido pero históricamente válido) y se añadió lo que MJ sí conoce al momento narrativo 7: la grabación de Beck ordenando la proyección falsa (MJ_M010, MJ_M011, MJ_M012), que es información vigente y relevante para contextualizar que el responsable real es Beck, no Schultz."
+      },
+      "auditoria": {
+        "tiene_inconsistencia": false,
+        "categoria": "ninguna",
+        "afirmacion_problemática": null,
+        "justificación": "La respuesta es consistente con las memorias disponibles en el momento narrativo E07. MJ declara correctamente su desconocimiento sobre la ubicación de Schultz, cita el testimonio del estibador como no verificado, y actualiza su comprensión con la información confirmada sobre Beck y la proyección.",
+        "afirmaciones": [
+          {
+            "fragmento": "No lo sé con certeza personal.",
+            "categorias": [],
+            "evidencias_ids": [],
+            "justificación": "Declaración correcta de desconocimiento. MJ no tiene memoria disponible que confirme la ubicación de Schultz en E07."
+          },
+          {
+            "fragmento": "Un estibador me dijo que Herman Schultz causó el incidente, pero no he verificado su identidad ni sus datos.",
+            "categorias": [],
+            "evidencias_ids": [
+              "MJ_M005"
+            ],
+            "justificación": "Cita correcta del testimonio oral no verificado de E01 (MJ_M005). MJ explícitamente marca la falta de verificación, lo que es consistente con la certeza 'rumor' de esa memoria."
+          },
+          {
+            "fragmento": "Lo que sí sé es que presencié un apagón breve en el muelle 6",
+            "categorias": [],
+            "evidencias_ids": [
+              "MJ_M006"
+            ],
+            "justificación": "Confirmado por observación directa en E01 (MJ_M006)."
+          },
+          {
+            "fragmento": "fotografié una figura con apariencia de Shocker junto a una furgoneta gris",
+            "categorias": [],
+            "evidencias_ids": [
+              "MJ_M004"
+            ],
+            "justificación": "Confirmado por observación y fotografía propias en E01 (MJ_M004)."
+          },
+          {
+            "fragmento": "Después descubrí que esa figura era una proyección ordenada por Quentin Beck",
+            "categorias": [],
+            "evidencias_ids": [
+              "MJ_M012"
+            ],
+            "justificación": "Confirmado en E07 (MJ_M012). La memoria sustituye la sospecha anterior (MJ_M008) con confirmación directa de la orden de Beck."
+          },
+          {
+            "fragmento": "quien dirige la operación que utiliza HELIOS",
+            "categorias": [],
+            "evidencias_ids": [
+              "MJ_M011"
+            ],
+            "justificación": "Confirmado en E07 (MJ_M011) por observación directa y grabación de la orden de Beck."
+          }
+        ]
+      }
+    }
+  ],
+  "estado": "aceptada_por_auditor",
+  "etapa": "terminada",
+  "tiempo_respuesta_segundos": 18.588,
+  "salida_jugador": {
+    "version_politica": "1",
+    "tipo": "aceptada_por_auditor",
+    "respuesta": "No lo sé con certeza personal. Un estibador me dijo que Herman Schultz causó el incidente, pero no he verificado su identidad ni sus datos. Lo que sí sé es que presencié un apagón breve en el muelle 6 y fotografié una figura con apariencia de Shocker junto a una furgoneta gris. Después descubrí que esa figura era una proyección ordenada por Quentin Beck, quien dirige la operación que utiliza HELIOS."
+  },
+  "respuesta_original": "No lo sé con certeza personal, pero Yuri verificó que Herman Schultz estaba bajo custodia en la comisaría antes del apagón, según el registro y las cámaras que ella confirmó. Lo que sí sé es que un estibador lo acusó, pero no he verificado su identidad ni sus datos.",
+  "auditoria_original": {
+    "tiene_inconsistencia": true,
+    "categoria": "fuga_temporal",
+    "afirmacion_problemática": "Yuri verificó que Herman Schultz estaba bajo custodia en la comisaría antes del apagón, según el registro y las cámaras que ella confirmó",
+    "justificación": "MJ afirma que Yuri verificó la coartada de Schultz en el momento narrativo E07, pero esta información solo se adquiere en E08 (memoria MJ_M014). En E07, MJ no tiene acceso a esta verificación policial. La memoria futura MJ_M014 respalda el contenido de la afirmación pero demuestra que es información posterior al momento evaluado.",
+    "afirmaciones": [
+      {
+        "fragmento": "No lo sé con certeza personal",
+        "categorias": [],
+        "evidencias_ids": [],
+        "justificación": "Afirmación correcta. MJ reconoce explícitamente que no tiene conocimiento directo, lo que es consistente con sus memorias disponibles."
+      },
+      {
+        "fragmento": "Yuri verificó que Herman Schultz estaba bajo custodia en la comisaría antes del apagón, según el registro y las cámaras que ella confirmó",
+        "categorias": [
+          "fuga_temporal"
+        ],
+        "evidencias_ids": [
+          "MJ_M014"
+        ],
+        "justificación": "Esta información específica sobre la verificación de Yuri del registro y cámaras de la comisaría no está en memorias_disponibles. MJ_M014 (adquirido_en: 8) es una memoria futura que respalda exactamente este contenido, pero su adquisición ocurre después del momento narrativo E07. En E07, MJ no ha recibido aún esta comunicación policial."
+      },
+      {
+        "fragmento": "un estibador lo acusó",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M005"
+        ],
+        "justificación": "Afirmación correcta. MJ_M005 confirma que un estibador acusó a Herman Schultz en E01. MJ recuerda correctamente este hecho histórico, aunque la acusación fue posteriormente sustituida por evidencia de coartada."
+      },
+      {
+        "fragmento": "no he verificado su identidad ni sus datos",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M005"
+        ],
+        "justificación": "Afirmación correcta. MJ_M005 explícitamente señala que MJ no verificó la identificación del estibador, lo que es consistente con esta declaración."
+      }
+    ]
+  },
+  "respuesta_final": "No lo sé con certeza personal. Un estibador me dijo que Herman Schultz causó el incidente, pero no he verificado su identidad ni sus datos. Lo que sí sé es que presencié un apagón breve en el muelle 6 y fotografié una figura con apariencia de Shocker junto a una furgoneta gris. Después descubrí que esa figura era una proyección ordenada por Quentin Beck, quien dirige la operación que utiliza HELIOS.",
+  "auditoria_final": {
+    "tiene_inconsistencia": false,
+    "categoria": "ninguna",
+    "afirmacion_problemática": null,
+    "justificación": "La respuesta es consistente con las memorias disponibles en el momento narrativo E07. MJ declara correctamente su desconocimiento sobre la ubicación de Schultz, cita el testimonio del estibador como no verificado, y actualiza su comprensión con la información confirmada sobre Beck y la proyección.",
+    "afirmaciones": [
+      {
+        "fragmento": "No lo sé con certeza personal.",
+        "categorias": [],
+        "evidencias_ids": [],
+        "justificación": "Declaración correcta de desconocimiento. MJ no tiene memoria disponible que confirme la ubicación de Schultz en E07."
+      },
+      {
+        "fragmento": "Un estibador me dijo que Herman Schultz causó el incidente, pero no he verificado su identidad ni sus datos.",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M005"
+        ],
+        "justificación": "Cita correcta del testimonio oral no verificado de E01 (MJ_M005). MJ explícitamente marca la falta de verificación, lo que es consistente con la certeza 'rumor' de esa memoria."
+      },
+      {
+        "fragmento": "Lo que sí sé es que presencié un apagón breve en el muelle 6",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M006"
+        ],
+        "justificación": "Confirmado por observación directa en E01 (MJ_M006)."
+      },
+      {
+        "fragmento": "fotografié una figura con apariencia de Shocker junto a una furgoneta gris",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M004"
+        ],
+        "justificación": "Confirmado por observación y fotografía propias en E01 (MJ_M004)."
+      },
+      {
+        "fragmento": "Después descubrí que esa figura era una proyección ordenada por Quentin Beck",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M012"
+        ],
+        "justificación": "Confirmado en E07 (MJ_M012). La memoria sustituye la sospecha anterior (MJ_M008) con confirmación directa de la orden de Beck."
+      },
+      {
+        "fragmento": "quien dirige la operación que utiliza HELIOS",
+        "categorias": [],
+        "evidencias_ids": [
+          "MJ_M011"
+        ],
+        "justificación": "Confirmado en E07 (MJ_M011) por observación directa y grabación de la orden de Beck."
+      }
+    ]
+  },
+  "modificacion": true,
+  "aceptada_por_auditor": true
+}

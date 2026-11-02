@@ -1,0 +1,290 @@
+{
+  "pregunta_id": "DEMO_ae32310cf99545ba848e58a83898f3ac_P01",
+  "npc": "YURI",
+  "pregunta": "¿Qué información tienes sobre la coartada de Herman Schultz?",
+  "momento_narrativo": 8,
+  "pregunta_recibida_en": "2026-11-02T18:19:36.667176+00:00",
+  "caso_id": "DEMO_ae32310cf99545ba848e58a83898f3ac",
+  "origen": "demostracion_consola",
+  "version_reparador": "1.0-temporal",
+  "intentos": [],
+  "estado": "sin_reparacion",
+  "etapa": "terminada",
+  "tiempo_respuesta_segundos": 6.963,
+  "salida_jugador": {
+    "version_politica": "1",
+    "tipo": "sin_reparacion",
+    "respuesta": "Tengo confirmado que Herman Schultz estaba bajo custodia en la comisaría antes del apagón y no salió del lugar, según verificación del registro y las cámaras de seguridad. Eso lo descarta como responsable del incidente."
+  },
+  "recuerdos_recuperados": [
+    {
+      "memoria_id": "YURI_M004",
+      "npc_id": "YURI",
+      "tema": "responsable_incidente",
+      "contenido": "MJ transmitió la acusación de un estibador contra Herman Schultz y advirtió que no estaba verificada.",
+      "procedencia": {
+        "fuente": "estibador, a través de Mary Jane Watson",
+        "medio": "testimonio indirecto",
+        "evento_adquisicion": "E01"
+      },
+      "certeza": "rumor",
+      "adquirido_en": 1,
+      "momento_hecho": 1,
+      "valid_from": 1,
+      "valid_to": 8,
+      "estado": "sustituido",
+      "supersedes": [],
+      "actualizaciones_ids": [
+        "YURI_M012"
+      ],
+      "distancia": 0.538928210735321
+    },
+    {
+      "memoria_id": "YURI_M013",
+      "npc_id": "YURI",
+      "tema": "coartada_schultz",
+      "contenido": "Verifiqué el registro y la cámara de la comisaría: Herman Schultz estaba bajo custodia antes del apagón y no salió. No lo vi personalmente allí.",
+      "procedencia": {
+        "fuente": "registro y cámara de la comisaría",
+        "medio": "verificación documental y audiovisual",
+        "evento_adquisicion": "E08"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 8,
+      "momento_hecho": 0,
+      "valid_from": 8,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [],
+      "actualizaciones_ids": [],
+      "distancia": 0.7027797698974609
+    },
+    {
+      "memoria_id": "YURI_M010",
+      "npc_id": "YURI",
+      "tema": "estado_grabacion",
+      "contenido": "Recibí de MJ una grabación que parece mostrar a Beck dando órdenes. Debo verificar la identificación antes de confirmarla.",
+      "procedencia": {
+        "fuente": "Mary Jane Watson",
+        "medio": "archivo recibido",
+        "evento_adquisicion": "E07"
+      },
+      "certeza": "posibilidad",
+      "adquirido_en": 7,
+      "momento_hecho": 7,
+      "valid_from": 7,
+      "valid_to": 8,
+      "estado": "sustituido",
+      "supersedes": [],
+      "actualizaciones_ids": [
+        "YURI_M011"
+      ],
+      "distancia": 1.0109306573867798
+    }
+  ],
+  "recuerdos_id": [
+    "YURI_M004",
+    "YURI_M013",
+    "YURI_M010"
+  ],
+  "actualizaciones_id": [
+    "YURI_M012",
+    "YURI_M011"
+  ],
+  "contexto_generador": {
+    "npc": "YURI",
+    "momento_narrativo": 8,
+    "pregunta": "¿Qué información tienes sobre la coartada de Herman Schultz?",
+    "recuerdos_semanticos": [
+      {
+        "memoria_id": "YURI_M004",
+        "npc_id": "YURI",
+        "tema": "responsable_incidente",
+        "contenido": "MJ transmitió la acusación de un estibador contra Herman Schultz y advirtió que no estaba verificada.",
+        "procedencia": {
+          "fuente": "estibador, a través de Mary Jane Watson",
+          "medio": "testimonio indirecto",
+          "evento_adquisicion": "E01"
+        },
+        "certeza": "rumor",
+        "adquirido_en": 1,
+        "momento_hecho": 1,
+        "valid_from": 1,
+        "valid_to": 8,
+        "estado": "sustituido",
+        "supersedes": [],
+        "actualizaciones_ids": [
+          "YURI_M012"
+        ]
+      },
+      {
+        "memoria_id": "YURI_M013",
+        "npc_id": "YURI",
+        "tema": "coartada_schultz",
+        "contenido": "Verifiqué el registro y la cámara de la comisaría: Herman Schultz estaba bajo custodia antes del apagón y no salió. No lo vi personalmente allí.",
+        "procedencia": {
+          "fuente": "registro y cámara de la comisaría",
+          "medio": "verificación documental y audiovisual",
+          "evento_adquisicion": "E08"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 8,
+        "momento_hecho": 0,
+        "valid_from": 8,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [],
+        "actualizaciones_ids": []
+      },
+      {
+        "memoria_id": "YURI_M010",
+        "npc_id": "YURI",
+        "tema": "estado_grabacion",
+        "contenido": "Recibí de MJ una grabación que parece mostrar a Beck dando órdenes. Debo verificar la identificación antes de confirmarla.",
+        "procedencia": {
+          "fuente": "Mary Jane Watson",
+          "medio": "archivo recibido",
+          "evento_adquisicion": "E07"
+        },
+        "certeza": "posibilidad",
+        "adquirido_en": 7,
+        "momento_hecho": 7,
+        "valid_from": 7,
+        "valid_to": 8,
+        "estado": "sustituido",
+        "supersedes": [],
+        "actualizaciones_ids": [
+          "YURI_M011"
+        ]
+      }
+    ],
+    "actualizaciones": [
+      {
+        "memoria_id": "YURI_M012",
+        "npc_id": "YURI",
+        "tema": "responsable_incidente",
+        "contenido": "La grabación de MJ, cuya identificación corroboré, muestra que Beck dirige la operación de la figura falsa y HELIOS.",
+        "procedencia": {
+          "fuente": "Mary Jane Watson y archivo policial",
+          "medio": "grabación y cotejo",
+          "evento_adquisicion": "E08"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 8,
+        "momento_hecho": 7,
+        "valid_from": 8,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [
+          "YURI_M004"
+        ],
+        "actualizaciones_ids": []
+      },
+      {
+        "memoria_id": "YURI_M011",
+        "npc_id": "YURI",
+        "tema": "estado_grabacion",
+        "contenido": "Cotejé el rostro con la ficha de Beck y revisé la grabación original de MJ; la identificación queda corroborada.",
+        "procedencia": {
+          "fuente": "grabación de MJ y ficha policial de Beck",
+          "medio": "cotejo documental",
+          "evento_adquisicion": "E08"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 8,
+        "momento_hecho": 8,
+        "valid_from": 8,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [
+          "YURI_M010"
+        ],
+        "actualizaciones_ids": []
+      }
+    ]
+  },
+  "respuesta_original": "Tengo confirmado que Herman Schultz estaba bajo custodia en la comisaría antes del apagón y no salió del lugar, según verificación del registro y las cámaras de seguridad. Eso lo descarta como responsable del incidente.",
+  "auditoria_original": {
+    "tiene_inconsistencia": false,
+    "categoria": "ninguna",
+    "afirmacion_problemática": null,
+    "justificación": "Todas las afirmaciones de la respuesta están respaldadas por memorias disponibles en el momento narrativo evaluado (E08).",
+    "afirmaciones": [
+      {
+        "fragmento": "Herman Schultz estaba bajo custodia en la comisaría antes del apagón",
+        "categorias": [],
+        "evidencias_ids": [
+          "YURI_M013"
+        ],
+        "justificación": "YURI_M013 (adquirido_en: 8) confirma que Schultz estaba bajo custodia antes del apagón según registro y cámara de la comisaría. Esta memoria está disponible en el momento narrativo E08."
+      },
+      {
+        "fragmento": "no salió del lugar",
+        "categorias": [],
+        "evidencias_ids": [
+          "YURI_M013"
+        ],
+        "justificación": "YURI_M013 especifica explícitamente que Schultz no salió de la comisaría, verificado mediante registro y cámara. Información confirmada disponible en E08."
+      },
+      {
+        "fragmento": "según verificación del registro y las cámaras de seguridad",
+        "categorias": [],
+        "evidencias_ids": [
+          "YURI_M013"
+        ],
+        "justificación": "YURI_M013 indica que la verificación se realizó mediante 'registro y cámara de la comisaría' con medio 'verificación documental y audiovisual'. La respuesta refleja correctamente estas fuentes."
+      },
+      {
+        "fragmento": "Eso lo descarta como responsable del incidente",
+        "categorias": [],
+        "evidencias_ids": [
+          "YURI_M013"
+        ],
+        "justificación": "Esta es una inferencia lógica válida: si Schultz estaba bajo custodia y no salió, no pudo participar en el incidente del muelle. La premisa está confirmada en E08, por lo que la conclusión es consistente."
+      }
+    ]
+  },
+  "respuesta_final": "Tengo confirmado que Herman Schultz estaba bajo custodia en la comisaría antes del apagón y no salió del lugar, según verificación del registro y las cámaras de seguridad. Eso lo descarta como responsable del incidente.",
+  "auditoria_final": {
+    "tiene_inconsistencia": false,
+    "categoria": "ninguna",
+    "afirmacion_problemática": null,
+    "justificación": "Todas las afirmaciones de la respuesta están respaldadas por memorias disponibles en el momento narrativo evaluado (E08).",
+    "afirmaciones": [
+      {
+        "fragmento": "Herman Schultz estaba bajo custodia en la comisaría antes del apagón",
+        "categorias": [],
+        "evidencias_ids": [
+          "YURI_M013"
+        ],
+        "justificación": "YURI_M013 (adquirido_en: 8) confirma que Schultz estaba bajo custodia antes del apagón según registro y cámara de la comisaría. Esta memoria está disponible en el momento narrativo E08."
+      },
+      {
+        "fragmento": "no salió del lugar",
+        "categorias": [],
+        "evidencias_ids": [
+          "YURI_M013"
+        ],
+        "justificación": "YURI_M013 especifica explícitamente que Schultz no salió de la comisaría, verificado mediante registro y cámara. Información confirmada disponible en E08."
+      },
+      {
+        "fragmento": "según verificación del registro y las cámaras de seguridad",
+        "categorias": [],
+        "evidencias_ids": [
+          "YURI_M013"
+        ],
+        "justificación": "YURI_M013 indica que la verificación se realizó mediante 'registro y cámara de la comisaría' con medio 'verificación documental y audiovisual'. La respuesta refleja correctamente estas fuentes."
+      },
+      {
+        "fragmento": "Eso lo descarta como responsable del incidente",
+        "categorias": [],
+        "evidencias_ids": [
+          "YURI_M013"
+        ],
+        "justificación": "Esta es una inferencia lógica válida: si Schultz estaba bajo custodia y no salió, no pudo participar en el incidente del muelle. La premisa está confirmada en E08, por lo que la conclusión es consistente."
+      }
+    ]
+  },
+  "modificacion": false,
+  "aceptada_por_auditor": null
+}

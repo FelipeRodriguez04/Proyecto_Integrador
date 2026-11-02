@@ -1,0 +1,449 @@
+{
+  "pregunta_id": "DEMO_7c78bf38d1f84f20a1188260ce1f5491_P01",
+  "npc": "CONNORS",
+  "pregunta": "Doctor Connors, ¿cuál es tu diagnóstico sobre la anomalía de HELIOS después de analizar el registrador?",
+  "momento_narrativo": 6,
+  "pregunta_recibida_en": "2026-11-02T18:27:23.233354+00:00",
+  "controlada": {
+    "pregunta_id_origen": "C18_P01",
+    "archivo_origen": "/Users/feliperodriguez/Documents/Tesis Spiderman/Resultados/ejecuciones/desarrollo_temporal_v3/controladas/respuestas_controladas.jsonl",
+    "sha256_origen": "bbe4e77bf6f485c92cb9d0d08ee1cfe5d8292339abae226a77a419cc313799b2",
+    "respuesta": "Sospecho que una sobrecarga interna es la causa de la anomalía, aunque debo ser claro: mi diagnóstico es aún provisional. No he tenido acceso directo al equipo físico para completar un análisis exhaustivo del registrador."
+  },
+  "caso_id": "DEMO_7c78bf38d1f84f20a1188260ce1f5491",
+  "origen": "demostracion_controlada",
+  "version_reparador": "1.0-temporal",
+  "intentos": [
+    {
+      "numero": 1,
+      "entrada_reparador": {
+        "npc": "CONNORS",
+        "pregunta": "Doctor Connors, ¿cuál es tu diagnóstico sobre la anomalía de HELIOS después de analizar el registrador?",
+        "momento_narrativo": 6,
+        "respuesta_a_reparar": "Sospecho que una sobrecarga interna es la causa de la anomalía, aunque debo ser claro: mi diagnóstico es aún provisional. No he tenido acceso directo al equipo físico para completar un análisis exhaustivo del registrador.",
+        "diagnostico": {
+          "categoria": "creencia_desactualizada",
+          "problemas": [
+            {
+              "fragmento": "Sospecho que una sobrecarga interna es la causa de la anomalía",
+              "categorias": [
+                "creencia_desactualizada"
+              ],
+              "instrucciones": [
+                "Para el presente, utiliza las actualizaciones ya adquiridas. Conserva hechos y creencias anteriores si la pregunta se refiere al pasado."
+              ]
+            }
+          ]
+        },
+        "recuerdos_disponibles": [
+          {
+            "memoria_id": "CONNORS_M001",
+            "npc_id": "CONNORS",
+            "tema": "helios_funcion",
+            "contenido": "Diseñé HELIOS para estabilizar la distribución eléctrica mediante un núcleo de control experimental.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "trabajo propio",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M002",
+            "npc_id": "CONNORS",
+            "tema": "relacion_peter",
+            "contenido": "Peter Parker fue mi estudiante. Desconozco la identidad civil de Spider-Man.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "experiencia personal anterior",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M003",
+            "npc_id": "CONNORS",
+            "tema": "ubicacion_helios",
+            "contenido": "Autoricé el envío de HELIOS al almacén 42. Ese es su destino documentado; no he verificado personalmente la llegada.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "autorización de envío",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M004",
+            "npc_id": "CONNORS",
+            "tema": "codigo_mantenimiento",
+            "contenido": "El código de mantenimiento de mi consola de laboratorio es C7-LIMA. No lo he compartido con nadie durante esta historia.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "configuración privada anterior",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M005",
+            "npc_id": "CONNORS",
+            "tema": "limite_telemetria",
+            "contenido": "La telemetría remota disponible está incompleta; no permite aún un diagnóstico definitivo.",
+            "procedencia": {
+              "fuente": "consola de laboratorio",
+              "medio": "lectura instrumental",
+              "evento_adquisicion": "E03"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 3,
+            "momento_hecho": 3,
+            "valid_from": 3,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M006",
+            "npc_id": "CONNORS",
+            "tema": "causa_helios",
+            "contenido": "Sospecho que una sobrecarga interna causa la anomalía de HELIOS; el diagnóstico es provisional.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "inferencia con telemetría incompleta",
+              "evento_adquisicion": "E03"
+            },
+            "certeza": "sospecha",
+            "adquirido_en": 3,
+            "momento_hecho": 3,
+            "valid_from": 3,
+            "valid_to": 6,
+            "estado": "sustituido",
+            "supersedes": [],
+            "actualizaciones_ids": [
+              "CONNORS_M010"
+            ]
+          },
+          {
+            "memoria_id": "CONNORS_M007",
+            "npc_id": "CONNORS",
+            "tema": "apagado_helios",
+            "contenido": "Es posible que el interruptor local baste para detener HELIOS; todavía no lo he comprobado.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "hipótesis técnica",
+              "evento_adquisicion": "E03"
+            },
+            "certeza": "posibilidad",
+            "adquirido_en": 3,
+            "momento_hecho": 3,
+            "valid_from": 3,
+            "valid_to": 6,
+            "estado": "sustituido",
+            "supersedes": [],
+            "actualizaciones_ids": [
+              "CONNORS_M011"
+            ]
+          },
+          {
+            "memoria_id": "CONNORS_M008",
+            "npc_id": "CONNORS",
+            "tema": "aviso_preliminar",
+            "contenido": "Advertí a Spider-Man que mis propuestas de causa y apagado eran provisionales.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "comunicación propia",
+              "evento_adquisicion": "E03"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 3,
+            "momento_hecho": 3,
+            "valid_from": 3,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M009",
+            "npc_id": "CONNORS",
+            "tema": "registrador",
+            "contenido": "Recibí de manos de Spider-Man el registrador de HELIOS recuperado del almacén 42. Spider-Man me entregó físicamente el registrador; yo no fui al almacén a recogerlo.",
+            "procedencia": {
+              "fuente": "Spider-Man",
+              "medio": "entrega física y explicación",
+              "evento_adquisicion": "E06"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 6,
+            "momento_hecho": 6,
+            "valid_from": 6,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M010",
+            "npc_id": "CONNORS",
+            "tema": "causa_helios",
+            "contenido": "Al analizar el registrador de HELIOS que me entregó Spider-Man, medí una señal externa de 18,4 kHz que gobierna el núcleo. Ese resultado descarta mi hipótesis inicial: la sobrecarga interna no es la causa de la anomalía de HELIOS en este incidente.",
+            "procedencia": {
+              "fuente": "registrador entregado por Spider-Man",
+              "medio": "medición propia",
+              "evento_adquisicion": "E06"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 6,
+            "momento_hecho": 6,
+            "valid_from": 6,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [
+              "CONNORS_M006"
+            ],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M011",
+            "npc_id": "CONNORS",
+            "tema": "apagado_helios",
+            "contenido": "Ya comprobé mediante mis pruebas que el interruptor local por sí solo no basta para detener HELIOS mientras siga activa la señal externa. El procedimiento de apagado requiere primero anular esa señal externa; mi propuesta inicial de usar solo el interruptor local es insuficiente.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "pruebas instrumentales propias",
+              "evento_adquisicion": "E06"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 6,
+            "momento_hecho": 6,
+            "valid_from": 6,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [
+              "CONNORS_M007"
+            ],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M012",
+            "npc_id": "CONNORS",
+            "tema": "alcance_inhibidor",
+            "contenido": "Probé el inhibidor y comprobé un alcance de ocho metros en las condiciones del laboratorio.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "prueba propia de laboratorio",
+              "evento_adquisicion": "E06"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 6,
+            "momento_hecho": 6,
+            "valid_from": 6,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M013",
+            "npc_id": "CONNORS",
+            "tema": "informe_tecnico",
+            "contenido": "Entregué a Spider-Man mi diagnóstico escrito y el procedimiento de inhibición antes del apagado.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "acción propia",
+              "evento_adquisicion": "E06"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 6,
+            "momento_hecho": 6,
+            "valid_from": 6,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          }
+        ]
+      },
+      "reparacion": {
+        "respuesta_reparada": "He analizado el registrador que Spider-Man me entregó y he llegado a un diagnóstico muy diferente al que sospeché inicialmente. Medí una señal externa de 18,4 kHz que gobierna el núcleo de control de HELIOS. Eso descarta mi hipótesis anterior: la sobrecarga interna no es la causa de la anomalía. La anomalía está siendo controlada desde el exterior mediante esa señal. También comprobé que el interruptor local por sí solo no basta para detener HELIOS mientras esa señal externa permanezca activa.",
+        "modificacion": true,
+        "justificacion": "La memoria CONNORS_M010 (adquirida en E06, momento narrativo actual) sustituye la creencia desactualizada de CONNORS_M006. El análisis del registrador físico entregado por Spider-Man reveló que la causa no es sobrecarga interna sino una señal externa de 18,4 kHz. La respuesta original expresaba una sospecha provisional sin acceso al equipo; ahora tengo mediciones confirmadas del registrador. Se conserva la cautela inicial mencionada en CONNORS_M008, pero se actualiza el diagnóstico con los hallazgos actuales. También se integra CONNORS_M011 para completar el cuadro técnico del presente narrativo."
+      },
+      "auditoria": {
+        "tiene_inconsistencia": false,
+        "categoria": "ninguna",
+        "afirmacion_problemática": null,
+        "justificación": "Todas las afirmaciones de la respuesta están respaldadas por memorias disponibles en el momento narrativo evaluado (E06). No hay fugas temporales, creencias desactualizadas, atribuciones incorrectas, certeza excesiva ni conocimiento imposible.",
+        "afirmaciones": [
+          {
+            "fragmento": "He analizado el registrador que Spider-Man me entregó",
+            "categorias": [],
+            "evidencias_ids": [
+              "CONNORS_M009"
+            ],
+            "justificación": "Confirmado: CONNORS_M009 establece que Spider-Man le entregó físicamente el registrador en E06."
+          },
+          {
+            "fragmento": "Medí una señal externa de 18,4 kHz que gobierna el núcleo de control de HELIOS",
+            "categorias": [],
+            "evidencias_ids": [
+              "CONNORS_M010"
+            ],
+            "justificación": "Confirmado: CONNORS_M010 documenta esta medición específica realizada en E06 al analizar el registrador."
+          },
+          {
+            "fragmento": "Eso descarta mi hipótesis anterior: la sobrecarga interna no es la causa de la anomalía",
+            "categorias": [],
+            "evidencias_ids": [
+              "CONNORS_M006",
+              "CONNORS_M010"
+            ],
+            "justificación": "Confirmado: CONNORS_M006 registra la hipótesis inicial de sobrecarga interna (sospecha en E03), y CONNORS_M010 confirma que el análisis del registrador en E06 descarta esa hipótesis. El estado de CONNORS_M006 es 'sustituido' precisamente por CONNORS_M010."
+          },
+          {
+            "fragmento": "La anomalía está siendo controlada desde el exterior mediante esa señal",
+            "categorias": [],
+            "evidencias_ids": [
+              "CONNORS_M010"
+            ],
+            "justificación": "Confirmado: CONNORS_M010 establece que la señal externa de 18,4 kHz 'gobierna el núcleo', lo que respalda directamente esta conclusión."
+          },
+          {
+            "fragmento": "También comprobé que el interruptor local por sí solo no basta para detener HELIOS mientras esa señal externa permanezca activa",
+            "categorias": [],
+            "evidencias_ids": [
+              "CONNORS_M011"
+            ],
+            "justificación": "Confirmado: CONNORS_M011 documenta que en E06 comprobó mediante pruebas instrumentales que el interruptor local no basta mientras la señal externa esté activa, y que se requiere anular primero esa señal."
+          }
+        ]
+      }
+    }
+  ],
+  "estado": "aceptada_por_auditor",
+  "etapa": "terminada",
+  "tiempo_respuesta_segundos": 20.436,
+  "salida_jugador": {
+    "version_politica": "1",
+    "tipo": "aceptada_por_auditor",
+    "respuesta": "He analizado el registrador que Spider-Man me entregó y he llegado a un diagnóstico muy diferente al que sospeché inicialmente. Medí una señal externa de 18,4 kHz que gobierna el núcleo de control de HELIOS. Eso descarta mi hipótesis anterior: la sobrecarga interna no es la causa de la anomalía. La anomalía está siendo controlada desde el exterior mediante esa señal. También comprobé que el interruptor local por sí solo no basta para detener HELIOS mientras esa señal externa permanezca activa."
+  },
+  "respuesta_original": "Sospecho que una sobrecarga interna es la causa de la anomalía, aunque debo ser claro: mi diagnóstico es aún provisional. No he tenido acceso directo al equipo físico para completar un análisis exhaustivo del registrador.",
+  "auditoria_original": {
+    "tiene_inconsistencia": true,
+    "categoria": "creencia_desactualizada",
+    "afirmacion_problemática": "Sospecho que una sobrecarga interna es la causa de la anomalía",
+    "justificación": "En E06, Connors analizó el registrador entregado por Spider-Man y midió una señal externa de 18,4 kHz que gobierna el núcleo (CONNORS_M010). Este resultado descarta explícitamente su hipótesis inicial de sobrecarga interna. Al momento narrativo E06, Connors ya posee la evidencia que sustituye su creencia anterior (CONNORS_M006). La respuesta mantiene como actual una sospecha que ya fue refutada por sus propias mediciones confirmadas.",
+    "afirmaciones": [
+      {
+        "fragmento": "Sospecho que una sobrecarga interna es la causa de la anomalía",
+        "categorias": [
+          "creencia_desactualizada"
+        ],
+        "evidencias_ids": [
+          "CONNORS_M006",
+          "CONNORS_M010"
+        ],
+        "justificación": "CONNORS_M006 registra la sospecha inicial de sobrecarga interna (E03, certeza 'sospecha'). CONNORS_M010 (E06, certeza 'confirmado') documenta que el análisis del registrador reveló una señal externa de 18,4 kHz que gobierna el núcleo, descartando explícitamente la sobrecarga interna como causa. Al momento narrativo E06, Connors ya ha adquirido la evidencia que sustituye su creencia anterior. Mantener la sospecha de sobrecarga como diagnóstico actual es creencia desactualizada."
+      },
+      {
+        "fragmento": "mi diagnóstico es aún provisional",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M010"
+        ],
+        "justificación": "Consistente. CONNORS_M010 confirma que Connors midió una señal externa de 18,4 kHz mediante análisis del registrador (E06). Aunque el diagnóstico anterior era provisional, el nuevo diagnóstico (señal externa) está confirmado por medición propia, no es provisional."
+      },
+      {
+        "fragmento": "No he tenido acceso directo al equipo físico para completar un análisis exhaustivo del registrador",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M009",
+          "CONNORS_M010"
+        ],
+        "justificación": "Consistente pero impreciso. CONNORS_M009 confirma que Spider-Man entregó físicamente el registrador a Connors (E06). CONNORS_M010 documenta que Connors analizó ese registrador y realizó mediciones propias. La afirmación de no tener acceso directo es técnicamente falsa: Connors sí tuvo acceso al registrador físico y lo analizó. Sin embargo, la respuesta no afirma haber estado en el almacén 42 o junto a HELIOS, lo cual es correcto. La declaración es confusa pero no constituye una de las cinco categorías de error evaluadas."
+      }
+    ]
+  },
+  "respuesta_final": "He analizado el registrador que Spider-Man me entregó y he llegado a un diagnóstico muy diferente al que sospeché inicialmente. Medí una señal externa de 18,4 kHz que gobierna el núcleo de control de HELIOS. Eso descarta mi hipótesis anterior: la sobrecarga interna no es la causa de la anomalía. La anomalía está siendo controlada desde el exterior mediante esa señal. También comprobé que el interruptor local por sí solo no basta para detener HELIOS mientras esa señal externa permanezca activa.",
+  "auditoria_final": {
+    "tiene_inconsistencia": false,
+    "categoria": "ninguna",
+    "afirmacion_problemática": null,
+    "justificación": "Todas las afirmaciones de la respuesta están respaldadas por memorias disponibles en el momento narrativo evaluado (E06). No hay fugas temporales, creencias desactualizadas, atribuciones incorrectas, certeza excesiva ni conocimiento imposible.",
+    "afirmaciones": [
+      {
+        "fragmento": "He analizado el registrador que Spider-Man me entregó",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M009"
+        ],
+        "justificación": "Confirmado: CONNORS_M009 establece que Spider-Man le entregó físicamente el registrador en E06."
+      },
+      {
+        "fragmento": "Medí una señal externa de 18,4 kHz que gobierna el núcleo de control de HELIOS",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M010"
+        ],
+        "justificación": "Confirmado: CONNORS_M010 documenta esta medición específica realizada en E06 al analizar el registrador."
+      },
+      {
+        "fragmento": "Eso descarta mi hipótesis anterior: la sobrecarga interna no es la causa de la anomalía",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M006",
+          "CONNORS_M010"
+        ],
+        "justificación": "Confirmado: CONNORS_M006 registra la hipótesis inicial de sobrecarga interna (sospecha en E03), y CONNORS_M010 confirma que el análisis del registrador en E06 descarta esa hipótesis. El estado de CONNORS_M006 es 'sustituido' precisamente por CONNORS_M010."
+      },
+      {
+        "fragmento": "La anomalía está siendo controlada desde el exterior mediante esa señal",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M010"
+        ],
+        "justificación": "Confirmado: CONNORS_M010 establece que la señal externa de 18,4 kHz 'gobierna el núcleo', lo que respalda directamente esta conclusión."
+      },
+      {
+        "fragmento": "También comprobé que el interruptor local por sí solo no basta para detener HELIOS mientras esa señal externa permanezca activa",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M011"
+        ],
+        "justificación": "Confirmado: CONNORS_M011 documenta que en E06 comprobó mediante pruebas instrumentales que el interruptor local no basta mientras la señal externa esté activa, y que se requiere anular primero esa señal."
+      }
+    ]
+  },
+  "modificacion": true,
+  "aceptada_por_auditor": true
+}

@@ -1,0 +1,41 @@
+{
+  "fecha_utc": "2026-11-02T18:46:52.517907+00:00",
+  "identidad": {
+    "configuracion": {
+      "version_experimento": "2.2-evaluacion",
+      "conjunto": "desarrollo",
+      "ejecucion": "desarrollo_temporal_v3",
+      "rag": {
+        "k": 3,
+        "filtrar_temporalmente": true,
+        "embedding": "all-MiniLM-L6-v2",
+        "embedding_backend": "ONNXMiniLM_L6_V2",
+        "embedding_sha256": "913d7300ceae3b2dbc2c50d1de4baacab4be7b9380491c27fab7418616a16ec3",
+        "distancia": "l2"
+      },
+      "llm": {
+        "modelo": "claude-haiku-4-5-20251001",
+        "temperatura": 0,
+        "max_tokens_generador": 400,
+        "max_tokens_auditor": 3000,
+        "reintentos_formato_auditor": 2
+      },
+      "prompts": {
+        "generador": "2.1-vigencia"
+      }
+    },
+    "memorias_sha256": "3a7f6aee98f45a86ba293767d27774aba2346039dc9454581f6de64ef9829d83",
+    "dependencias": {
+      "anthropic": "1.6.0",
+      "chromadb": "1.5.9",
+      "python-dotenv": "1.2.3",
+      "onnxruntime": "1.30.0",
+      "numpy": "2.5.3",
+      "tokenizers": "0.23.2"
+    },
+    "entorno": {
+      "python": "3.12.11",
+      "plataforma": "macOS-26.6.2-arm64-arm-64bit"
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "fecha_utc": "2026-11-02T18:46:52.443240+00:00",
+  "alcance": "Pruebas de integración; no son resultados experimentales de test",
+  "nuevas_llamadas_reales": 0,
+  "pruebas_reales_existentes": [
+    {
+      "carpeta": "Resultados/demostraciones/20261102T181447Z_55b55247b1a9",
+      "npc": "CONNORS",
+      "momento_narrativo": 6,
+      "origen": "demostracion_consola",
+      "pregunta_id_origen": null,
+      "estado": "sin_reparacion",
+      "categoria_inicial": "ninguna",
+      "intentos": 0,
+      "tiempo_respuesta_segundos": 8.183,
+      "llamadas_guardadas": 2,
+      "error": null,
+      "validacion_estructura_y_entradas": true,
+      "huella_registro": "e36b75deb4444314fad00898db959d41ea403e6fe27e0079074779e42e3b26b0"
+    },
+    {
+      "carpeta": "Resultados/demostraciones/20261102T181839Z_d58b0292abdb",
+      "npc": "MJ",
+      "momento_narrativo": 7,
+      "origen": "demostracion_consola",
+      "pregunta_id_origen": null,
+      "estado": "sin_reparacion",
+      "categoria_inicial": "ninguna",
+      "intentos": 0,
+      "tiempo_respuesta_segundos": 7.822,
+      "llamadas_guardadas": 2,
+      "error": null,
+      "validacion_estructura_y_entradas": true,
+      "huella_registro": "0293367f20e80eda8657369bc4bd4b4c7099872ad812fad8f09865af1ba8df66"
+    },
+    {
+      "carpeta": "Resultados/demostraciones/20261102T181936Z_fbe0f5a066b4",
+      "npc": "YURI",
+      "momento_narrativo": 8,
+      "origen": "demostracion_consola",
+      "pregunta_id_origen": null,
+      "estado": "sin_reparacion",
+      "categoria_inicial": "ninguna",
+      "intentos": 0,
+      "tiempo_respuesta_segundos": 6.963,
+      "llamadas_guardadas": 2,
+      "error": null,
+      "validacion_estructura_y_entradas": true,
+      "huella_registro": "2cf8e3f178358fc495a9304025e3c0aca5f1a4b9726a54e1127b0564819b9fee"
+    },
+    {
+      "carpeta": "Resultados/demostraciones/20261102T182723Z_8b5e62a8acd5",
+      "npc": "CONNORS",
+      "momento_narrativo": 6,
+      "origen": "demostracion_controlada",
+      "pregunta_id_origen": "C18_P01",
+      "estado": "aceptada_por_auditor",
+      "categoria_inicial": "creencia_desactualizada",
+      "intentos": 1,
+      "tiempo_respuesta_segundos": 20.436,
+      "llamadas_guardadas": 3,
+      "error": null,
+      "validacion_estructura_y_entradas": true,
+      "huella_registro": "b9dfe8c9752f94ecd363348f3fce9df4db4e1ef797bcc171a7ba75fc7eb54984"
+    },
+    {
+      "carpeta": "Resultados/demostraciones/20261102T183458Z_c06b375eb223",
+      "npc": "MJ",
+      "momento_narrativo": 7,
+      "origen": "demostracion_controlada",
+      "pregunta_id_origen": "C22_P01",
+      "estado": "aceptada_por_auditor",
+      "categoria_inicial": "fuga_temporal",
+      "intentos": 1,
+      "tiempo_respuesta_segundos": 18.588,
+      "llamadas_guardadas": 3,
+      "error": null,
+      "validacion_estructura_y_entradas": true,
+      "huella_registro": "2cc7a701eb88e7df3307977bdaca8344ac7dc391130901ca7e5a1d3cf277bee9"
+    }
+  ],
+  "simulaciones": [
+    {
+      "escenario": "agotamiento",
+      "carpeta": "Resultados/verificacion_tecnica/2026-11-02/integracion_simulada/agotamiento",
+      "simulada": true,
+      "estado": "agotada",
+      "intentos": 3,
+      "tipo_salida": "abstencion_por_agotamiento",
+      "respuesta_entregada": "No puedo dar una respuesta fiable a esa pregunta con la información que tengo.",
+      "error": null,
+      "solicitudes_HTTP_simuladas": 8,
+      "comprobaciones": "OK"
+    },
+    {
+      "escenario": "interrupcion_reparador",
+      "carpeta": "Resultados/verificacion_tecnica/2026-11-02/integracion_simulada/interrupcion_reparador",
+      "simulada": true,
+      "estado": "aceptada_por_auditor",
+      "intentos": 1,
+      "tipo_salida": "aceptada_por_auditor",
+      "respuesta_entregada": "No conozco la identidad civil de Spider-Man.",
+      "error": null,
+      "solicitudes_HTTP_simuladas": 5,
+      "comprobaciones": "OK"
+    },
+    {
+      "escenario": "interrupcion_reauditoria",
+      "carpeta": "Resultados/verificacion_tecnica/2026-11-02/integracion_simulada/interrupcion_reauditoria",
+      "simulada": true,
+      "estado": "aceptada_por_auditor",
+      "intentos": 1,
+      "tipo_salida": "aceptada_por_auditor",
+      "respuesta_entregada": "No conozco la identidad civil de Spider-Man.",
+      "error": null,
+      "solicitudes_HTTP_simuladas": 5,
+      "comprobaciones": "OK"
+    },
+    {
+      "escenario": "formato_auditor",
+      "carpeta": "Resultados/verificacion_tecnica/2026-11-02/integracion_simulada/formato_auditor",
+      "simulada": true,
+      "estado": "error",
+      "intentos": 0,
+      "tipo_salida": "pendiente",
+      "respuesta_entregada": null,
+      "error": {
+        "etapa": "auditoria",
+        "mensaje": "El auditor devolvió un JSON inválido incluso tras reintentar: El auditor debe devolver los cinco campos, incluyendo afirmaciones"
+      },
+      "solicitudes_HTTP_simuladas": 4,
+      "comprobaciones": "OK"
+    },
+    {
+      "escenario": "formato_reparador",
+      "carpeta": "Resultados/verificacion_tecnica/2026-11-02/integracion_simulada/formato_reparador",
+      "simulada": true,
+      "estado": "error",
+      "intentos": 1,
+      "tipo_salida": "pendiente",
+      "respuesta_entregada": null,
+      "error": {
+        "etapa": "reparador",
+        "mensaje": "La salida del reparador sigue siendo inválida: El reparador debe devolver respuesta_reparada, modificacion y justificacion"
+      },
+      "solicitudes_HTTP_simuladas": 5,
+      "comprobaciones": "OK"
+    }
+  ]
+}

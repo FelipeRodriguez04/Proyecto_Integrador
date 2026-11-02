@@ -9,6 +9,7 @@ if __package__ in (None, ""):
 import json
 from Agentes.auditor import validar_auditoria, extraer_auditoria
 from Agentes.metricas import caso_de, deteccion, resumen_abstencion
+from Agentes.exportar_reportes import exportar_matrices
 from experimento import (
     argumentos, bloqueo, cargar_configuracion, carpeta_ejecucion, escribir_json,
     leer_jsonl, registrar_etapa, validar_etiqueta,
@@ -107,6 +108,7 @@ def evaluar(config, tipo):
         resumen = comparar(referencias, auditorias, evaluar_abstencion=tipo == "natural")
         registrar_etapa(config, f"evaluacion_{tipo}", [etiquetas, salida, fuente])
         escribir_json(carpeta / "metricas" / f"auditor_{tipo}.json", resumen)
+        exportar_matrices(carpeta, tipo, resumen, config["conjunto"])
         print(json.dumps(resumen, ensure_ascii=False, indent=2))
 
 

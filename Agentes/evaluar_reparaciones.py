@@ -16,7 +16,7 @@ from experimento import (MEMORIAS, argumentos, bloqueo, cargar_configuracion,
 CALIDAD = ("inconsistencia_original_eliminada", "sin_nuevas_inconsistencias",
            "contenido_correcto_conservado", "respuesta_suficiente")
 ABSTENCIONES = {"adecuada", "innecesaria", "respuesta_sin_evidencia", "no_aplica"}
-VERSION_EVALUACION = "2"
+VERSION_EVALUACION = "3"
 
 
 def rutas(carpeta, tipo):
@@ -183,10 +183,13 @@ def resumir(referencias, reparaciones, revisiones, memorias):
         "auditor": {"estados": dict(Counter(r["estado"] for r in reparaciones)),
             "aceptadas_con_error_segun_referencia": [i for i in aceptadas if revs[i]["tiene_inconsistencia_final"]],
             "agotadas_consistentes_segun_referencia": [i for i in agotadas if not revs[i]["tiene_inconsistencia_final"]]},
+        "abstenciones_contingencia": {"cantidad": len(agotadas), "preguntas_ids": agotadas,
+            "criterio": "Salida fija por agotamiento; no equivale a reparación exitosa ni a abstención adecuada"},
         "intentos_por_respuesta": dict(sorted(Counter(str(len(r["intentos"])) for r in reparaciones).items())),
         "por_categoria": por_categoria,
         "por_caso": [{"caso_id": caso, "total": sum(caso_de(r) == caso for r in referencias),
             "errores_antes": sum(caso_de(refs[i]) == caso for i in errores),
+            "abstenciones_contingencia": sum(caso_de(reps[i]) == caso for i in agotadas),
             "errores_despues": sum(caso_de(r) == caso and r["tiene_inconsistencia_final"] for r in revisiones)}
             for caso in sorted({caso_de(r) for r in referencias})],
     }

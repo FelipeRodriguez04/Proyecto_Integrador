@@ -134,8 +134,8 @@ def bloqueo(carpeta):
             fcntl.flock(archivo, fcntl.LOCK_UN)
 
 
-def registrar_etapa(config, etapa, entradas, prompts=None):
-    carpeta = carpeta_ejecucion(config)
+def registrar_etapa(config, etapa, entradas, prompts=None, *, carpeta=None):
+    carpeta = carpeta_ejecucion(config) if carpeta is None else Path(carpeta)
     codigo = [PROYECTO / "experimento.py", *sorted((PROYECTO / "Agentes").glob("*.py")),
               *sorted((PROYECTO / "ChromaDB").glob("*.py"))]
     identidad = {

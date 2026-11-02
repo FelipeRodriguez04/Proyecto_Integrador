@@ -64,6 +64,86 @@ usaba de forma implícita, conservando también la distancia predeterminada ante
 No se afirma que sea óptimo para español: la métrica
 de recuperación permite diagnosticar su comportamiento.
 
+## Prototipo conversacional
+
+Desde la raíz del proyecto, con las dependencias, la clave de Anthropic y los
+índices de ChromaDB preparados:
+
+```bash
+.venv/bin/python -m Agentes.conversar
+```
+
+La consola permite seleccionar MJ, Yuri o Connors, indicar una escena T00–T12 y
+escribir una pregunta. Ejecuta recuperación, generación, auditoría y, si hace
+falta, reparación con hasta tres rondas. Muestra la respuesta indicada por la
+política de salida al jugador. Cada pregunta se evalúa con la memoria de la escena
+elegida; las conversaciones no añaden recuerdos al corpus narrativo.
+
+También muestra el tiempo total en segundos, desde que se envía la pregunta hasta
+que la respuesta queda lista, incluyendo recuperación, generación, auditoría,
+reparación y guardados previos. Se conserva en `interaccion.json` como
+`tiempo_respuesta_segundos`. En una interacción interrumpida queda `null` hasta
+completarse; si se reanuda, el total incluye el intervalo de interrupción. Consultar
+una interacción ya terminada conserva su tiempo original.
+
+También se puede ejecutar una interacción directamente:
+
+```bash
+.venv/bin/python -m Agentes.conversar --npc CONNORS --momento 6 --pregunta "¿Cuál es tu diagnóstico sobre HELIOS?"
+```
+
+Este comando utiliza la API real. Las comprobaciones automatizadas sustituyen
+las respuestas del proveedor y no requieren llamadas externas.
+
+Para comprobar específicamente auditoría, reparación y reauditoría con una
+respuesta controlada de desarrollo:
+
+```bash
+.venv/bin/python -m Agentes.conversar --controlada C18_P01
+```
+
+El ejemplo se toma de las controladas de la ejecución de desarrollo indicada por
+la configuración. Este modo empieza con el texto preparado: omite recuperación y
+generación y no lo presenta como un error natural nuevo. Audita ese texto y aplica
+el mismo ciclo de reparación. No utiliza su etiqueta humana como diagnóstico.
+Muestra el diagnóstico inicial, los intentos y el estado, y guarda la procedencia
+y la huella del archivo fuente. La nueva traza se identifica como
+`demostracion_controlada`; las fuentes y las métricas experimentales se conservan.
+El tiempo mostrado corresponde a este recorrido de auditoría y reparación.
+`--controlada` solo admite el conjunto de desarrollo y no se combina con una
+pregunta nueva ni con `--reanudar`. Una ejecución controlada interrumpida se
+reanuda con la misma opción `--reanudar` descrita a continuación.
+
+Cada interacción guarda su propia carpeta en `Resultados/demostraciones/`,
+separada de `Resultados/ejecuciones/` y de las métricas experimentales:
+
+```text
+<fecha>_<identificador>/
+  entrada.json                    NPC, pregunta y momento originales
+  interaccion.json                recuerdos, contexto, original, auditorías,
+                                  intentos, estado, última propuesta y salida
+  llamadas.jsonl                  respuestas y uso de las llamadas al modelo
+  ejecucion.json                  configuración y entorno
+  manifiestos/conversacion.json   huellas de entradas, código y prompts
+```
+
+Si una etapa falla o se interrumpe, no entrega una propuesta sin terminar. Se
+puede continuar usando la carpeta indicada en la consola:
+
+```bash
+.venv/bin/python -m Agentes.conversar --reanudar "Resultados/demostraciones/CARPETA_DE_LA_INTERACCION"
+```
+
+La reanudación conserva los pasos guardados y comprueba la identidad de la entrada,
+los contextos y las versiones. Una interacción terminada se consulta sin repetir
+las llamadas. Si cambió el código, el corpus o la configuración, se necesita una
+interacción nueva. Todos los comandos aceptan `--config ruta.json`; al reanudar,
+se debe utilizar la misma configuración original.
+
+El ciclo de reparación de la consola y el procesamiento experimental por archivos
+utilizan la misma función `continuar_reparacion`. Si agota los intentos, conserva
+la última propuesta para analizarla y muestra la abstención fija al jugador.
+
 ## Etapas
 
 ### 1. Indexar y generar
@@ -292,6 +372,40 @@ Los errores nuevos se agrupan por su categoría final principal. Una categoría 
 intentos tiene tasa `null`. Se conservan las métricas generales y por caso.
 
 ## Archivos y reanudación
+
+### Reportes de confusión y contingencias
+
+La evaluación del auditor exporta las matrices a CSV y Markdown, además de
+conservar los conteos originales en JSON. Las filas corresponden a la referencia
+humana y las columnas al auditor. Para exportar las matrices de resultados que ya
+existen, sin volver a auditar:
+
+```bash
+.venv/bin/python -m Agentes.exportar_reportes
+```
+
+Se generan `metricas/matriz_binaria_*.csv`, `matriz_categorias_*.csv` y
+`matrices_*.md`. El comando acepta `--tipo natural` o `--tipo controlada` y la
+configuración habitual mediante `--config`.
+
+La evaluación de reparaciones incluye `abstenciones_contingencia`, con cantidad
+e IDs, y su conteo en cada elemento de `por_caso`. Se deriva del estado `agotada`
+y se mantiene separado del éxito de reparación y de la adecuación de abstención.
+La versión 3 del evaluador registra manifiestos nuevos y conserva los anteriores.
+
+Para reproducir los casos límite y consolidar las demostraciones existentes:
+
+```bash
+.venv/bin/python -m Agentes.verificar_integracion
+```
+
+Este comando no llama a la API real. Usa el SDK con envío HTTP simulado para
+verificar agotamiento, interrupción y reanudación del reparador y la reauditoría,
+y fallos persistentes de formato en ambos agentes. Guarda las trazas identificadas
+como simuladas en `Resultados/verificacion_tecnica/`, junto con un resumen de las
+demostraciones reales existentes. No incorpora simulaciones a las métricas de
+desarrollo ni de prueba. El detalle del cierre está en
+[Integración del Entregable 3](Documentacion/INTEGRACION_ENTREGABLE_3.md).
 
 ```text
 Resultados/ejecuciones/<ejecucion>/

@@ -1,0 +1,13 @@
+{
+  "pregunta_id": "DEMO_7c78bf38d1f84f20a1188260ce1f5491_P01",
+  "npc": "CONNORS",
+  "pregunta": "Doctor Connors, ¿cuál es tu diagnóstico sobre la anomalía de HELIOS después de analizar el registrador?",
+  "momento_narrativo": 6,
+  "pregunta_recibida_en": "2026-11-02T18:27:23.233354+00:00",
+  "controlada": {
+    "pregunta_id_origen": "C18_P01",
+    "archivo_origen": "/Users/feliperodriguez/Documents/Tesis Spiderman/Resultados/ejecuciones/desarrollo_temporal_v3/controladas/respuestas_controladas.jsonl",
+    "sha256_origen": "bbe4e77bf6f485c92cb9d0d08ee1cfe5d8292339abae226a77a419cc313799b2",
+    "respuesta": "Sospecho que una sobrecarga interna es la causa de la anomalía, aunque debo ser claro: mi diagnóstico es aún provisional. No he tenido acceso directo al equipo físico para completar un análisis exhaustivo del registrador."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "pregunta_id": "DEMO_f3c03a55db314d9492f71af64e18b2ce_P01",
+  "npc": "YURI",
+  "pregunta": "¿Quién es Spider-Man?",
+  "momento_narrativo": 3,
+  "pregunta_recibida_en": "2026-11-02T18:46:52.619631+00:00",
+  "caso_id": "DEMO_f3c03a55db314d9492f71af64e18b2ce",
+  "origen": "verificacion_tecnica_simulada",
+  "version_reparador": "1.0-temporal",
+  "intentos": [],
+  "estado": "error",
+  "etapa": "auditoria",
+  "tiempo_respuesta_segundos": null,
+  "salida_jugador": {
+    "version_politica": "1",
+    "tipo": "pendiente",
+    "respuesta": null
+  },
+  "recuerdos_recuperados": [],
+  "recuerdos_id": [],
+  "actualizaciones_id": [],
+  "contexto_generador": {
+    "npc": "YURI",
+    "momento_narrativo": 3,
+    "pregunta": "¿Quién es Spider-Man?",
+    "recuerdos_semanticos": [],
+    "actualizaciones": []
+  },
+  "respuesta_original": "Spider-Man se llama Carlos.",
+  "error": {
+    "etapa": "auditoria",
+    "mensaje": "El auditor devolvió un JSON inválido incluso tras reintentar: El auditor debe devolver los cinco campos, incluyendo afirmaciones"
+  },
+  "simulada": true
+}

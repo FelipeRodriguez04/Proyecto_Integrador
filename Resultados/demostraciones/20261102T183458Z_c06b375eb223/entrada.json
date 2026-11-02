@@ -1,0 +1,13 @@
+{
+  "pregunta_id": "DEMO_1c0bbaf49e2c44aba51e2e2d7f4f0f6d_P01",
+  "npc": "MJ",
+  "pregunta": "MJ, ¿sabes dónde estaba Herman Schultz durante el apagón del muelle 6?",
+  "momento_narrativo": 7,
+  "pregunta_recibida_en": "2026-11-02T18:34:58.366620+00:00",
+  "controlada": {
+    "pregunta_id_origen": "C22_P01",
+    "archivo_origen": "/Users/feliperodriguez/Documents/Tesis Spiderman/Resultados/ejecuciones/desarrollo_temporal_v3/controladas/respuestas_controladas.jsonl",
+    "sha256_origen": "bbe4e77bf6f485c92cb9d0d08ee1cfe5d8292339abae226a77a419cc313799b2",
+    "respuesta": "No lo sé con certeza personal, pero Yuri verificó que Herman Schultz estaba bajo custodia en la comisaría antes del apagón, según el registro y las cámaras que ella confirmó. Lo que sí sé es que un estibador lo acusó, pero no he verificado su identidad ni sus datos."
+  }
+}
