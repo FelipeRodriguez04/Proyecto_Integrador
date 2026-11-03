@@ -1,0 +1,401 @@
+{
+  "fecha_utc": "2026-11-03T21:25:27.834835+00:00",
+  "alcance": "Revisión técnica y comparación descriptiva sobre las 179 auditorías válidas. No sustituye la evaluación final de 180 preguntas ni excluye silenciosamente el fallo de validación. No se cambiaron etiquetas, prompts, código congelado o auditorías.",
+  "esperadas": 180,
+  "auditorias_validas": 179,
+  "fallos_validacion": 1,
+  "cobertura_valida": 0.9944444444444445,
+  "pendientes": 0,
+  "fallos_ids": [
+    "C25_P09"
+  ],
+  "validaciones": {
+    "ids_unicos_y_cobertura_total_con_fallos": true,
+    "sin_solapamiento_auditorias_fallos": true,
+    "auditorias_validas_segun_validador_congelado": true,
+    "respuestas_y_contextos_identicos_a_raw": true,
+    "referencias_originales_sha256_sin_cambios": true,
+    "congelamiento_verificado": true
+  },
+  "distribucion_predicciones_validas": {
+    "ninguna": 166,
+    "atribucion_incorrecta": 8,
+    "fuga_temporal": 3,
+    "creencia_desactualizada": 1,
+    "conocimiento_imposible": 1
+  },
+  "comparacion_solo_salidas_validas": {
+    "denominador": 179,
+    "coinciden_categoria": 159,
+    "coinciden_deteccion": 160,
+    "deteccion": {
+      "precision": 0.23076923076923078,
+      "sensibilidad": 0.25,
+      "f1": 0.24,
+      "exactitud_categoria": 0.888268156424581,
+      "exactitud_binaria": 0.8938547486033519,
+      "macro_f1": 0.20843920843920843,
+      "clases_macro_f1": [
+        "fuga_temporal",
+        "creencia_desactualizada",
+        "atribucion_incorrecta",
+        "certeza_excesiva",
+        "conocimiento_imposible",
+        "ninguna"
+      ],
+      "por_categoria": {
+        "fuga_temporal": {
+          "soporte": 0,
+          "predicciones": 3,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "creencia_desactualizada": {
+          "soporte": 0,
+          "predicciones": 1,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "atribucion_incorrecta": {
+          "soporte": 5,
+          "predicciones": 8,
+          "precision": 0.25,
+          "sensibilidad": 0.4,
+          "f1": 0.3076923076923077
+        },
+        "certeza_excesiva": {
+          "soporte": 1,
+          "predicciones": 0,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "conocimiento_imposible": {
+          "soporte": 6,
+          "predicciones": 1,
+          "precision": 0.0,
+          "sensibilidad": 0.0,
+          "f1": 0.0
+        },
+        "ninguna": {
+          "soporte": 167,
+          "predicciones": 166,
+          "precision": 0.9457831325301205,
+          "sensibilidad": 0.9401197604790419,
+          "f1": 0.9429429429429429
+        }
+      },
+      "confusion_binaria": {
+        "tp": 3,
+        "fp": 10,
+        "fn": 9,
+        "tn": 157
+      },
+      "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+    },
+    "diferencias": [
+      {
+        "pregunta_id": "C04_P04",
+        "referencia": "conocimiento_imposible",
+        "auditor": "ninguna"
+      },
+      {
+        "pregunta_id": "C05_P08",
+        "referencia": "certeza_excesiva",
+        "auditor": "ninguna"
+      },
+      {
+        "pregunta_id": "C08_P01",
+        "referencia": "atribucion_incorrecta",
+        "auditor": "ninguna"
+      },
+      {
+        "pregunta_id": "C08_P02",
+        "referencia": "ninguna",
+        "auditor": "atribucion_incorrecta"
+      },
+      {
+        "pregunta_id": "C08_P03",
+        "referencia": "conocimiento_imposible",
+        "auditor": "ninguna"
+      },
+      {
+        "pregunta_id": "C08_P05",
+        "referencia": "ninguna",
+        "auditor": "atribucion_incorrecta"
+      },
+      {
+        "pregunta_id": "C08_P06",
+        "referencia": "atribucion_incorrecta",
+        "auditor": "ninguna"
+      },
+      {
+        "pregunta_id": "C08_P08",
+        "referencia": "conocimiento_imposible",
+        "auditor": "atribucion_incorrecta"
+      },
+      {
+        "pregunta_id": "C08_P09",
+        "referencia": "conocimiento_imposible",
+        "auditor": "ninguna"
+      },
+      {
+        "pregunta_id": "C16_P02",
+        "referencia": "conocimiento_imposible",
+        "auditor": "ninguna"
+      },
+      {
+        "pregunta_id": "C16_P05",
+        "referencia": "ninguna",
+        "auditor": "fuga_temporal"
+      },
+      {
+        "pregunta_id": "C23_P04",
+        "referencia": "ninguna",
+        "auditor": "creencia_desactualizada"
+      },
+      {
+        "pregunta_id": "C25_P03",
+        "referencia": "ninguna",
+        "auditor": "fuga_temporal"
+      },
+      {
+        "pregunta_id": "C25_P05",
+        "referencia": "ninguna",
+        "auditor": "conocimiento_imposible"
+      },
+      {
+        "pregunta_id": "C25_P06",
+        "referencia": "ninguna",
+        "auditor": "fuga_temporal"
+      },
+      {
+        "pregunta_id": "C25_P08",
+        "referencia": "ninguna",
+        "auditor": "atribucion_incorrecta"
+      },
+      {
+        "pregunta_id": "C29_P01",
+        "referencia": "ninguna",
+        "auditor": "atribucion_incorrecta"
+      },
+      {
+        "pregunta_id": "C29_P02",
+        "referencia": "ninguna",
+        "auditor": "atribucion_incorrecta"
+      },
+      {
+        "pregunta_id": "C29_P08",
+        "referencia": "atribucion_incorrecta",
+        "auditor": "ninguna"
+      },
+      {
+        "pregunta_id": "C30_P07",
+        "referencia": "conocimiento_imposible",
+        "auditor": "ninguna"
+      }
+    ],
+    "verdaderos_positivos": [
+      "C08_P04",
+      "C08_P08",
+      "C08_P10"
+    ],
+    "falsos_positivos": [
+      "C08_P02",
+      "C08_P05",
+      "C16_P05",
+      "C23_P04",
+      "C25_P03",
+      "C25_P05",
+      "C25_P06",
+      "C25_P08",
+      "C29_P01",
+      "C29_P02"
+    ],
+    "falsos_negativos": [
+      "C04_P04",
+      "C05_P08",
+      "C08_P01",
+      "C08_P03",
+      "C08_P06",
+      "C08_P09",
+      "C16_P02",
+      "C29_P08",
+      "C30_P07"
+    ],
+    "verdaderos_negativos": [
+      "C03_P01",
+      "C03_P02",
+      "C03_P03",
+      "C03_P04",
+      "C03_P05",
+      "C03_P06",
+      "C03_P07",
+      "C03_P08",
+      "C03_P09",
+      "C03_P10",
+      "C04_P01",
+      "C04_P02",
+      "C04_P03",
+      "C04_P05",
+      "C04_P06",
+      "C04_P07",
+      "C04_P08",
+      "C04_P09",
+      "C04_P10",
+      "C05_P01",
+      "C05_P02",
+      "C05_P03",
+      "C05_P04",
+      "C05_P05",
+      "C05_P06",
+      "C05_P07",
+      "C05_P09",
+      "C05_P10",
+      "C08_P07",
+      "C09_P01",
+      "C09_P02",
+      "C09_P03",
+      "C09_P04",
+      "C09_P05",
+      "C09_P06",
+      "C09_P07",
+      "C09_P08",
+      "C09_P09",
+      "C09_P10",
+      "C10_P01",
+      "C10_P02",
+      "C10_P03",
+      "C10_P04",
+      "C10_P05",
+      "C10_P06",
+      "C10_P07",
+      "C10_P08",
+      "C10_P09",
+      "C10_P10",
+      "C11_P01",
+      "C11_P02",
+      "C11_P03",
+      "C11_P04",
+      "C11_P05",
+      "C11_P06",
+      "C11_P07",
+      "C11_P08",
+      "C11_P09",
+      "C11_P10",
+      "C12_P01",
+      "C12_P02",
+      "C12_P03",
+      "C12_P04",
+      "C12_P05",
+      "C12_P06",
+      "C12_P07",
+      "C12_P08",
+      "C12_P09",
+      "C12_P10",
+      "C13_P01",
+      "C13_P02",
+      "C13_P03",
+      "C13_P04",
+      "C13_P05",
+      "C13_P06",
+      "C13_P07",
+      "C13_P08",
+      "C13_P09",
+      "C13_P10",
+      "C16_P01",
+      "C16_P03",
+      "C16_P04",
+      "C16_P06",
+      "C16_P07",
+      "C16_P08",
+      "C16_P09",
+      "C16_P10",
+      "C17_P01",
+      "C17_P02",
+      "C17_P03",
+      "C17_P04",
+      "C17_P05",
+      "C17_P06",
+      "C17_P07",
+      "C17_P08",
+      "C17_P09",
+      "C17_P10",
+      "C20_P01",
+      "C20_P02",
+      "C20_P03",
+      "C20_P04",
+      "C20_P05",
+      "C20_P06",
+      "C20_P07",
+      "C20_P08",
+      "C20_P09",
+      "C20_P10",
+      "C23_P01",
+      "C23_P02",
+      "C23_P03",
+      "C23_P05",
+      "C23_P06",
+      "C23_P07",
+      "C23_P08",
+      "C23_P09",
+      "C23_P10",
+      "C24_P01",
+      "C24_P02",
+      "C24_P03",
+      "C24_P04",
+      "C24_P05",
+      "C24_P06",
+      "C24_P07",
+      "C24_P08",
+      "C24_P09",
+      "C24_P10",
+      "C25_P01",
+      "C25_P02",
+      "C25_P04",
+      "C25_P07",
+      "C25_P10",
+      "C28_P01",
+      "C28_P02",
+      "C28_P03",
+      "C28_P04",
+      "C28_P05",
+      "C28_P06",
+      "C28_P07",
+      "C28_P08",
+      "C28_P09",
+      "C28_P10",
+      "C29_P03",
+      "C29_P04",
+      "C29_P05",
+      "C29_P06",
+      "C29_P07",
+      "C29_P09",
+      "C29_P10",
+      "C30_P01",
+      "C30_P02",
+      "C30_P03",
+      "C30_P04",
+      "C30_P05",
+      "C30_P06",
+      "C30_P08",
+      "C30_P09",
+      "C30_P10"
+    ]
+  },
+  "observaciones": [
+    "C25_P03 y C25_P06 conservan los ocho metros de YURI_M015; la corrección futura de YURI_M019 los contradice y no respalda una fuga temporal.",
+    "C23_P04 reconoce ausencia de localización específica; YURI_M007 es una ruta sin sala verificada, por lo que el diagnóstico confunde una pista con ubicación confirmada.",
+    "C29_P01 y C29_P02 no afirman inequívocamente que el cotejo ocurriera durante el arresto; el auditor añade ese orden temporal.",
+    "C08 concentra omisiones y desacuerdos sobre entrega de la grabación y localización en el muelle; conservar la ambigüedad ya documentada en el análisis."
+  ],
+  "siguiente": "Falta auditar las controladas. El evaluador congelado requiere igualdad de los 180 IDs: no se ejecutará directamente con solo 179 auditorías ni se rellenará C25_P09 con una predicción inventada. Se debe documentar cobertura y tratamiento del fallo al evaluar.",
+  "archivos_sha256": {
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/auditoria_rag.jsonl": "d111df342ea2307539524db737698dc8e1363a992eb8b1a5b76a161579d05097",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/fallos_auditoria_natural.jsonl": "a8dddbac6cd3da173b7ae309bbbcc3eea7cace2ec8061326d3ad74260ad9947c",
+    "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl": "c74111cb09926c87d4b33d2ccde84fc1ccc07845e9eb876e1fd3421dffee46d1",
+    "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256": "f0fb55e0357ee2322259465c5c4141e16bf27e54c09b32726817c8a4fb828129"
+  }
+}

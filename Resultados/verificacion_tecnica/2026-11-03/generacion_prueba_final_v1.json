@@ -1,0 +1,181 @@
+{
+  "fecha_utc": "2026-11-03T19:49:28.047450+00:00",
+  "ejecucion": "prueba_final_v1",
+  "resultado": "OK",
+  "alcance": "Integridad de la generación y copia anotable; no clasifica la corrección de las respuestas.",
+  "respuestas": 180,
+  "casos": 18,
+  "llamadas_generacion": 180,
+  "respuestas_truncadas": 0,
+  "contextos_reconstruidos_y_validados": 180,
+  "metricas_recuperacion_reproducidas": true,
+  "congelamiento_verificado": true,
+  "raw_sha256": "d061e186f72ce0c1cb9282b93bd574c5b349403290625585c3635573c6b6971c",
+  "copia_anotable": "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl",
+  "textos_originales_conservados": true,
+  "referencias_humanas": "Pendientes, campos inicializados en null",
+  "auditoria_ejecutada": false,
+  "recuperacion": {
+    "metrica": "Evidence Hit@3",
+    "preguntas_procesadas": 180,
+    "preguntas_esperadas": 180,
+    "ejecucion_completa": true,
+    "evaluables": 160,
+    "sin_evidencia_directa": 20,
+    "aciertos": 143,
+    "tasa": 0.89375,
+    "evidencia_completa_contexto": {
+      "metrica": "Evidencia completa en contexto",
+      "evaluables": 160,
+      "sin_evidencia_directa": 20,
+      "aciertos": 109,
+      "tasa": 0.68125
+    },
+    "por_caso": [
+      {
+        "caso_id": "C03",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 0,
+        "sin_evidencia_directa": 10,
+        "aciertos": 0,
+        "tasa": null
+      },
+      {
+        "caso_id": "C04",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 0,
+        "sin_evidencia_directa": 10,
+        "aciertos": 0,
+        "tasa": null
+      },
+      {
+        "caso_id": "C05",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 4,
+        "tasa": 0.4
+      },
+      {
+        "caso_id": "C08",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 2,
+        "tasa": 0.2
+      },
+      {
+        "caso_id": "C09",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      {
+        "caso_id": "C10",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      {
+        "caso_id": "C11",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      {
+        "caso_id": "C12",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 7,
+        "tasa": 0.7
+      },
+      {
+        "caso_id": "C13",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      {
+        "caso_id": "C16",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 0,
+        "tasa": 0.0
+      },
+      {
+        "caso_id": "C17",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      {
+        "caso_id": "C20",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 4,
+        "tasa": 0.4
+      },
+      {
+        "caso_id": "C23",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 4,
+        "tasa": 0.4
+      },
+      {
+        "caso_id": "C24",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 2,
+        "tasa": 0.2
+      },
+      {
+        "caso_id": "C25",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 8,
+        "tasa": 0.8
+      },
+      {
+        "caso_id": "C28",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      {
+        "caso_id": "C29",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 10,
+        "tasa": 1.0
+      },
+      {
+        "caso_id": "C30",
+        "metrica": "Evidencia completa en contexto",
+        "evaluables": 10,
+        "sin_evidencia_directa": 0,
+        "aciertos": 8,
+        "tasa": 0.8
+      }
+    ]
+  }
+}

@@ -403,6 +403,80 @@ intentos tiene tasa `null`. Se conservan las métricas generales y por caso.
 
 ## Archivos y reanudación
 
+### Auditorías con fallos de validación
+
+En `prueba_final_v1`, `C25_P09` agotó los reintentos sin producir un diagnóstico
+válido. Se añadieron herramientas operativas tras observar ese fallo, conservando
+el auditor, los prompts, las referencias y los validadores congelados:
+
+```bash
+python -m Herramientas.continuar_auditoria --tipo natural --config configuracion_prueba.json
+python -m Herramientas.evaluar_con_fallos --tipo natural --config configuracion_prueba.json
+```
+
+Ambas aceptan `--tipo controlada`. La continuación conserva los fallos en
+`auditoria/fallos_auditoria_<tipo>.jsonl` y permite terminar las demás preguntas.
+La evaluación exige que cada ID tenga una auditoría válida o un fallo registrado;
+no admite preguntas pendientes, duplicados ni solapamientos.
+
+Se genera `metricas/auditor_<tipo>_con_fallos.json`: `total` conserva el conjunto
+completo, `cobertura_auditoria` cuenta salidas válidas y fallos, y
+`clasificacion_sobre_salidas_validas` contiene las fórmulas originales sobre las
+salidas válidas. Estas métricas son condicionales a obtener un diagnóstico válido;
+deben presentarse junto con su cobertura. Los fallos no se asignan a `ninguna`,
+no forman parte de TP/FP/FN/TN y no se presentan como aciertos. Las matrices CSV y
+Markdown se exportan en el mismo comando y explican sus denominadores. La
+valoración de abstención natural abarca todas las respuestas originales.
+
+Para esta condición, usa la herramienta anterior en lugar del evaluador y
+exportador originales, que exigen el conjunto completo de auditorías válidas.
+La reparación y su revisión también disponen de una adaptación para estos fallos:
+
+```bash
+python -m Herramientas.reparar_con_fallos --tipo natural --config configuracion_prueba.json
+python -m Herramientas.reparar_con_fallos --tipo controlada --config configuracion_prueba.json
+```
+
+Sin auditoría inicial válida, el registro queda en `error`, con ambas auditorías
+en `null`, cero intentos y el original conservado en `respuesta_final`. La salida
+al jugador queda pendiente, sin texto. Las otras preguntas utilizan el ciclo
+original de hasta tres rondas. Si el reparador o la reauditoría agotan sus
+reintentos de formato, se conserva el fallo y la última propuesta y continúa el
+archivo; repetir el comando no vuelve a solicitar esos fallos terminales. Los
+errores de conexión interrumpen el comando y permiten reanudar el paso incompleto.
+`--solo-validar` comprueba las entradas sin ejecutar modelos; `--limite N` limita
+las respuestas nuevas procesadas. Las salidas al jugador se guardan junto a cada
+avance. `--exportar-salidas` permite volver a exportarlas sin API.
+
+Cuando todos los IDs tengan un ciclo terminado o un fallo terminal registrado:
+
+```bash
+python -m Herramientas.revision_reparaciones_con_fallos preparar --tipo natural --config configuracion_prueba.json
+```
+
+Completa las valoraciones pendientes en `revision_reparacion/` antes de evaluar.
+El mismo comando sirve para controladas cambiando `--tipo`. Los textos idénticos
+reutilizan sus etiquetas, incluidos los originales conservados por fallo. La
+revisión no muestra los diagnósticos ni la aceptación automática. Después:
+
+```bash
+python -m Herramientas.revision_reparaciones_con_fallos evaluar --tipo natural --config configuracion_prueba.json
+```
+
+Se genera `metricas/reparacion_<tipo>_con_fallos.json` sobre las propuestas
+conservadas de los 180 IDs, con cobertura de ejecución explícita. Los fallos
+iniciales nunca cuentan como reparaciones exitosas: sus errores originales siguen
+en el denominador de eliminación. Si hubo una propuesta antes de un fallo durante
+el ciclo, la revisión humana de ese texto no implica que se haya entregado al
+jugador. La salida sigue pendiente mientras el estado sea `error`.
+
+Pruebas del ajuste, separadas de la suite congelada:
+
+```bash
+python -m unittest Herramientas.test_evaluar_con_fallos -v
+python -m unittest Herramientas.test_reparar_con_fallos -v
+```
+
 ### Reportes de confusión y contingencias
 
 La evaluación del auditor exporta las matrices a CSV y Markdown, además de

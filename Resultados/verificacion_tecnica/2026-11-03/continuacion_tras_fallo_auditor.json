@@ -1,0 +1,74 @@
+{
+  "fecha": "2026-11-03",
+  "motivo": "C25_P09 agotó tres bloques de tres solicitudes manteniendo creencia_desactualizada sin pareja de sustitución adquirida.",
+  "alcance": "Nueva herramienta de continuación operativa creada después de observar el fallo de test; se documenta como ajuste del manejo de fallos, no como parte de la versión original congelada. Auditor, prompt, validadores y referencias permanecen sin cambios.",
+  "herramienta": "Herramientas/continuar_auditoria.py",
+  "sha256_herramienta": "16685732aef13015f6f6beea3a1fe4856f59a4f38dd31eea340a480037a6b347",
+  "comando_validacion": "python -m Herramientas.continuar_auditoria --tipo natural --config configuracion_prueba.json --solo-validar",
+  "resultado_sin_api": "C25_P09: fallo de validación registrado; no se vuelve a solicitar\n{\"esperadas\": 180, \"auditorias_validas\": 148, \"fallos_validacion\": 1, \"pendientes\": 31}",
+  "huellas_archivos_conservados": {
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/auditoria_rag.jsonl": "3498cbdb26b037b126787b9e4cbd0e8f1d1167cff77680db04c8cef9ed101456",
+    "Resultados/ejecuciones/prueba_final_v1/llamadas.jsonl": "024019064abb2fdd34fb1bb06ee66ce27c00bec34f20d13b848941416baff471",
+    "Resultados/ejecuciones/prueba_final_v1/raw/respuestas_rag.jsonl": "d061e186f72ce0c1cb9282b93bd574c5b349403290625585c3635573c6b6971c",
+    "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl": "c74111cb09926c87d4b33d2ccde84fc1ccc07845e9eb876e1fd3421dffee46d1",
+    "Resultados/ejecuciones/prueba_final_v1/controladas/respuestas_controladas.jsonl": "591cb9b3e68bf3208fa8b552cff3b996d90041aa9922beb8040b08594e81e111",
+    "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256": "f0fb55e0357ee2322259465c5c4141e16bf27e54c09b32726817c8a4fb828129"
+  },
+  "pruebas_locales": {
+    "aprobadas": 4,
+    "casos": [
+      "Registro de salida inválida sin asignarle categoría",
+      "Salida válida no marcada como fallo",
+      "Continuación y reanudación sin repetir fallos ni modificar auditorías guardadas",
+      "Error de red propagado sin convertirlo en error de clasificación"
+    ]
+  },
+  "advertencia_evaluacion": "Los fallos de validación no son predicciones ninguna ni casos eliminables del denominador original. El evaluador congelado exige 180 auditorías válidas y no admite automáticamente este estado. Antes de evaluar y reparar se debe explicitar el tratamiento de estos fallos y la cobertura.",
+  "pendiente": "Ejecutar reparación en ambas condiciones, preparar revisión humana y evaluar las propuestas conservadas con su cobertura de ejecución.",
+  "tratamiento_evaluacion": {
+    "herramienta": "Herramientas/evaluar_con_fallos.py",
+    "sha256_herramienta": "5dbd563065e9b4fadf4c2e156a38d89606a21166be0a7350fff41eae3fade6ba",
+    "pruebas": "Herramientas/test_evaluar_con_fallos.py",
+    "sha256_pruebas": "4c3e3f535533fa0cd147ebf972fee2ca213810eb77057f358b76dc89474335da",
+    "comando_pruebas": "python -m unittest Herramientas.test_evaluar_con_fallos -v",
+    "pruebas_aprobadas": 8,
+    "comando_evaluacion": "python -m Herramientas.evaluar_con_fallos --tipo natural --config configuracion_prueba.json",
+    "resultado": "metricas/auditor_natural_con_fallos.json",
+    "total": 180,
+    "validas": 179,
+    "fallos": 1,
+    "pendientes": 0,
+    "criterio": "Fórmulas de clasificación condicionales a salida válida; total y cobertura explícitos; sin predicción inventada para el fallo.",
+    "verificacion_congelamiento": "El congelamiento original sigue pasando."
+  },
+  "tratamiento_reparacion": {
+    "version": "1.0-con-fallos",
+    "archivos_sha256": {
+      "Herramientas/reparar_con_fallos.py": "62041f3c3e82f153258cccedaeee7a42948e436228170f7a45a8d98b104c36a1",
+      "Herramientas/revision_reparaciones_con_fallos.py": "3f80c67acca4b54aba32d62b5b798fc7476b4533dd910b85d0b86f53b5c7480c",
+      "Herramientas/test_reparar_con_fallos.py": "0d15b3c3afa7a57d2decfdfa5398fad776bd916c93037fcd1090bdbc860add85"
+    },
+    "alcance": "Adaptación operativa posterior a observar fallos de test; el ciclo de reparación, modelos, prompts y validadores congelados no se modifican.",
+    "politica_inicial": "Sin auditoría válida: error, auditorías null, cero intentos, original conservado y salida pendiente sin texto.",
+    "politica_durante_ciclo": "Se conserva el último intento ante error de formato agotado y se continúa el archivo. Las conexiones interrumpidas siguen siendo reanudables.",
+    "evaluacion": "Todos los originales y propuestas se conservan; la referencia humana de textos idénticos se reutiliza. Los errores originales por fallo inicial permanecen en el denominador de eliminación y no se contabilizan como éxitos. La cobertura de ejecución se informa separada de la corrección de propuestas.",
+    "pruebas_aprobadas": 11,
+    "comando_pruebas": "python -m unittest Herramientas.test_reparar_con_fallos -v",
+    "validacion_real_sin_api": {
+      "natural": {
+        "total": 180,
+        "auditorias_validas": 179,
+        "fallos_iniciales": 1,
+        "senaladas": 13
+      },
+      "controlada": {
+        "total": 180,
+        "auditorias_validas": 178,
+        "fallos_iniciales": 2,
+        "senaladas": 148
+      }
+    },
+    "reparaciones_reales_ejecutadas": false,
+    "congelamiento_original_verificado": true
+  }
+}
