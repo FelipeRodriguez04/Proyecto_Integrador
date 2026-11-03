@@ -187,6 +187,8 @@ def reparar_archivo(config, tipo, max_intentos=MAX_INTENTOS, limite=None):
         raise ValueError("Tipo de respuesta desconocido")
     if type(max_intentos) is not int or not 1 <= max_intentos <= MAX_INTENTOS:
         raise ValueError("max_intentos debe estar entre 1 y 3")
+    if config["conjunto"] == "prueba" and max_intentos != MAX_INTENTOS:
+        raise ValueError("La evaluación final está definida con tres rondas de reparación")
     if limite is not None and (type(limite) is not int or limite < 1):
         raise ValueError("limite debe ser un entero positivo")
     carpeta = carpeta_ejecucion(config)

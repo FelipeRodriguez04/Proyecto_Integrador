@@ -43,6 +43,11 @@ class EvaluacionReparacionesTests(unittest.TestCase):
         self.assertEqual(r["errores_nuevos"], ["C01_P01"])
         self.assertEqual(r["auditor"]["aceptadas_con_error_segun_referencia"], ["C01_P01"])
 
+    def test_informe_de_prueba_no_se_describe_como_desarrollo(self):
+        r = resumir(*self.datos(), conjunto="prueba")
+        self.assertIn("conjunto de prueba", r["referencia"]["alcance"])
+        self.assertNotIn("preliminares de desarrollo", r["referencia"]["alcance"])
+
     def test_agotada_puede_ser_correcta(self):
         r = resumir(*self.datos(acepta=False))
         self.assertEqual(r["reparacion_exitosa"]["tasa"], 1)

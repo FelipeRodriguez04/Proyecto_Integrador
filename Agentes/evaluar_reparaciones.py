@@ -122,7 +122,9 @@ def proporcion(aciertos, evaluables):
             "tasa": aciertos / evaluables if evaluables else None}
 
 
-def resumir(referencias, reparaciones, revisiones, memorias):
+def resumir(referencias, reparaciones, revisiones, memorias, conjunto="desarrollo"):
+    if conjunto not in {"desarrollo", "prueba"}:
+        raise ValueError("Conjunto de evaluación desconocido")
     refs = {r["pregunta_id"]: r for r in referencias}
     reps = {r["pregunta_id"]: r for r in reparaciones}
     revs = {r["pregunta_id"]: r for r in revisiones}
@@ -165,7 +167,9 @@ def resumir(referencias, reparaciones, revisiones, memorias):
         "version_evaluacion": VERSION_EVALUACION,
         "objeto_evaluado": "Última propuesta del ciclo (respuesta_final); la salida de contingencia al jugador se registra aparte",
         "total": n, "referencia": {
-            "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."},
+            "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. "
+                       + ("Resultados preliminares de desarrollo; no hubo segundo evaluador ni revisión ciega."
+                          if conjunto == "desarrollo" else "Resultados del conjunto de prueba; referencia del autor, sin segundo evaluador ni revisión ciega independiente.")},
         "respuestas_con_intentos": len(intentadas),
         "respuestas_modificadas": sum(r["respuesta_original"] != r["respuesta_final"] for r in reparaciones),
         "errores_antes": {"cantidad": len(errores), "total": n, "tasa": len(errores)/n},
@@ -201,7 +205,8 @@ def evaluar(config, tipo):
     with bloqueo(carpeta):
         referencias, reparaciones = cargar_fuentes(carpeta, tipo)
         revisiones = leer_jsonl(revision)
-        resumen = resumir(referencias, reparaciones, revisiones, json.loads(MEMORIAS.read_text(encoding="utf-8")))
+        resumen = resumir(referencias, reparaciones, revisiones,
+                          json.loads(MEMORIAS.read_text(encoding="utf-8")), conjunto=config["conjunto"])
         if tipo == "natural":
             resumen["abstencion_final"] = resumen_abstencion([
                 {"evaluacion_abstencion": r.get("evaluacion_abstencion_final"),

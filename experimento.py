@@ -135,6 +135,9 @@ def bloqueo(carpeta):
 
 
 def registrar_etapa(config, etapa, entradas, prompts=None, *, carpeta=None):
+    if config["conjunto"] == "prueba":
+        from Agentes.congelar_experimento import verificar_congelamiento
+        verificar_congelamiento(config)
     carpeta = carpeta_ejecucion(config) if carpeta is None else Path(carpeta)
     codigo = [PROYECTO / "experimento.py", *sorted((PROYECTO / "Agentes").glob("*.py")),
               *sorted((PROYECTO / "ChromaDB").glob("*.py"))]

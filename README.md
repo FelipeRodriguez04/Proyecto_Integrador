@@ -64,6 +64,36 @@ usaba de forma implícita, conservando también la distancia predeterminada ante
 No se afirma que sea óptimo para español: la métrica
 de recuperación permite diagnosticar su comportamiento.
 
+## Evaluación final y versión congelada
+
+`configuracion_prueba.json` reserva la ejecución `prueba_final_v1` para las 180
+preguntas de prueba. El [protocolo de evaluación final](Documentacion/PROTOCOLO_EVALUACION_FINAL.md)
+define criterios, revisión manual y comandos, con pausas obligatorias para completar
+las referencias humanas antes de comparar los resultados.
+
+Para comprobar la versión antes de usar esa configuración:
+
+```bash
+.venv/bin/python -m Agentes.congelar_experimento --verificar
+```
+
+El registro `Documentacion/CONGELAMIENTO_PRUEBA_FINAL_V1.json` identifica el commit
+base y las huellas de código, prompts, datos, pruebas, configuración y protocolo,
+además de las versiones del entorno. Identifica los archivos exactos aunque aún
+no se hayan incluido en un commit nuevo. No contiene credenciales ni resultados
+de prueba, y no se sobrescribe al reanudar.
+
+Los ejecutores comprueban el congelamiento al registrar etapas con
+`conjunto: "prueba"`. Si cambian los archivos, parámetros o versiones del entorno,
+se detienen antes de las llamadas al modelo. Las tres rondas de reparación se
+mantienen fijas para esa evaluación. Los archivos de resultados y de anotación
+que se generen después no forman parte del inventario congelado; se identifican
+con sus propios manifiestos y huellas.
+
+El congelamiento se registra una sola vez con `--crear`, después de cerrar el
+protocolo y aprobar las pruebas. Cambiar componentes congelados requiere una
+revisión explícita de versión; no se ajustan a partir del desempeño de test.
+
 ## Prototipo conversacional
 
 Desde la raíz del proyecto, con las dependencias, la clave de Anthropic y los
