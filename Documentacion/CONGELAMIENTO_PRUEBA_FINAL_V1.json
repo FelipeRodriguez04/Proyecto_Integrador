@@ -1,23 +1,15 @@
 {
-  "fecha_utc": "2026-11-03T18:49:34.420723+00:00",
+  "fecha_utc": "2026-11-03T19:09:20.996512+00:00",
   "estado": "congelado",
   "identificador": "prueba_final_v1",
-  "commit_base": "d8f7d96312ae1f27d9d3251f0dfc6cc2c2355af4",
+  "commit_base": "ed84e7584908bdd206fe15943ef1de4a3dd8a8b4",
   "identificacion": "Huellas de los archivos exactos y commit base; no implica un commit nuevo",
   "estado_git_al_registrar": [
-    " M Agentes/evaluar_reparaciones.py",
-    " M Agentes/reparar_respuestas.py",
-    " M README.md",
-    " M experimento.py",
-    " M tests/test_evaluacion_reparaciones.py",
-    "?? Agentes/congelar_experimento.py",
-    "?? Documentacion/PROTOCOLO_EVALUACION_FINAL.md",
-    "?? Resultados/verificacion_tecnica/2026-11-03/",
-    "?? configuracion_prueba.json",
-    "?? tests/test_congelamiento.py"
+    " D Documentacion/CONGELAMIENTO_PRUEBA_FINAL_V1.json",
+    "?? Resultados/verificacion_tecnica/2026-11-03/congelamiento_antes_edicion_protocolo.json"
   ],
   "plataforma": "macOS-26.6.2-arm64-arm-64bit",
-  "huella_version": "6b2252038c8b6d2682279cfe5730175e049f68450320c8d33cad7eef046e66da",
+  "huella_version": "be201911ffae09310cb76ed61433f916766bd31544c0d9bc556810a88d29bf16",
   "identidad": {
     "configuracion": {
       "version_experimento": "2.2-evaluacion",
@@ -76,7 +68,7 @@
       "ChromaDB/load_memories.py": "4774a7e546a0052b49a44ca6c0bc06bc563cada8f9fae6cc15a8944cebc39e12",
       "ChromaDB/rag.py": "ce8bb443239b8da4b407ff572483e3e37e20c9aab415c3df6a3ce512f736902d",
       "ChromaDB/read_memories.py": "88919f0c31d508bf12c8c456878f1ff2f6499c883294a4f4ddd5d454a666e301",
-      "Documentacion/PROTOCOLO_EVALUACION_FINAL.md": "07e28370f70498a42ef2fdb05fca986bb9b48386960929369d0c55f6fb230259",
+      "Documentacion/PROTOCOLO_EVALUACION_FINAL.md": "8e575be43e23d1220b7c4ea9b721ed03ac2f661c2af1abc8cf1b5390de5e9d98",
       "Historia_y_Recuerdos/Historia.md": "8cca09c29f69899bb1319e5689bf6cdd189c3b897cd354762983ef5155c14bbd",
       "Historia_y_Recuerdos/cronologia.json": "94b129a396425d8038011b5ea07f52d986174f7ad36597326ea73e1e6607fb5a",
       "Historia_y_Recuerdos/memorias_completas.json": "3a7f6aee98f45a86ba293767d27774aba2346039dc9454581f6de64ef9829d83",

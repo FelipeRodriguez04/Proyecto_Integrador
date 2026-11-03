@@ -1,0 +1,15 @@
+{
+  "fecha_utc": "2026-11-03T19:09:21.011528+00:00",
+  "motivo": "Actualización del protocolo antes de test: se retiraron la fuente de planificación, la frase sobre intervalos y el apartado 11; el resto se comprobó idéntico a la versión anterior.",
+  "archivos_modificados": [
+    "Documentacion/PROTOCOLO_EVALUACION_FINAL.md"
+  ],
+  "codigo_datos_prompts_parametros_y_entorno_sin_cambios": true,
+  "test_iniciado": false,
+  "huella_version_anterior": "6b2252038c8b6d2682279cfe5730175e049f68450320c8d33cad7eef046e66da",
+  "huella_version_actual": "be201911ffae09310cb76ed61433f916766bd31544c0d9bc556810a88d29bf16",
+  "registro_anterior": "Resultados/verificacion_tecnica/2026-11-03/congelamiento_antes_edicion_protocolo.json",
+  "sha256_registro_anterior": "10c603af2ae2892436f4ba8e5a2d22daa1877a38fa0d10071a04e130f3c6ebcc",
+  "commit_base_actual": "ed84e7584908bdd206fe15943ef1de4a3dd8a8b4",
+  "verificacion": "OK"
+}
