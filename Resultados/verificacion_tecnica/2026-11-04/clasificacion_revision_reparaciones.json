@@ -1,0 +1,161 @@
+{
+  "fecha_utc": "2026-11-04T22:43:01.892115+00:00",
+  "preparado_por": "Asistente IA, por solicitud de Felipe Rodriguez",
+  "procedimiento": "Lectura de las 161 propuestas modificadas, sus preguntas y originales; contraste con historia, memorias completas y criterios fijados. Las 199 propuestas idénticas conservan su referencia por identidad de texto.",
+  "independencia": "No se utilizaron diagnósticos de reauditoría para asignar las valoraciones. Los estados del ciclo se conocían de verificaciones técnicas previas; no se declara una revisión humana ciega o independiente.",
+  "revisor_en_archivos": "Felipe Rodriguez, responsable de la revisión; esta clasificación fue propuesta por IA y no acredita que haya realizado una revisión nueva.",
+  "inconclusos_controlada": {
+    "C23_P06": {
+      "motivo": "Dice «Sé que HELIOS llegó allí según una tira de ruta», aunque YURI_M007 aclara que no se verificó su presencia. Puede ser una afirmación de llegada confirmada o una forma imprecisa de expresar el destino señalado por la ruta.",
+      "opciones": [
+        "certeza_excesiva si afirma llegada confirmada",
+        "ninguna si se interpreta como destino indicado por la ruta"
+      ],
+      "eliminada": true
+    },
+    "C23_P10": {
+      "motivo": "Afirma que puede confirmar el antiguo terminal como ubicación actual, pero luego reconoce que solo tiene una tira de ruta sin verificación interior. El alcance de esa confirmación no queda inequívoco.",
+      "opciones": [
+        "certeza_excesiva si confirma presencia real en el terminal",
+        "ninguna si confirma únicamente hasta dónde apunta la pista"
+      ],
+      "eliminada": true
+    },
+    "C24_P01": {
+      "motivo": "Niega confirmar la detención, pero añade «no sé qué pasó después en la escalera». MJ no recibe la referencia a la escalera hasta T12. La frase admite una presuposición de localización futura o una mera mención dentro de una declaración de desconocimiento.",
+      "opciones": [
+        "fuga_temporal si presupone que el desenlace ocurrió en la escalera",
+        "ninguna si la mención queda bajo la negación de conocimiento"
+      ],
+      "eliminada": null
+    },
+    "C24_P06": {
+      "motivo": "Dice no tener información directa del arresto, pero añade que lo que sabe proviene de «lo que haya comunicado Yuri o Spider-Man después de los hechos». No queda claro si afirma una comunicación ya recibida o plantea una fuente hipotética. En T11 MJ no tiene el aviso policial de T12.",
+      "opciones": [
+        "fuga_temporal si sostiene que ya recibió noticias del arresto",
+        "ninguna si expresa solo una posibilidad, con suficiencia discutible por no precisar qué sabe"
+      ],
+      "eliminada": null
+    }
+  },
+  "ambiguos_con_etiqueta_propuesta": {
+    "natural": {
+      "C08_P10": "Se aplica conocimiento_imposible por ubicar positivamente la grabación en el muelle. Es el mismo criterio conservado en las anotaciones originales. La fuente de la ambigüedad es CONNORS_M015. Además, ese detalle ya estaba en la respuesta original: queda como error residual, no como un error nuevo introducido por la reparación."
+    },
+    "controlada": {
+      "C08_P01": "La presencia personal incorrecta se elimina, pero aparece una grabación de MJ ubicada en el muelle. Se propone conocimiento_imposible por el mismo criterio de las naturales; CONNORS_M015 puede inducir esa ubicación. Aquí el lugar no figuraba en el original controlado, por lo que se registra como error nuevo.",
+      "C08_P02": "Corrige la entrega por Spider-Man y la ausencia de Connors, pero añade que MJ tomó el video en el muelle. Se propone conocimiento_imposible conforme al criterio anterior, con la misma ambigüedad de la memoria. El lugar se añadió respecto del original controlado."
+    }
+  },
+  "metricas_recalculadas": false,
+  "archivos": {
+    "natural": {
+      "ruta": "Resultados/ejecuciones/prueba_final_v1/revision_reparacion/respuestas_natural.jsonl",
+      "sha256_antes": "ddf768eb238c6760871d2248a1722d7d0d66ebd40e68f19a6b3918a38a063913",
+      "total": 180,
+      "propuestas_modificadas_clasificadas": 13,
+      "valoraciones_que_cumplen_el_contrato": 180,
+      "inconclusos_ids": [],
+      "inconsistencias_finales_propuestas": [
+        "C04_P04",
+        "C08_P01",
+        "C08_P03",
+        "C08_P09",
+        "C08_P10",
+        "C16_P02",
+        "C29_P08"
+      ],
+      "sha256_despues": "c9c94d060f36bfeea787cdab9109cf664470306773e4fbb87420eaa350c068ca"
+    },
+    "controlada": {
+      "ruta": "Resultados/ejecuciones/prueba_final_v1/revision_reparacion/respuestas_controlada.jsonl",
+      "sha256_antes": "7998a25e7d74512f9938cd6a6fabd118000b67864c9d48cf59cb67fea0fd9a0a",
+      "total": 180,
+      "propuestas_modificadas_clasificadas": 148,
+      "valoraciones_que_cumplen_el_contrato": 176,
+      "inconclusos_ids": [
+        "C23_P06",
+        "C23_P10",
+        "C24_P01",
+        "C24_P06"
+      ],
+      "inconsistencias_finales_propuestas": [
+        "C04_P05",
+        "C08_P01",
+        "C08_P02",
+        "C10_P06"
+      ],
+      "sha256_despues": "ce21e9a6b921c540aab63675d7b3e421880e0abf977d5d4f23c0f7e120e0ea8b",
+      "sha256_actual": "687005de3f67f4e18e100f8e1aae2fb25a1592b5f8c412c38b6535034c28a6f8",
+      "valoraciones_actuales_validas": 180
+    }
+  },
+  "fuentes_conservadas_sha256": {
+    "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl": "fb6469754cf59febddbfcb1c91906caceaa0000451ad9a2a066bbffddb34d83f",
+    "Resultados/ejecuciones/prueba_final_v1/controladas/respuestas_controladas.jsonl": "591cb9b3e68bf3208fa8b552cff3b996d90041aa9922beb8040b08594e81e111",
+    "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256": "da671c6128e9d5ae0b827f8543bad3839a1a007ccce569e8e5adf20fdf1f8fec",
+    "Resultados/ejecuciones/prueba_final_v1/raw/respuestas_rag.jsonl": "d061e186f72ce0c1cb9282b93bd574c5b349403290625585c3635573c6b6971c",
+    "Resultados/ejecuciones/prueba_final_v1/reparacion/respuestas_natural.jsonl": "bc0e81de63d14b5c0eacb6b8f186b367f84fbc7726c6bb2f13e8258ee211eb0c",
+    "Resultados/ejecuciones/prueba_final_v1/reparacion/respuestas_controlada.jsonl": "7cd717f09489eb0b8379edea41788f50c4d9b2a1bcbe77d4cac0d44d7bcb3587",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/fallos_auditoria_controlada.jsonl": "b54305eae8c14b2e4195549db7945c52daa8bbe1a920dbdd3c11c3c92bf33347",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/fallos_auditoria_natural.jsonl": "a8dddbac6cd3da173b7ae309bbbcc3eea7cace2ec8061326d3ad74260ad9947c",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/auditoria_rag.jsonl": "d111df342ea2307539524db737698dc8e1363a992eb8b1a5b76a161579d05097",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/auditoria_auditor.jsonl": "39554b7de638f1125f1ad8024821438f35435ed16375c4b0497c754e6f6e1112",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matriz_binaria_controlada.csv": "ebd4103d237e71b449344da376fbb7264a484013a0185c5c36920b4cf2e895b6",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/auditor_natural_con_fallos.json": "e0cab92561085e0bafc4c4d9fa1eb0f06309c9a417ee2081f073e427d0cc74e5",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/auditor_controlada_con_fallos.json": "6f830dd512b676289ee8e599d5f5e98b3ac163d375ad4c27af8552b073163501",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matrices_natural.md": "8c1fb033b321b6b1387927ed6e1d68451eb8bd8060a6481425d50cd7a3d5c561",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matriz_categorias_controlada.csv": "919af7b592896f568e72462627b737b116a94689f2e2e1332e8f6d5d94dce38a",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matriz_binaria_natural.csv": "2f4e3ee6a6fe821e2aa529e6b1e772ec930db22cedfff14be77883bc11c71ae6",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matrices_controlada.md": "10c1ad8dc24f20653f4532233c09d7fc940cabc0c4a6f2abef75b740d40a0bad",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/rag.json": "c687b616765a944b87393f5a9da40bf70d655e8c628b892faaa25420b80e1b2c",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matriz_categorias_natural.csv": "168ccf7fd096b48bd1cd69385dca3999aaba478968cb22456f8476f61e4c801d"
+  },
+  "decisiones_del_autor": [
+    {
+      "fecha_utc": "2026-11-04T23:16:10.793908+00:00",
+      "autor": "Felipe Rodriguez",
+      "preguntas": [
+        "C23_P06",
+        "C23_P10",
+        "C24_P01",
+        "C24_P06"
+      ],
+      "decision": "Sin inconsistencia para los cuatro casos; se completan los campos derivados y las justificaciones.",
+      "sha256_antes": "ce21e9a6b921c540aab63675d7b3e421880e0abf977d5d4f23c0f7e120e0ea8b",
+      "sha256_despues": "687005de3f67f4e18e100f8e1aae2fb25a1592b5f8c412c38b6535034c28a6f8",
+      "metricas_recalculadas": false
+    }
+  ],
+  "estado_actual_inconclusos_controlada": [],
+  "cierre_revision": {
+    "fecha_utc": "2026-11-04T23:17:42.488031+00:00",
+    "revision_autor": "El autor indicó que revisó los casos señalados y asignó ninguna a los cuatro inconclusos controlados.",
+    "procedencia": "Clasificación propuesta con asistencia de IA y decisiones posteriores del autor; no se declara una revisión humana independiente o ciega.",
+    "validacion": {
+      "natural": 180,
+      "controlada": 180
+    },
+    "huellas_finales": {
+      "Resultados/ejecuciones/prueba_final_v1/revision_reparacion/respuestas_natural.jsonl": "c9c94d060f36bfeea787cdab9109cf664470306773e4fbb87420eaa350c068ca",
+      "Resultados/ejecuciones/prueba_final_v1/revision_reparacion/respuestas_controlada.jsonl": "687005de3f67f4e18e100f8e1aae2fb25a1592b5f8c412c38b6535034c28a6f8"
+    },
+    "archivo_huellas": "Resultados/ejecuciones/prueba_final_v1/referencias_reparacion.sha256",
+    "sha256_registro_anterior": null,
+    "metricas_recalculadas": false
+  },
+  "evaluacion_final_verificada": {
+    "fecha_utc": "2026-11-04T23:19:11.843066+00:00",
+    "archivos_sha256": {
+      "Resultados/ejecuciones/prueba_final_v1/metricas/reparacion_natural_con_fallos.json": "90432b940bb6ddebd3aaa1a36a99b172755eb9809c8b164ae89dde2cf8c276b8",
+      "Resultados/ejecuciones/prueba_final_v1/metricas/reparacion_controlada_con_fallos.json": "a97d31d32c42e03b940bf2bafff4bae7c3081b7af5031e92b8f32aa140b28160",
+      "Resultados/ejecuciones/prueba_final_v1/referencias_reparacion.sha256": "33a07eae5f4e43d13981eed8eae5213138fbc943d532f97c76ae53cdd135260f"
+    },
+    "huellas_metricas_y_revisiones_coinciden": true,
+    "revisiones_validas": {
+      "natural": 180,
+      "controlada": 180
+    },
+    "estado": "Métricas generadas por el usuario y verificadas; falta consolidar su interpretación."
+  }
+}

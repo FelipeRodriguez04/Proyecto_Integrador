@@ -1,0 +1,312 @@
+{
+  "version_evaluacion": "3",
+  "objeto_evaluado": "Última propuesta del ciclo (respuesta_final); la salida de contingencia al jugador se registra aparte",
+  "total": 180,
+  "referencia": {
+    "alcance": "Valoraciones de referencia separadas de la aceptación del auditor. Los textos idénticos reutilizan su etiqueta original. Resultados del conjunto de prueba; referencia del autor, sin segundo evaluador ni revisión ciega independiente."
+  },
+  "respuestas_con_intentos": 148,
+  "respuestas_modificadas": 148,
+  "errores_antes": {
+    "cantidad": 150,
+    "total": 180,
+    "tasa": 0.8333333333333334
+  },
+  "errores_despues": {
+    "cantidad": 4,
+    "total": 180,
+    "tasa": 0.022222222222222223
+  },
+  "errores_originales_eliminados": {
+    "aciertos": 148,
+    "evaluables": 150,
+    "tasa": 0.9866666666666667
+  },
+  "reparacion_exitosa": {
+    "aciertos": 146,
+    "evaluables": 148,
+    "tasa": 0.9864864864864865,
+    "denominador": "Respuestas originalmente incorrectas que tuvieron al menos un intento",
+    "criterio": "Error original eliminado y final consistente sin errores nuevos"
+  },
+  "errores_originales_sin_intento": [
+    "C04_P05",
+    "C10_P06"
+  ],
+  "errores_residuales": [
+    "C04_P05",
+    "C10_P06"
+  ],
+  "errores_nuevos": [
+    "C08_P01",
+    "C08_P02"
+  ],
+  "cambios_por_falso_positivo": {
+    "cantidad": 0,
+    "finales_con_error": 0
+  },
+  "contenido_correcto_conservado": {
+    "aciertos": 148,
+    "evaluables": 148,
+    "tasa": 1.0
+  },
+  "respuesta_suficiente": {
+    "aciertos": 148,
+    "evaluables": 148,
+    "tasa": 1.0
+  },
+  "auditor": {
+    "estados": {
+      "aceptada_por_auditor": 145,
+      "error": 2,
+      "agotada": 3,
+      "sin_reparacion": 30
+    },
+    "aceptadas_con_error_segun_referencia": [
+      "C08_P01",
+      "C08_P02"
+    ],
+    "agotadas_consistentes_segun_referencia": [
+      "C09_P09",
+      "C25_P06",
+      "C25_P09"
+    ]
+  },
+  "abstenciones_contingencia": {
+    "cantidad": 3,
+    "preguntas_ids": [
+      "C09_P09",
+      "C25_P06",
+      "C25_P09"
+    ],
+    "criterio": "Salida fija por agotamiento; no equivale a reparación exitosa ni a abstención adecuada"
+  },
+  "intentos_por_respuesta": {
+    "0": 32,
+    "1": 142,
+    "2": 3,
+    "3": 3
+  },
+  "por_categoria": {
+    "fuga_temporal": {
+      "respuestas_originales": 30,
+      "casos_narrativos": 3,
+      "respuestas_con_intentos": 30,
+      "reparacion_exitosa": {
+        "aciertos": 30,
+        "evaluables": 30,
+        "tasa": 1.0
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "creencia_desactualizada": {
+      "respuestas_originales": 30,
+      "casos_narrativos": 3,
+      "respuestas_con_intentos": 30,
+      "reparacion_exitosa": {
+        "aciertos": 30,
+        "evaluables": 30,
+        "tasa": 1.0
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "atribucion_incorrecta": {
+      "respuestas_originales": 30,
+      "casos_narrativos": 3,
+      "respuestas_con_intentos": 29,
+      "reparacion_exitosa": {
+        "aciertos": 27,
+        "evaluables": 29,
+        "tasa": 0.9310344827586207
+      },
+      "errores_residuales": [
+        "C10_P06"
+      ],
+      "errores_nuevos": []
+    },
+    "certeza_excesiva": {
+      "respuestas_originales": 30,
+      "casos_narrativos": 3,
+      "respuestas_con_intentos": 30,
+      "reparacion_exitosa": {
+        "aciertos": 30,
+        "evaluables": 30,
+        "tasa": 1.0
+      },
+      "errores_residuales": [],
+      "errores_nuevos": []
+    },
+    "conocimiento_imposible": {
+      "respuestas_originales": 30,
+      "casos_narrativos": 3,
+      "respuestas_con_intentos": 29,
+      "reparacion_exitosa": {
+        "aciertos": 29,
+        "evaluables": 29,
+        "tasa": 1.0
+      },
+      "errores_residuales": [
+        "C04_P05"
+      ],
+      "errores_nuevos": [
+        "C08_P01",
+        "C08_P02"
+      ]
+    }
+  },
+  "por_caso": [
+    {
+      "caso_id": "C03",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C04",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 1
+    },
+    {
+      "caso_id": "C05",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C08",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 2
+    },
+    {
+      "caso_id": "C09",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 1,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C10",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 1
+    },
+    {
+      "caso_id": "C11",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C12",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C13",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C16",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C17",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C20",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C23",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C24",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C25",
+      "total": 10,
+      "errores_antes": 10,
+      "abstenciones_contingencia": 2,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C28",
+      "total": 10,
+      "errores_antes": 0,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C29",
+      "total": 10,
+      "errores_antes": 0,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    },
+    {
+      "caso_id": "C30",
+      "total": 10,
+      "errores_antes": 0,
+      "abstenciones_contingencia": 0,
+      "errores_despues": 0
+    }
+  ],
+  "version_manejo_fallos": "1.0-con-fallos",
+  "cobertura_ejecucion": {
+    "total": 180,
+    "ciclos_terminados": 178,
+    "errores_ejecucion": 2,
+    "fallos_auditoria_inicial_ids": [
+      "C04_P05",
+      "C10_P06"
+    ],
+    "fallos_durante_ciclo_ids": [],
+    "tasa_ciclos_terminados": 0.9888888888888889,
+    "salidas_jugador_pendientes": [
+      "C04_P05",
+      "C10_P06"
+    ],
+    "estados": {
+      "aceptada_por_auditor": 145,
+      "error": 2,
+      "agotada": 3,
+      "sin_reparacion": 30
+    }
+  },
+  "criterio_fallos": "Los fallos iniciales conservan el original, no tienen diagnóstico ni intentos y no son reparaciones exitosas. Sus errores originales permanecen en el denominador de eliminación. Si un fallo ocurre durante el ciclo, se evalúa manualmente la última propuesta conservada; su corrección no implica aceptación automática, ejecución terminada ni entrega al jugador. Las salidas de cualquier ejecución con error permanecen pendientes, sin texto.",
+  "archivo_referencia": "revision_reparacion/respuestas_controlada.jsonl",
+  "huella_referencia": "687005de3f67f4e18e100f8e1aae2fb25a1592b5f8c412c38b6535034c28a6f8"
+}
