@@ -1,0 +1,31 @@
+﻿Condición;Situación;Pregunta
+Naturales;Fallo de auditoría inicial;C25_P09
+Naturales;Error original sin intento;C04_P04
+Naturales;Error original sin intento;C08_P01
+Naturales;Error original sin intento;C08_P03
+Naturales;Error original sin intento;C08_P09
+Naturales;Error original sin intento;C16_P02
+Naturales;Error original sin intento;C29_P08
+Naturales;Error residual;C04_P04
+Naturales;Error residual;C08_P01
+Naturales;Error residual;C08_P03
+Naturales;Error residual;C08_P09
+Naturales;Error residual;C08_P10
+Naturales;Error residual;C16_P02
+Naturales;Error residual;C29_P08
+Naturales;Aceptada con error;C08_P10
+Naturales;Agotada consistente;C25_P03
+Naturales;Agotada consistente;C25_P06
+Controladas;Fallo de auditoría inicial;C04_P05
+Controladas;Fallo de auditoría inicial;C10_P06
+Controladas;Error original sin intento;C04_P05
+Controladas;Error original sin intento;C10_P06
+Controladas;Error residual;C04_P05
+Controladas;Error residual;C10_P06
+Controladas;Error nuevo;C08_P01
+Controladas;Error nuevo;C08_P02
+Controladas;Aceptada con error;C08_P01
+Controladas;Aceptada con error;C08_P02
+Controladas;Agotada consistente;C09_P09
+Controladas;Agotada consistente;C25_P06
+Controladas;Agotada consistente;C25_P09

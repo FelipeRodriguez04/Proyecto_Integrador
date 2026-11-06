@@ -477,6 +477,21 @@ python -m unittest Herramientas.test_evaluar_con_fallos -v
 python -m unittest Herramientas.test_reparar_con_fallos -v
 ```
 
+### Tablas y gráficos de la evaluación final
+
+El punto 7 del plan está consolidado en
+[Resultados finales de prueba](Resultados/ejecuciones/prueba_final_v1/consolidado/RESULTADOS_CONSOLIDADOS.md).
+Incluye 16 tablas CSV y cuatro gráficos en PNG.
+Los desgloses por categoría y caso, la cobertura, los fallos y los denominadores
+se conservan explícitos. La valoración de las propuestas se distingue de la
+salida al jugador.
+
+`Herramientas/consolidar_resultados.py` verifica las fuentes y genera el material
+sin llamar al LLM ni modificar métricas o etiquetas. Las instrucciones de
+reproducción y las dependencias de reportes están en el documento consolidado;
+se usa un entorno aparte para conservar el entorno experimental congelado.
+El manifiesto del consolidado registra las huellas de las 25 fuentes y los productos.
+
 ### Reportes de confusión y contingencias
 
 La evaluación del auditor exporta las matrices a CSV y Markdown, además de

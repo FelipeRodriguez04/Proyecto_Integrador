@@ -1,0 +1,8 @@
+﻿Métrica;Naturales (n=179);Controladas (n=178)
+Precisión binaria;23,08 %;100,00 %
+Recall binario;33,33 %;100,00 %
+F1 binario;27,27 %;100,00 %
+Macro-F1 (seis clases);21,43 %;96,06 %
+Exactitud binaria;91,06 %;100,00 %
+Exactitud de categoría;90,50 %;96,07 %
+Exactitud de la línea base siempre ninguna;94,97 %;16,85 %

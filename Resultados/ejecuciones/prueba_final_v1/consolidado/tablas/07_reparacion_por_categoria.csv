@@ -1,0 +1,11 @@
+﻿Condición;Categoría;Originales;Casos;Con intentos;Éxito;Residuales (origen);Nuevos (final)
+Naturales;Fuga temporal;0;0;0;No aplica (0 evaluables);0;0
+Naturales;Creencia desactualizada;0;0;0;No aplica (0 evaluables);0;0
+Naturales;Atribución incorrecta;4;2;2;1/2 (50,00 %);3;0
+Naturales;Certeza excesiva;0;0;0;No aplica (0 evaluables);0;0
+Naturales;Conocimiento imposible;5;3;1;1/1 (100,00 %);4;0
+Controladas;Fuga temporal;30;3;30;30/30 (100,00 %);0;0
+Controladas;Creencia desactualizada;30;3;30;30/30 (100,00 %);0;0
+Controladas;Atribución incorrecta;30;3;29;27/29 (93,10 %);1;0
+Controladas;Certeza excesiva;30;3;30;30/30 (100,00 %);0;0
+Controladas;Conocimiento imposible;30;3;29;29/29 (100,00 %);1;2

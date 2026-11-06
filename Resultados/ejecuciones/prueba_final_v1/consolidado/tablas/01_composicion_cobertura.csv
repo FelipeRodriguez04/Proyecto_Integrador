@@ -1,0 +1,8 @@
+﻿Medida;Naturales;Controladas
+Preguntas;180;180
+Casos narrativos;18;18
+NPC;3;3
+Respuestas con inconsistencia inicial;9;150
+Auditorías válidas;179;178
+Fallos de validación de auditoría;1;2
+Cobertura válida del auditor;99,44 %;98,89 %

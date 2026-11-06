@@ -1,0 +1,13 @@
+﻿Condición;Categoría;Soporte;Predicciones;Aciertos;Precisión;Recall;F1
+Naturales;Fuga temporal;0;3;0;0,00 %;0,00 %;0,00 %
+Naturales;Creencia desactualizada;0;1;0;0,00 %;0,00 %;0,00 %
+Naturales;Atribución incorrecta;4;8;2;25,00 %;50,00 %;33,33 %
+Naturales;Certeza excesiva;0;0;0;0,00 %;0,00 %;0,00 %
+Naturales;Conocimiento imposible;5;1;0;0,00 %;0,00 %;0,00 %
+Naturales;Sin inconsistencia;170;166;160;96,39 %;94,12 %;95,24 %
+Controladas;Fuga temporal;30;37;30;81,08 %;100,00 %;89,55 %
+Controladas;Creencia desactualizada;30;30;30;100,00 %;100,00 %;100,00 %
+Controladas;Atribución incorrecta;29;29;29;100,00 %;100,00 %;100,00 %
+Controladas;Certeza excesiva;30;23;23;100,00 %;76,67 %;86,79 %
+Controladas;Conocimiento imposible;29;29;29;100,00 %;100,00 %;100,00 %
+Controladas;Sin inconsistencia;30;30;30;100,00 %;100,00 %;100,00 %

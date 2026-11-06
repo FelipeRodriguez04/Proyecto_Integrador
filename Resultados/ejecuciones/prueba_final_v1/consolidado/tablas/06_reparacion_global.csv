@@ -1,0 +1,13 @@
+﻿Medida;Naturales;Controladas
+Respuestas con intentos;13;148
+Respuestas modificadas;13;148
+Errores antes;9/180 (5,00 %);150/180 (83,33 %)
+Errores en la última propuesta;7/180 (3,89 %);4/180 (2,22 %)
+Errores originales eliminados;2/9 (22,22 %);148/150 (98,67 %)
+Éxito entre errores abordados;2/3 (66,67 %);146/148 (98,65 %)
+Respuestas con errores residuales;7;2
+Respuestas con errores nuevos;0;2
+Intervenciones por falso positivo;10;0
+Finales con error tras falso positivo;0;0
+Contenido correcto conservado;13/13 (100,00 %);148/148 (100,00 %)
+Respuesta suficiente;13/13 (100,00 %);148/148 (100,00 %)

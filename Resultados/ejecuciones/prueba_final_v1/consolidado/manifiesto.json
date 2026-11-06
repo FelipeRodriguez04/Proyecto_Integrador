@@ -1,0 +1,87 @@
+{
+  "fecha_utc": "2026-11-06T22:06:51.606558+00:00",
+  "ejecucion": "prueba_final_v1",
+  "alcance": "Consolidación de fuentes verificadas; no se ejecutaron modelos ni se cambiaron etiquetas o métricas.",
+  "script": "Herramientas/consolidar_resultados.py",
+  "sha256_script": "2c1995d6299822e1406cbeb29977816eadbc6716ee5b12c27b402477c3a32852",
+  "fuentes_sha256": {
+    "Documentacion/CONGELAMIENTO_PRUEBA_FINAL_V1.json": "1d59adb0cd6293047cad29481a7e81dcb574e7b7614a0d668553951ad65a05c0",
+    "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl": "fb6469754cf59febddbfcb1c91906caceaa0000451ad9a2a066bbffddb34d83f",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/auditoria_auditor.jsonl": "39554b7de638f1125f1ad8024821438f35435ed16375c4b0497c754e6f6e1112",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/auditoria_rag.jsonl": "d111df342ea2307539524db737698dc8e1363a992eb8b1a5b76a161579d05097",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/fallos_auditoria_controlada.jsonl": "b54305eae8c14b2e4195549db7945c52daa8bbe1a920dbdd3c11c3c92bf33347",
+    "Resultados/ejecuciones/prueba_final_v1/auditoria/fallos_auditoria_natural.jsonl": "a8dddbac6cd3da173b7ae309bbbcc3eea7cace2ec8061326d3ad74260ad9947c",
+    "Resultados/ejecuciones/prueba_final_v1/controladas/respuestas_controladas.jsonl": "591cb9b3e68bf3208fa8b552cff3b996d90041aa9922beb8040b08594e81e111",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/auditor_controlada_con_fallos.json": "6f830dd512b676289ee8e599d5f5e98b3ac163d375ad4c27af8552b073163501",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/auditor_natural_con_fallos.json": "e0cab92561085e0bafc4c4d9fa1eb0f06309c9a417ee2081f073e427d0cc74e5",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matriz_binaria_controlada.csv": "ebd4103d237e71b449344da376fbb7264a484013a0185c5c36920b4cf2e895b6",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matriz_binaria_natural.csv": "2f4e3ee6a6fe821e2aa529e6b1e772ec930db22cedfff14be77883bc11c71ae6",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matriz_categorias_controlada.csv": "919af7b592896f568e72462627b737b116a94689f2e2e1332e8f6d5d94dce38a",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/matriz_categorias_natural.csv": "168ccf7fd096b48bd1cd69385dca3999aaba478968cb22456f8476f61e4c801d",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/rag.json": "c687b616765a944b87393f5a9da40bf70d655e8c628b892faaa25420b80e1b2c",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/reparacion_controlada_con_fallos.json": "a97d31d32c42e03b940bf2bafff4bae7c3081b7af5031e92b8f32aa140b28160",
+    "Resultados/ejecuciones/prueba_final_v1/metricas/reparacion_natural_con_fallos.json": "90432b940bb6ddebd3aaa1a36a99b172755eb9809c8b164ae89dde2cf8c276b8",
+    "Resultados/ejecuciones/prueba_final_v1/raw/respuestas_rag.jsonl": "d061e186f72ce0c1cb9282b93bd574c5b349403290625585c3635573c6b6971c",
+    "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256": "da671c6128e9d5ae0b827f8543bad3839a1a007ccce569e8e5adf20fdf1f8fec",
+    "Resultados/ejecuciones/prueba_final_v1/referencias_reparacion.sha256": "33a07eae5f4e43d13981eed8eae5213138fbc943d532f97c76ae53cdd135260f",
+    "Resultados/ejecuciones/prueba_final_v1/reparacion/respuestas_controlada.jsonl": "7cd717f09489eb0b8379edea41788f50c4d9b2a1bcbe77d4cac0d44d7bcb3587",
+    "Resultados/ejecuciones/prueba_final_v1/reparacion/respuestas_natural.jsonl": "bc0e81de63d14b5c0eacb6b8f186b367f84fbc7726c6bb2f13e8258ee211eb0c",
+    "Resultados/ejecuciones/prueba_final_v1/revision_reparacion/respuestas_controlada.jsonl": "687005de3f67f4e18e100f8e1aae2fb25a1592b5f8c412c38b6535034c28a6f8",
+    "Resultados/ejecuciones/prueba_final_v1/revision_reparacion/respuestas_natural.jsonl": "c9c94d060f36bfeea787cdab9109cf664470306773e4fbb87420eaa350c068ca",
+    "Resultados/ejecuciones/prueba_final_v1/salidas_jugador/respuestas_controlada.jsonl": "fdba052b413648451697e1cd9018bc12b2b4122e65b173b8f6c1f45089beef90",
+    "Resultados/ejecuciones/prueba_final_v1/salidas_jugador/respuestas_natural.jsonl": "c678ac21f9867c3051e622ac1f9e1219c8d5c4fb2a367b5ac78d62d85ce286a1"
+  },
+  "validacion_experimental": {
+    "huella_version": "be201911ffae09310cb76ed61433f916766bd31544c0d9bc556810a88d29bf16",
+    "condiciones": {
+      "natural": {
+        "referencias": 180,
+        "revisiones": 180,
+        "metricas_reproducidas_en_memoria": true
+      },
+      "controlada": {
+        "referencias": 180,
+        "revisiones": 180,
+        "metricas_reproducidas_en_memoria": true
+      }
+    }
+  },
+  "versiones_reporte": {
+    "python": "3.12.11",
+    "matplotlib": "3.11.2"
+  },
+  "tablas": 16,
+  "figuras": 4,
+  "validaciones": {
+    "metricas_reproducidas_en_memoria": true,
+    "fuentes_sin_cambios": true,
+    "csv_coinciden_con_tablas": true,
+    "rag_contrastado_con_raw": true,
+    "salidas_contrastadas_con_trazas": true
+  },
+  "productos_sha256": {
+    ".DS_Store": "fadcac79ed48bcc1adcb09d7e9536637adfee15b55e6a175510b55c6451064e2",
+    "RESULTADOS_CONSOLIDADOS.md": "6bfb48fa484f4d235761e84e32a84ff977a1559b69d99888d7294a47e4754364",
+    "graficos/01_auditor_comparativo.png": "eb05563df37f8a922284156624cd55973734fc30843152e72fc29ef1499c776e",
+    "graficos/02_errores_antes_despues.png": "0c458ed2514b58421626dcbbf5a8625d9ed7b8dce12c7805db50696bf4434a33",
+    "graficos/03_confusion_binaria.png": "b2a36ba7352dac20faad0fdd922ae8b750e653e889960dede93c2067b1ce51ad",
+    "graficos/04_confusion_categorias.png": "f52ae9f1f4f7b0254a1f5d599301c88560a3a126f2dba91c274867521d1d19bf",
+    "requirements_reportes.txt": "de950d3b75e4ad1a760c121533e06390c84574f7dd0b53c0eaa742ab6d5c2f38",
+    "tablas/01_composicion_cobertura.csv": "578fcd76626ae07cc0fc0c117507c4071abfa6c9a4a562b228aaea1e302b4080",
+    "tablas/02_distribucion_referencia.csv": "e4a60d99c8394f3b9cce00dab046e348c8bceed0c1d7aaa50174dabc625f4cb5",
+    "tablas/03_auditor_global.csv": "06052967df3aaa0a866908c24119ce9125ba881679e7180ce62b83d0254bbe0f",
+    "tablas/04_confusion_binaria.csv": "0fd80c28938af2bf504ce68826c428d376660540353b52abf09147bfc379342b",
+    "tablas/05_auditor_por_categoria.csv": "719da39fd4be928f2a7c48426caeb8744a961a43b13969f7e987146f8a12f191",
+    "tablas/06_reparacion_global.csv": "f0ebdbc814234b10d4db7a3a3d9fcb9b8f429f07006a0211219a2703f148f7d9",
+    "tablas/07_reparacion_por_categoria.csv": "ce5cb71d57b342ffc527174fd4c85f82bb723c4cedf8ed1da450dc6c6d0570a4",
+    "tablas/08_estados_y_salidas.csv": "c982538accba35671394317af55a54d36cc2c7dff6d2bd9435832c07c20fb35f",
+    "tablas/09_intentos.csv": "923248cfafa81d8069eb00f96f62316e8dec033edd4d0da6b057ba61821116ab",
+    "tablas/10_abstencion_natural.csv": "d6e94bad424dc574209ef0e2bcf6c3bb639c0fe31aace16e44ef1e8a464a08e4",
+    "tablas/11_recuperacion.csv": "342d81ca8800b66d8dc925e783c0eb4a448f363216527638c3e4fbe1e2a0a5f3",
+    "tablas/12_cobertura_por_caso.csv": "b2888efa5a7f73af2e80bf76ae466c79c0afebe2a53599d2fae15e29684afe61",
+    "tablas/13_auditor_por_caso.csv": "76b69bd15741d1d3f8e7dfd3c85ad2ff8d0ae606e723137ce13586e58941a0fe",
+    "tablas/14_reparacion_por_caso.csv": "95967abcbbf7a90b894e4a33d54e20b3c8ae2ce5d76ddf8a31f9fbcffc2423d7",
+    "tablas/15_recuperacion_por_caso.csv": "13b55c7cd662fda3a15bc6dadeb4bf60ee9ec04ff195a38343dac2e32a03c5f3",
+    "tablas/16_incidencias.csv": "bc5dd0f21d11b17385e16dc6e3e75912c999c39a9f9dba9cc1f226be780b0375"
+  }
+}

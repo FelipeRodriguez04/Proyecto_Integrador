@@ -1,0 +1,7 @@
+﻿Categoría;Nat. total;Nat. válidas;Nat. fallos;Ctrl. total;Ctrl. válidas;Ctrl. fallos
+Fuga temporal;0;0;0;30;30;0
+Creencia desactualizada;0;0;0;30;30;0
+Atribución incorrecta;4;4;0;30;29;1
+Certeza excesiva;0;0;0;30;30;0
+Conocimiento imposible;5;5;0;30;29;1
+Sin inconsistencia;171;170;1;30;30;0
