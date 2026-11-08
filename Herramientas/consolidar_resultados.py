@@ -319,7 +319,7 @@ def construir_tablas(datos, rag_casos):
     tabla('10_abstencion_natural','Valoración de abstención de las respuestas naturales',
           ['Valoración','Original','Última propuesta'],filas,
           '180 referencias en cada etapa. La tasa usa adecuada / (adecuada + innecesaria + respuesta sin evidencia); excluye no aplica. Las abstenciones de contingencia no se evalúan en esta tabla.',
-          'Una abstención innecesaria desaparece al proporcionar el alcance conocido del inhibidor. La proporción de abstenciones adecuadas pasa de 80/84 a 80/83; este juicio se refiere a los textos, no a la exactitud del auditor.')
+          'En C25_P05, la reparación sustituye una abstención innecesaria por una respuesta que proporciona el alcance de ocho metros conocido por Yuri. La proporción de abstenciones adecuadas pasa de 80/84 a 80/83; este juicio se refiere a los textos, no a la exactitud del auditor.')
     rag=datos['rag'];completa=rag['evidencia_completa_contexto']
     tabla('11_recuperacion','Diagnóstico de recuperación',
           ['Métrica','Aciertos','Evaluables','No aplicables','Tasa'],

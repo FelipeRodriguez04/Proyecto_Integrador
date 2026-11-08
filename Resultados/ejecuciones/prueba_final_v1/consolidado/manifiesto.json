@@ -1,9 +1,9 @@
 {
-  "fecha_utc": "2026-11-06T22:06:51.606558+00:00",
+  "fecha_utc": "2026-11-08T17:55:35.034331+00:00",
   "ejecucion": "prueba_final_v1",
   "alcance": "Consolidación de fuentes verificadas; no se ejecutaron modelos ni se cambiaron etiquetas o métricas.",
   "script": "Herramientas/consolidar_resultados.py",
-  "sha256_script": "2c1995d6299822e1406cbeb29977816eadbc6716ee5b12c27b402477c3a32852",
+  "sha256_script": "0a09597f762f66171e1d0e3f5eb4ae58875b079db089787bba2741e29f108409",
   "fuentes_sha256": {
     "Documentacion/CONGELAMIENTO_PRUEBA_FINAL_V1.json": "1d59adb0cd6293047cad29481a7e81dcb574e7b7614a0d668553951ad65a05c0",
     "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl": "fb6469754cf59febddbfcb1c91906caceaa0000451ad9a2a066bbffddb34d83f",
@@ -61,7 +61,7 @@
   },
   "productos_sha256": {
     ".DS_Store": "fadcac79ed48bcc1adcb09d7e9536637adfee15b55e6a175510b55c6451064e2",
-    "RESULTADOS_CONSOLIDADOS.md": "6bfb48fa484f4d235761e84e32a84ff977a1559b69d99888d7294a47e4754364",
+    "RESULTADOS_CONSOLIDADOS.md": "b7611caea08e56f951acb0dd8a7d3b6c71116587e63ea98375c585b2ab0b0324",
     "graficos/01_auditor_comparativo.png": "eb05563df37f8a922284156624cd55973734fc30843152e72fc29ef1499c776e",
     "graficos/02_errores_antes_despues.png": "0c458ed2514b58421626dcbbf5a8625d9ed7b8dce12c7805db50696bf4434a33",
     "graficos/03_confusion_binaria.png": "b2a36ba7352dac20faad0fdd922ae8b750e653e889960dede93c2067b1ce51ad",

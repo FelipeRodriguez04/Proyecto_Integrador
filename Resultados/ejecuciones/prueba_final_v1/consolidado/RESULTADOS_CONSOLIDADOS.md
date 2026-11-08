@@ -187,7 +187,7 @@ Se registraron 18 rondas en naturales y 157 en controladas. Los registros sin in
 
 ### Tabla 10. Valoración de abstención de las respuestas naturales
 
-Una abstención innecesaria desaparece al proporcionar el alcance conocido del inhibidor. La proporción de abstenciones adecuadas pasa de 80/84 a 80/83; este juicio se refiere a los textos, no a la exactitud del auditor.
+En C25_P05, la reparación sustituye una abstención innecesaria por una respuesta que proporciona el alcance de ocho metros conocido por Yuri. La proporción de abstenciones adecuadas pasa de 80/84 a 80/83; este juicio se refiere a los textos, no a la exactitud del auditor.
 
 | Valoración | Original | Última propuesta |
 | --- | --- | --- |
