@@ -492,6 +492,27 @@ reproducción y las dependencias de reportes están en el documento consolidado;
 se usa un entorno aparte para conservar el entorno experimental congelado.
 El manifiesto del consolidado registra las huellas de las 25 fuentes y los productos.
 
+### Análisis de casos y reproducción de trazas
+
+El [análisis de errores](Resultados/ejecuciones/prueba_final_v1/analisis/ANALISIS_CASOS.md)
+reúne diez ejemplos completos de prueba, con sus recuerdos, diagnósticos, intentos,
+últimas propuestas, salidas al jugador y referencias. Para regenerarlo:
+
+```bash
+python -m Herramientas.analizar_casos
+```
+
+Para mostrar un ejemplo guardado:
+
+```bash
+python -m Herramientas.analizar_casos --tipo natural --pregunta C08_P04
+```
+
+Se recomienda C03_P01 natural para una respuesta consistente, C08_P04 natural
+para una reparación y C25_P03 natural para el agotamiento con contingencia.
+Estos comandos reproducen trazas existentes sin llamar al modelo ni modificar
+las fuentes. La ejecución en vivo del prototipo se realiza con `Agentes.conversar`.
+
 ### Reportes de confusión y contingencias
 
 La evaluación del auditor exporta las matrices a CSV y Markdown, además de
