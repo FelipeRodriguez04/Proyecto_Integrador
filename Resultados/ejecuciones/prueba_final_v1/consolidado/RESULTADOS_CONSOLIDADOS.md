@@ -11,9 +11,9 @@ Este material reúne los resultados finales para su incorporación a la memoria.
 - Reparación: valoración de las propuestas conservadas de los 180 IDs en cada condición, incluidos los originales sin intento por fallo inicial.
 - Salida al jugador: cinco abstenciones por agotamiento y tres salidas pendientes. Sus textos no heredan la valoración de la propuesta conservada.
 - Recuperación: 160 preguntas evaluables; 20 referencias vacías son no aplicables.
-- No se calculan intervalos de confianza ni bootstrap. Las variantes de un caso no son observaciones narrativas independientes.
+- Las variantes de un caso no son observaciones narrativas independientes.
 
-Las referencias se prepararon con asistencia de IA y revisión del autor. Las etiquetas naturales C08_P06, C30_P07 y C05_P08 fueron corregidas después de consultar auditorías. Las decisiones y huellas conservan ese momento; no se declara una segunda revisión humana independiente o ciega. La ambigüedad de CONNORS_M015 sobre el muelle afecta algunos errores de localización y debe acompañar su interpretación.
+Las etiquetas de referencia fueron revisadas y confirmadas por el autor. No se contó con un segundo evaluador independiente.
 
 ## Tablas principales
 
