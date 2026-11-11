@@ -3,10 +3,10 @@
 Recuperación, generación, auditoría y reparación para la historia de Spider-Man.
 La ejecución `desarrollo_temporal_v3` conserva las auditorías, reparaciones y
 revisiones de las 120 respuestas naturales y las 120 controladas de desarrollo.
-Los casos de prueba siguen reservados.
+La evaluación final de las 180 preguntas de prueba se conserva en `prueba_final_v1`.
 
 La revisión de etiquetas, los criterios de referencia y los desacuerdos finales de
-desarrollo se documentan en [Fase 1: anotación y revisión](Documentacion/ANOTACION_Y_REVISION_DESARROLLO.md).
+desarrollo se documentan en [Anotación y revisión](Documentacion/ANOTACION_Y_REVISION_DESARROLLO.md).
 
 ## Instalación
 
@@ -16,8 +16,11 @@ Python 3.12 en macOS/Linux (el bloqueo de ejecuciones usa `fcntl`). Desde la ra�
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m ChromaDB.load_memories
 ```
 
+La indexación prepara las tres bases de memorias y puede descargar el embedding
+en la primera ejecución.
 Define `ANTHROPIC_API_KEY` en el entorno o en `.env`. No publiques ese archivo.
 Las dependencias directas están fijadas y se registran sus versiones por ejecución.
 No se garantiza identidad numérica entre plataformas.

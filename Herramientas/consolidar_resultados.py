@@ -529,7 +529,10 @@ def consolidar(base):
         f"matplotlib=={version('matplotlib')}\n",encoding='utf-8')
     comprobar_productos(destino,tablas,figuras)
     assert antes=={str(p.relative_to(RAIZ)):sha(p) for p in fuentes},'Se alteró una fuente durante la consolidación'
-    productos=sorted(p for p in destino.rglob('*') if p.is_file() and p.name!='manifiesto.json')
+    productos = sorted(
+        p for p in destino.rglob('*')
+        if p.is_file() and p.name not in {'manifiesto.json', '.DS_Store'}
+    )
     manifiesto={'fecha_utc':datetime.now(timezone.utc).isoformat(),'ejecucion':base.name,
                 'alcance':'Consolidación de fuentes verificadas; no se ejecutaron modelos ni se cambiaron etiquetas o métricas.',
                 'script':str(Path(__file__).relative_to(RAIZ)),'sha256_script':sha(__file__),

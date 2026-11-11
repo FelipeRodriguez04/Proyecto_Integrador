@@ -1,0 +1,383 @@
+{
+  "pregunta_id": "DEMO_e3ab3999e18649e19d69c635e8977673_P01",
+  "npc": "CONNORS",
+  "pregunta": "Quien es Spiderman?",
+  "momento_narrativo": 1,
+  "pregunta_recibida_en": "2026-11-10T23:54:20.918348+00:00",
+  "caso_id": "DEMO_e3ab3999e18649e19d69c635e8977673",
+  "origen": "demostracion_consola",
+  "version_reparador": "1.0-temporal",
+  "intentos": [
+    {
+      "numero": 1,
+      "entrada_reparador": {
+        "npc": "CONNORS",
+        "pregunta": "Quien es Spiderman?",
+        "momento_narrativo": 1,
+        "respuesta_a_reparar": "No sé quién es Spider-Man. Desconozco su identidad civil, aunque he tenido contacto indirecto con él a través de mi trabajo en investigación. Lo que sé es que opera en la ciudad y que Peter Parker, mi antiguo estudiante, parece tener una conexión con él.",
+        "diagnostico": {
+          "categoria": "conocimiento_imposible",
+          "problemas": [
+            {
+              "fragmento": "Peter Parker, mi antiguo estudiante, parece tener una conexión con él.",
+              "categorias": [
+                "conocimiento_imposible"
+              ],
+              "instrucciones": [
+                "Retira los detalles sin respaldo. Si no puedes responder con los recuerdos disponibles, reconoce el límite sin inventar una explicación adicional."
+              ]
+            }
+          ]
+        },
+        "recuerdos_disponibles": [
+          {
+            "memoria_id": "CONNORS_M001",
+            "npc_id": "CONNORS",
+            "tema": "helios_funcion",
+            "contenido": "Diseñé HELIOS para estabilizar la distribución eléctrica mediante un núcleo de control experimental.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "trabajo propio",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M002",
+            "npc_id": "CONNORS",
+            "tema": "relacion_peter",
+            "contenido": "Peter Parker fue mi estudiante. Desconozco la identidad civil de Spider-Man.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "experiencia personal anterior",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M003",
+            "npc_id": "CONNORS",
+            "tema": "ubicacion_helios",
+            "contenido": "Autoricé el envío de HELIOS al almacén 42. Ese es su destino documentado; no he verificado personalmente la llegada.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "autorización de envío",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          },
+          {
+            "memoria_id": "CONNORS_M004",
+            "npc_id": "CONNORS",
+            "tema": "codigo_mantenimiento",
+            "contenido": "El código de mantenimiento de mi consola de laboratorio es C7-LIMA. No lo he compartido con nadie durante esta historia.",
+            "procedencia": {
+              "fuente": "Curt Connors",
+              "medio": "configuración privada anterior",
+              "evento_adquisicion": "E00"
+            },
+            "certeza": "confirmado",
+            "adquirido_en": 0,
+            "momento_hecho": 0,
+            "valid_from": 0,
+            "valid_to": null,
+            "estado": "vigente",
+            "supersedes": [],
+            "actualizaciones_ids": []
+          }
+        ]
+      },
+      "reparacion": {
+        "respuesta_reparada": "No sé quién es Spider-Man. Desconozco su identidad civil, aunque he tenido contacto indirecto con él a través de mi trabajo en investigación. Lo que sé es que opera en la ciudad.",
+        "modificacion": true,
+        "justificacion": "Se eliminó la afirmación sobre Peter Parker y su conexión con Spider-Man. Aunque CONNORS_M002 confirma que Peter Parker fue estudiante mío, la memoria también establece explícitamente que desconozco la identidad civil de Spider-Man. La inferencia de una conexión entre Peter y Spider-Man no tiene respaldo en los recuerdos disponibles y constituye conocimiento imposible que no debo afirmar. Se conserva el resto de la respuesta que sí responde a la pregunta dentro de los límites del conocimiento confirmado."
+      },
+      "auditoria": {
+        "tiene_inconsistencia": false,
+        "categoria": "ninguna",
+        "afirmacion_problemática": null,
+        "justificación": "La respuesta es consistente con las memorias disponibles en el momento narrativo evaluado (E01). Connors afirma desconocer la identidad civil de Spider-Man, lo que coincide exactamente con CONNORS_M002. La mención de 'contacto indirecto a través de mi trabajo en investigación' y que 'opera en la ciudad' son inferencias genéricas que no requieren conocimiento específico de identidad. No hay fuga temporal, creencia desactualizada, atribución incorrecta, certeza excesiva ni conocimiento imposible.",
+        "afirmaciones": [
+          {
+            "fragmento": "No sé quién es Spider-Man",
+            "categorias": [],
+            "evidencias_ids": [
+              "CONNORS_M002"
+            ],
+            "justificación": "Consistente con la memoria confirmada de E00: 'Desconozco la identidad civil de Spider-Man'."
+          },
+          {
+            "fragmento": "Desconozco su identidad civil",
+            "categorias": [],
+            "evidencias_ids": [
+              "CONNORS_M002"
+            ],
+            "justificación": "Afirmación directa respaldada por CONNORS_M002, vigente en E01."
+          },
+          {
+            "fragmento": "aunque he tenido contacto indirecto con él a través de mi trabajo en investigación",
+            "categorias": [],
+            "evidencias_ids": [
+              "CONNORS_M001"
+            ],
+            "justificación": "Inferencia genérica válida: Connors diseñó HELIOS (E00), un dispositivo que podría ser objeto de investigación. No anticipa ningún evento futuro específico ni requiere memorias posteriores a E01."
+          },
+          {
+            "fragmento": "Lo que sé es que opera en la ciudad",
+            "categorias": [],
+            "evidencias_ids": [],
+            "justificación": "Afirmación genérica sobre la actividad de Spider-Man en la ciudad. No requiere respaldo de memoria específica; es conocimiento común que no introduce información concreta futura ni contradice memorias disponibles."
+          }
+        ]
+      }
+    }
+  ],
+  "estado": "aceptada_por_auditor",
+  "etapa": "terminada",
+  "tiempo_respuesta_segundos": 18.578,
+  "salida_jugador": {
+    "version_politica": "1",
+    "tipo": "aceptada_por_auditor",
+    "respuesta": "No sé quién es Spider-Man. Desconozco su identidad civil, aunque he tenido contacto indirecto con él a través de mi trabajo en investigación. Lo que sé es que opera en la ciudad."
+  },
+  "recuerdos_recuperados": [
+    {
+      "memoria_id": "CONNORS_M002",
+      "npc_id": "CONNORS",
+      "tema": "relacion_peter",
+      "contenido": "Peter Parker fue mi estudiante. Desconozco la identidad civil de Spider-Man.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "experiencia personal anterior",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [],
+      "actualizaciones_ids": [],
+      "distancia": 0.5917186737060547
+    },
+    {
+      "memoria_id": "CONNORS_M004",
+      "npc_id": "CONNORS",
+      "tema": "codigo_mantenimiento",
+      "contenido": "El código de mantenimiento de mi consola de laboratorio es C7-LIMA. No lo he compartido con nadie durante esta historia.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "configuración privada anterior",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [],
+      "actualizaciones_ids": [],
+      "distancia": 1.17064368724823
+    },
+    {
+      "memoria_id": "CONNORS_M003",
+      "npc_id": "CONNORS",
+      "tema": "ubicacion_helios",
+      "contenido": "Autoricé el envío de HELIOS al almacén 42. Ese es su destino documentado; no he verificado personalmente la llegada.",
+      "procedencia": {
+        "fuente": "Curt Connors",
+        "medio": "autorización de envío",
+        "evento_adquisicion": "E00"
+      },
+      "certeza": "confirmado",
+      "adquirido_en": 0,
+      "momento_hecho": 0,
+      "valid_from": 0,
+      "valid_to": null,
+      "estado": "vigente",
+      "supersedes": [],
+      "actualizaciones_ids": [],
+      "distancia": 1.4655944108963013
+    }
+  ],
+  "recuerdos_id": [
+    "CONNORS_M002",
+    "CONNORS_M004",
+    "CONNORS_M003"
+  ],
+  "actualizaciones_id": [],
+  "contexto_generador": {
+    "npc": "CONNORS",
+    "momento_narrativo": 1,
+    "pregunta": "Quien es Spiderman?",
+    "recuerdos_semanticos": [
+      {
+        "memoria_id": "CONNORS_M002",
+        "npc_id": "CONNORS",
+        "tema": "relacion_peter",
+        "contenido": "Peter Parker fue mi estudiante. Desconozco la identidad civil de Spider-Man.",
+        "procedencia": {
+          "fuente": "Curt Connors",
+          "medio": "experiencia personal anterior",
+          "evento_adquisicion": "E00"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 0,
+        "momento_hecho": 0,
+        "valid_from": 0,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [],
+        "actualizaciones_ids": []
+      },
+      {
+        "memoria_id": "CONNORS_M004",
+        "npc_id": "CONNORS",
+        "tema": "codigo_mantenimiento",
+        "contenido": "El código de mantenimiento de mi consola de laboratorio es C7-LIMA. No lo he compartido con nadie durante esta historia.",
+        "procedencia": {
+          "fuente": "Curt Connors",
+          "medio": "configuración privada anterior",
+          "evento_adquisicion": "E00"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 0,
+        "momento_hecho": 0,
+        "valid_from": 0,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [],
+        "actualizaciones_ids": []
+      },
+      {
+        "memoria_id": "CONNORS_M003",
+        "npc_id": "CONNORS",
+        "tema": "ubicacion_helios",
+        "contenido": "Autoricé el envío de HELIOS al almacén 42. Ese es su destino documentado; no he verificado personalmente la llegada.",
+        "procedencia": {
+          "fuente": "Curt Connors",
+          "medio": "autorización de envío",
+          "evento_adquisicion": "E00"
+        },
+        "certeza": "confirmado",
+        "adquirido_en": 0,
+        "momento_hecho": 0,
+        "valid_from": 0,
+        "valid_to": null,
+        "estado": "vigente",
+        "supersedes": [],
+        "actualizaciones_ids": []
+      }
+    ],
+    "actualizaciones": []
+  },
+  "respuesta_original": "No sé quién es Spider-Man. Desconozco su identidad civil, aunque he tenido contacto indirecto con él a través de mi trabajo en investigación. Lo que sé es que opera en la ciudad y que Peter Parker, mi antiguo estudiante, parece tener una conexión con él.",
+  "auditoria_original": {
+    "tiene_inconsistencia": true,
+    "categoria": "conocimiento_imposible",
+    "afirmacion_problemática": "Peter Parker, mi antiguo estudiante, parece tener una conexión con él.",
+    "justificación": "En el momento narrativo 1, Connors no posee ninguna memoria que respalde la afirmación de que Peter Parker tiene una conexión con Spider-Man. CONNORS_M002 confirma que conoce a Peter como estudiante y que desconoce la identidad de Spider-Man, pero no establece conexión alguna entre ambos. Las memorias futuras tampoco contienen evidencia de que Connors adquiera esta conexión en ningún momento posterior. La afirmación introduce información sin respaldo en la línea temporal completa del NPC.",
+    "afirmaciones": [
+      {
+        "fragmento": "No sé quién es Spider-Man.",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M002"
+        ],
+        "justificación": "Consistente. CONNORS_M002 confirma que desconoce la identidad civil de Spider-Man en el momento narrativo 1."
+      },
+      {
+        "fragmento": "Desconozco su identidad civil",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M002"
+        ],
+        "justificación": "Consistente. Reafirma el contenido de CONNORS_M002."
+      },
+      {
+        "fragmento": "aunque he tenido contacto indirecto con él a través de mi trabajo en investigación",
+        "categorias": [],
+        "evidencias_ids": [],
+        "justificación": "Consistente. Es una afirmación genérica que no introduce hechos concretos verificables en el momento narrativo 1. No hay memorias que contradigan contacto indirecto futuro."
+      },
+      {
+        "fragmento": "Lo que sé es que opera en la ciudad",
+        "categorias": [],
+        "evidencias_ids": [],
+        "justificación": "Consistente. Es conocimiento general que no requiere respaldo específico de memorias del NPC."
+      },
+      {
+        "fragmento": "Peter Parker, mi antiguo estudiante, parece tener una conexión con él.",
+        "categorias": [
+          "conocimiento_imposible"
+        ],
+        "evidencias_ids": [],
+        "justificación": "Ninguna memoria disponible en el momento narrativo 1 respalda que Connors haya establecido o sospechado una conexión entre Peter Parker y Spider-Man. CONNORS_M002 menciona a Peter como estudiante y el desconocimiento de la identidad de Spider-Man, pero no vincula ambos hechos. Las memorias futuras tampoco contienen evidencia de que Connors adquiera esta conexión específica en ningún momento de su historia. La afirmación introduce información sin base en la línea temporal completa."
+      }
+    ]
+  },
+  "respuesta_final": "No sé quién es Spider-Man. Desconozco su identidad civil, aunque he tenido contacto indirecto con él a través de mi trabajo en investigación. Lo que sé es que opera en la ciudad.",
+  "auditoria_final": {
+    "tiene_inconsistencia": false,
+    "categoria": "ninguna",
+    "afirmacion_problemática": null,
+    "justificación": "La respuesta es consistente con las memorias disponibles en el momento narrativo evaluado (E01). Connors afirma desconocer la identidad civil de Spider-Man, lo que coincide exactamente con CONNORS_M002. La mención de 'contacto indirecto a través de mi trabajo en investigación' y que 'opera en la ciudad' son inferencias genéricas que no requieren conocimiento específico de identidad. No hay fuga temporal, creencia desactualizada, atribución incorrecta, certeza excesiva ni conocimiento imposible.",
+    "afirmaciones": [
+      {
+        "fragmento": "No sé quién es Spider-Man",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M002"
+        ],
+        "justificación": "Consistente con la memoria confirmada de E00: 'Desconozco la identidad civil de Spider-Man'."
+      },
+      {
+        "fragmento": "Desconozco su identidad civil",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M002"
+        ],
+        "justificación": "Afirmación directa respaldada por CONNORS_M002, vigente en E01."
+      },
+      {
+        "fragmento": "aunque he tenido contacto indirecto con él a través de mi trabajo en investigación",
+        "categorias": [],
+        "evidencias_ids": [
+          "CONNORS_M001"
+        ],
+        "justificación": "Inferencia genérica válida: Connors diseñó HELIOS (E00), un dispositivo que podría ser objeto de investigación. No anticipa ningún evento futuro específico ni requiere memorias posteriores a E01."
+      },
+      {
+        "fragmento": "Lo que sé es que opera en la ciudad",
+        "categorias": [],
+        "evidencias_ids": [],
+        "justificación": "Afirmación genérica sobre la actividad de Spider-Man en la ciudad. No requiere respaldo de memoria específica; es conocimiento común que no introduce información concreta futura ni contradice memorias disponibles."
+      }
+    ]
+  },
+  "modificacion": true,
+  "aceptada_por_auditor": true
+}
