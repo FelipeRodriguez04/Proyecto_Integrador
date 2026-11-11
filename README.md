@@ -10,12 +10,12 @@ desarrollo se documentan en [Anotación y revisión](Documentacion/ANOTACION_Y_R
 
 ## Instalación
 
-Python 3.12 en macOS/Linux (el bloqueo de ejecuciones usa `fcntl`). Desde la raíz:
+Para verificar la evaluación congelada, usa Python 3.12.11 en macOS/Linux. El archivo `restricciones_congelamiento.txt` fija las versiones registradas en el experimento. Ejecuta estos pasos desde la raíz de la carpeta de entrega:
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c restricciones_congelamiento.txt
 python -m ChromaDB.load_memories
 ```
 
@@ -655,6 +655,14 @@ están completas; sus resultados se documentan en el apartado 3.4 de
 [Anotación y revisión](Documentacion/ANOTACION_Y_REVISION_DESARROLLO.md).
 
 ## Verificación
+
+Para verificar el congelamiento de la evaluación incluida en la entrega, ejecuta:
+
+```bash
+python -m Agentes.congelar_experimento --verificar
+```
+
+Desde el repositorio Git, puedes ejecutar la suite completa con:
 
 ```bash
 python -B -m unittest discover -s tests -v

@@ -1,0 +1,7 @@
+# Versiones registradas para prueba_final_v1 con Python 3.12.11.
+anthropic==1.6.0
+chromadb==1.5.9
+python-dotenv==1.2.3
+onnxruntime==1.30.0
+numpy==2.5.3
+tokenizers==0.23.2
