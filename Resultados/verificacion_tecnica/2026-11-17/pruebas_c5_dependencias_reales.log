@@ -1,0 +1,9 @@
+test_compatibilidad_sdk_real_sin_red (test_pipeline.PipelineTests.test_compatibilidad_sdk_real_sin_red) ... ok
+test_filtro_real_chroma_incluye_limite_excluye_futuro_y_otro_npc (test_pipeline.PipelineTests.test_filtro_real_chroma_incluye_limite_excluye_futuro_y_otro_npc) ... ok
+test_sdk_real_sin_red (test_reparacion.ReparacionTests.test_sdk_real_sin_red) ... ok
+test_recorrido_con_agentes_reales_http_simulado_y_registro_de_llamadas (test_conversacion.ConversacionTests.test_recorrido_con_agentes_reales_http_simulado_y_registro_de_llamadas) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.080s
+
+OK
