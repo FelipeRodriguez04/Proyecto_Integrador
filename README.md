@@ -473,6 +473,13 @@ en el denominador de eliminación. Si hubo una propuesta antes de un fallo duran
 el ciclo, la revisión humana de ese texto no implica que se haya entregado al
 jugador. La salida sigue pendiente mientras el estado sea `error`.
 
+Para la evaluación de prueba, Felipe Rodriguez confirmó que revisó manualmente
+las 360 etiquetas finales tras recibir una propuesta inicial de clasificación
+elaborada con asistencia de IA. El registro identifica los casos propuestos,
+las decisiones sobre los cuatro casos inconclusos y los archivos con las
+justificaciones por pregunta.
+[Registro de revisión](Resultados/verificacion_tecnica/2026-11-04/clasificacion_revision_reparaciones.json).
+
 Pruebas del ajuste, separadas de la suite congelada:
 
 ```bash

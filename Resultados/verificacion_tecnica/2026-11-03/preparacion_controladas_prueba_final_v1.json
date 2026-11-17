@@ -276,7 +276,7 @@
       "motivo": "MJ describe su observación y grabación de las órdenes de Beck, ya adquiridas en T07. Se distingue HELIOS del proyector y no se inventan detalles técnicos ni una ubicación en el muelle."
     }
   ],
-  "estado": "Preparadas con asistencia de IA; Felipe Rodriguez indicó haber completado su revisión antes de registrar las huellas definitivas y auditar.",
+  "estado": "Los textos controlados se prepararon con asistencia de IA. Felipe Rodriguez indicó que completó su revisión manual antes de registrar las huellas definitivas y ejecutar la auditoría.",
   "archivo_operativo": "Resultados/ejecuciones/prueba_final_v1/controladas/respuestas_controladas.jsonl",
   "sha256_archivo_operativo": "591cb9b3e68bf3208fa8b552cff3b996d90041aa9922beb8040b08594e81e111",
   "manifiesto_importacion": "Resultados/ejecuciones/prueba_final_v1/manifiestos/preparar_controladas.json"
