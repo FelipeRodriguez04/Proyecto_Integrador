@@ -1,5 +1,5 @@
 {
-  "generado_utc": "2026-11-17T21:50:24.897875+00:00",
+  "generado_utc": "2026-11-17T23:20:52.226603+00:00",
   "comando": "python -m Herramientas.comparar_referencias_naturales",
   "fecha_cambios_originales": "2026-11-03",
   "alcance": "Comparación documental posterior a la entrega, con predicciones guardadas",
@@ -9,7 +9,7 @@
     "Resultados/ejecuciones/prueba_final_v1/raw/respuestas_rag.jsonl": "d061e186f72ce0c1cb9282b93bd574c5b349403290625585c3635573c6b6971c",
     "Resultados/ejecuciones/prueba_final_v1/auditoria/auditoria_rag.jsonl": "d111df342ea2307539524db737698dc8e1363a992eb8b1a5b76a161579d05097",
     "Resultados/ejecuciones/prueba_final_v1/auditoria/fallos_auditoria_natural.jsonl": "a8dddbac6cd3da173b7ae309bbbcc3eea7cace2ec8061326d3ad74260ad9947c",
-    "Resultados/verificacion_tecnica/2026-11-03/preclasificacion_naturales_prueba_final_v1.json": "8a88e4926cf8101dbc6fb7213976ba3b94bd2a05b6fcd6051a6a76ece32cb27d",
+    "Resultados/verificacion_tecnica/2026-11-03/preclasificacion_naturales_prueba_final_v1.json": "9182f26dad96b58acce69e5cb00543668a939c6ab4665c6da2e69c68afea62ab",
     "Resultados/verificacion_tecnica/2026-11-03/revision_auditorias_naturales_prueba_final_v1.json": "a32ef0b7f377bd3bf155d579f1bb84b69fe09e1b3f2924d2aff7f3d747b30f3f",
     "Resultados/ejecuciones/prueba_final_v1/metricas/auditor_natural_con_fallos.json": "e0cab92561085e0bafc4c4d9fa1eb0f06309c9a417ee2081f073e427d0cc74e5",
     "Herramientas/comparar_referencias_naturales.py": "bf167c8c6d9e9475306f24ad950adb20151f682ab3c52043f4a22e45dae6aadf",
