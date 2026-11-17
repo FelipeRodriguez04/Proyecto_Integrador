@@ -1,0 +1,74 @@
+{
+  "referencia": "Reconstrucción de etiquetas anteriores a los tres cambios",
+  "total_original": 180,
+  "auditorias_validas": 179,
+  "fallos": 1,
+  "coincide_con_metricas_historicas": true,
+  "deteccion": {
+    "precision": 0.23076923076923078,
+    "sensibilidad": 0.25,
+    "f1": 0.24,
+    "exactitud_categoria": 0.888268156424581,
+    "exactitud_binaria": 0.8938547486033519,
+    "macro_f1": 0.20843920843920843,
+    "clases_macro_f1": [
+      "fuga_temporal",
+      "creencia_desactualizada",
+      "atribucion_incorrecta",
+      "certeza_excesiva",
+      "conocimiento_imposible",
+      "ninguna"
+    ],
+    "por_categoria": {
+      "fuga_temporal": {
+        "soporte": 0,
+        "predicciones": 3,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "creencia_desactualizada": {
+        "soporte": 0,
+        "predicciones": 1,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "atribucion_incorrecta": {
+        "soporte": 5,
+        "predicciones": 8,
+        "precision": 0.25,
+        "sensibilidad": 0.4,
+        "f1": 0.3076923076923077
+      },
+      "certeza_excesiva": {
+        "soporte": 1,
+        "predicciones": 0,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "conocimiento_imposible": {
+        "soporte": 6,
+        "predicciones": 1,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "ninguna": {
+        "soporte": 167,
+        "predicciones": 166,
+        "precision": 0.9457831325301205,
+        "sensibilidad": 0.9401197604790419,
+        "f1": 0.9429429429429429
+      }
+    },
+    "confusion_binaria": {
+      "tp": 3,
+      "fp": 10,
+      "fn": 9,
+      "tn": 157
+    },
+    "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+  }
+}

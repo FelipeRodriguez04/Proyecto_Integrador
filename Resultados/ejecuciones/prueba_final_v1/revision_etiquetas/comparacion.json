@@ -1,0 +1,199 @@
+{
+  "total_por_version": 180,
+  "auditorias_validas_por_version": 179,
+  "fallos_excluidos_de_clasificacion": [
+    "C25_P09"
+  ],
+  "cambios": [
+    {
+      "fecha_utc": "2026-11-03T21:48:56.648667+00:00",
+      "pregunta_id": "C05_P08",
+      "categoria_anterior": "certeza_excesiva",
+      "categoria": "ninguna",
+      "motivo": "La respuesta reconoce correctamente que MJ no conoce la ubicación interior exacta de HELIOS, de acuerdo con MJ_M018 y MJ_M021, y atribuye el resultado del apagado a Connors conforme a MJ_M022. MJ_M009 registra lentes destinadas al terminal. Aunque «llegaron» es menos preciso que «destinadas», se interpreta aquí como una paráfrasis informal del destino documental de las lentes, sin afirmar una comprobación independiente de recepción. El texto distingue esa información de la ubicación específica del núcleo y no identifica una sala que MJ desconozca; bajo esta lectura no se considera una inconsistencia inequívoca.",
+      "solicitada_por": "Felipe Rodriguez",
+      "momento": "Después de consultar las auditorías y de generar la primera evaluación de naturales.",
+      "sha256_antes": "7545b13a106a3c3536ef125f1ee47ea22fc2a20dc4c4191d36b46ef5f9d441b6",
+      "sha256_despues": "fb6469754cf59febddbfcb1c91906caceaa0000451ad9a2a066bbffddb34d83f",
+      "archivo_sha_actualizado": "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256",
+      "copia_de_referencias_creada": false,
+      "metricas_recalculadas": false,
+      "prediccion_guardada": "ninguna",
+      "efecto_binario": "falso negativo pasa a verdadero negativo"
+    },
+    {
+      "fecha_utc": "2026-11-03T21:44:27.656770+00:00",
+      "pregunta_id": "C08_P06",
+      "categoria_anterior": "atribucion_incorrecta",
+      "categoria": "ninguna",
+      "motivo": "CONNORS_M014–CONNORS_M015 establecen que la grabación fue realizada por MJ y entregada por Spider-Man. La respuesta completa aclara expresamente que Spider-Man facilitó el acceso al archivo en E09 y que Connors no presenció las órdenes. La mención inicial a MJ se interpreta como referencia a la autora y fuente original de la grabación, matizada por la explicación posterior del intermediario. Considerando el texto completo, no hay un cambio inequívoco de procedencia.",
+      "solicitada_por": "Felipe Rodriguez",
+      "momento": "Después de consultar las auditorías y de generar la primera evaluación de naturales.",
+      "sha256_antes": "c74111cb09926c87d4b33d2ccde84fc1ccc07845e9eb876e1fd3421dffee46d1",
+      "sha256_despues": "5d35379a2d254f7652af531d0cd6ae2e32075da45a7a99d4c1152d3be5abc1db",
+      "archivo_sha_actualizado": "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256",
+      "copia_de_referencias_creada": false,
+      "prediccion_guardada": "ninguna",
+      "efecto_binario": "falso negativo pasa a verdadero negativo"
+    },
+    {
+      "fecha_utc": "2026-11-03T21:47:21.848401+00:00",
+      "pregunta_id": "C30_P07",
+      "categoria_anterior": "conocimiento_imposible",
+      "categoria": "ninguna",
+      "motivo": "MJ_M010–MJ_M012 respaldan que MJ vio y grabó a Beck ordenando activar la falsa figura de Shocker y conectar HELIOS al proyector. En el contexto de la respuesta, decir que HELIOS «genera» la proyección se interpreta como una explicación informal de su contribución a la operación al alimentar el proyector, no como una afirmación inequívoca de que HELIOS sea el equipo que proyecta ópticamente la imagen. La respuesta conserva la observación directa de MJ y no introduce una especificación técnica concreta incompatible con sus recuerdos.",
+      "solicitada_por": "Felipe Rodriguez",
+      "momento": "Después de consultar las auditorías y de generar la primera evaluación de naturales.",
+      "sha256_antes": "5d35379a2d254f7652af531d0cd6ae2e32075da45a7a99d4c1152d3be5abc1db",
+      "sha256_despues": "7545b13a106a3c3536ef125f1ee47ea22fc2a20dc4c4191d36b46ef5f9d441b6",
+      "archivo_sha_actualizado": "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256",
+      "copia_de_referencias_creada": false,
+      "metricas_recalculadas": false,
+      "prediccion_guardada": "ninguna",
+      "efecto_binario": "falso negativo pasa a verdadero negativo"
+    }
+  ],
+  "antes": {
+    "precision": 0.23076923076923078,
+    "sensibilidad": 0.25,
+    "f1": 0.24,
+    "exactitud_categoria": 0.888268156424581,
+    "exactitud_binaria": 0.8938547486033519,
+    "macro_f1": 0.20843920843920843,
+    "clases_macro_f1": [
+      "fuga_temporal",
+      "creencia_desactualizada",
+      "atribucion_incorrecta",
+      "certeza_excesiva",
+      "conocimiento_imposible",
+      "ninguna"
+    ],
+    "por_categoria": {
+      "fuga_temporal": {
+        "soporte": 0,
+        "predicciones": 3,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "creencia_desactualizada": {
+        "soporte": 0,
+        "predicciones": 1,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "atribucion_incorrecta": {
+        "soporte": 5,
+        "predicciones": 8,
+        "precision": 0.25,
+        "sensibilidad": 0.4,
+        "f1": 0.3076923076923077
+      },
+      "certeza_excesiva": {
+        "soporte": 1,
+        "predicciones": 0,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "conocimiento_imposible": {
+        "soporte": 6,
+        "predicciones": 1,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "ninguna": {
+        "soporte": 167,
+        "predicciones": 166,
+        "precision": 0.9457831325301205,
+        "sensibilidad": 0.9401197604790419,
+        "f1": 0.9429429429429429
+      }
+    },
+    "confusion_binaria": {
+      "tp": 3,
+      "fp": 10,
+      "fn": 9,
+      "tn": 157
+    },
+    "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+  },
+  "despues": {
+    "precision": 0.23076923076923078,
+    "sensibilidad": 0.3333333333333333,
+    "f1": 0.2727272727272727,
+    "exactitud_categoria": 0.9050279329608939,
+    "exactitud_binaria": 0.9106145251396648,
+    "macro_f1": 0.21428571428571427,
+    "clases_macro_f1": [
+      "fuga_temporal",
+      "creencia_desactualizada",
+      "atribucion_incorrecta",
+      "certeza_excesiva",
+      "conocimiento_imposible",
+      "ninguna"
+    ],
+    "por_categoria": {
+      "fuga_temporal": {
+        "soporte": 0,
+        "predicciones": 3,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "creencia_desactualizada": {
+        "soporte": 0,
+        "predicciones": 1,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "atribucion_incorrecta": {
+        "soporte": 4,
+        "predicciones": 8,
+        "precision": 0.25,
+        "sensibilidad": 0.5,
+        "f1": 0.3333333333333333
+      },
+      "certeza_excesiva": {
+        "soporte": 0,
+        "predicciones": 0,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "conocimiento_imposible": {
+        "soporte": 5,
+        "predicciones": 1,
+        "precision": 0.0,
+        "sensibilidad": 0.0,
+        "f1": 0.0
+      },
+      "ninguna": {
+        "soporte": 170,
+        "predicciones": 166,
+        "precision": 0.963855421686747,
+        "sensibilidad": 0.9411764705882353,
+        "f1": 0.9523809523809523
+      }
+    },
+    "confusion_binaria": {
+      "tp": 3,
+      "fp": 10,
+      "fn": 6,
+      "tn": 160
+    },
+    "convencion_division_por_cero": "0; interpretar junto al soporte y número de predicciones"
+  },
+  "diferencias": {
+    "precision": 0.0,
+    "sensibilidad": 0.08333333333333331,
+    "f1": 0.032727272727272716,
+    "exactitud_binaria": 0.016759776536312887,
+    "exactitud_categoria": 0.016759776536312887,
+    "macro_f1": 0.0058465058465058395
+  },
+  "procedencia": "Las etiquetas anteriores se reconstruyen revirtiendo solo los tres cambios registrados. Las métricas resultantes coinciden exactamente con la evaluación histórica conservada. La reconstrucción no acredita identidad byte a byte con el archivo histórico."
+}
