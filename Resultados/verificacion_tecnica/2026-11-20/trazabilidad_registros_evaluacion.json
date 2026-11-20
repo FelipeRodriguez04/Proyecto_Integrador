@@ -1,0 +1,63 @@
+{
+  "fecha_de_organizacion_del_historial": "2026-11-20",
+  "motivo": "Conservar los registros contemporáneos a la evaluación y fechar por separado las versiones con aclaraciones incorporadas durante la revisión del Entregable 3.",
+  "commit_de_la_version_con_aclaraciones": "371e14671ec43564c263aaff363f49f0e617f863",
+  "registros": [
+    {
+      "registro_historico": "Resultados/verificacion_tecnica/2026-11-03/preclasificacion_naturales_prueba_final_v1.json",
+      "commit_historico": "057f6cd29b819695fb6c56a40a4d04d9fc77f043",
+      "sha256_historico": "371cd3ae3a609b0ad5f37a48040b7d2e5ed21774fa1a74ccd38656826531a8f6",
+      "version_con_aclaraciones": "Resultados/verificacion_tecnica/2026-11-20/preclasificacion_naturales_prueba_final_v1.json",
+      "sha256_version_con_aclaraciones": "9182f26dad96b58acce69e5cb00543668a939c6ab4665c6da2e69c68afea62ab",
+      "campos_agregados": [
+        "aclaracion_revision_final"
+      ],
+      "campos_editados": [
+        "ajuste_campos_solicitado",
+        "tipo"
+      ]
+    },
+    {
+      "registro_historico": "Resultados/verificacion_tecnica/2026-11-03/cierre_referencias_prueba_final_v1.json",
+      "commit_historico": "057f6cd29b819695fb6c56a40a4d04d9fc77f043",
+      "sha256_historico": "f007c08625d4b7824f882362cd59fcd6bb757aadd766649e92f3f393667439c3",
+      "version_con_aclaraciones": "Resultados/verificacion_tecnica/2026-11-20/cierre_referencias_prueba_final_v1.json",
+      "sha256_version_con_aclaraciones": "b594420782980dc8b31fe769292f58611c6a78b0086bf7cb6c0215961f6fd389",
+      "campos_agregados": [],
+      "campos_editados": [
+        "revision_autor"
+      ]
+    },
+    {
+      "registro_historico": "Resultados/verificacion_tecnica/2026-11-03/preparacion_controladas_prueba_final_v1.json",
+      "commit_historico": "057f6cd29b819695fb6c56a40a4d04d9fc77f043",
+      "sha256_historico": "43d43e7714b12af65bfabe346f7468da2a8a9940104e8fe1a7d91c4e32345219",
+      "version_con_aclaraciones": "Resultados/verificacion_tecnica/2026-11-20/preparacion_controladas_prueba_final_v1.json",
+      "sha256_version_con_aclaraciones": "f494df70a4bbe54d2dfe67aeb8454d6e89b966f71ebd83cf57f6149c5795befa",
+      "campos_agregados": [],
+      "campos_editados": [
+        "estado"
+      ]
+    },
+    {
+      "registro_historico": "Resultados/verificacion_tecnica/2026-11-04/clasificacion_revision_reparaciones.json",
+      "commit_historico": "5527aa0a8a5ec3691bc1a336388239c6773516d1",
+      "sha256_historico": "5efe5a93784da386e307b9276c74af1ca7052079426821322f537b80f6352c7f",
+      "version_con_aclaraciones": "Resultados/verificacion_tecnica/2026-11-20/clasificacion_revision_reparaciones.json",
+      "sha256_version_con_aclaraciones": "af23b7c89df4d2893091740b0eb4f828996f152e7d500136471eb008449b82d6",
+      "campos_agregados": [
+        "aclaracion_revision_manual"
+      ],
+      "campos_editados": [
+        "revisor_en_archivos"
+      ]
+    }
+  ],
+  "manifiesto_comparacion_entregable_3": {
+    "ruta": "Resultados/verificacion_tecnica/2026-11-20/manifiesto_comparacion_entregable_3.json",
+    "sha256": "590094fa0fe661046a15b36dc4862dbb0da3b6545e87fc8c925e4600c78ed9c4",
+    "fuente_de_preclasificacion_en_esa_version": "Resultados/verificacion_tecnica/2026-11-20/preclasificacion_naturales_prueba_final_v1.json",
+    "nota": "La ruta histórica que aparece dentro de este manifiesto apuntaba entonces a la versión con aclaraciones que ahora se conserva en la carpeta fechada."
+  },
+  "manifiesto_comparacion_reproducible": "Resultados/ejecuciones/prueba_final_v1/revision_etiquetas/manifiesto.json"
+}

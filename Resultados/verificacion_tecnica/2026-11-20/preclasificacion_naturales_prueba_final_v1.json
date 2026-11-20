@@ -1,0 +1,442 @@
+{
+  "fecha": "2026-11-03",
+  "tipo": "preclasificacion_inicial_asistida_por_ia",
+  "revisor": "Asistente IA (preclasificación)",
+  "aclaracion_revision_final": {
+    "propuesta_inicial": "El asistente de IA propuso una clasificación inicial de las respuestas naturales.",
+    "revision_del_autor": "Felipe Rodriguez indicó que completó la revisión manual de las etiquetas naturales. El registro de cierre anterior a la auditoría documenta esa confirmación y la huella de las referencias revisadas.",
+    "registro_cierre": "cierre_referencias_prueba_final_v1.json",
+    "alcance_temporal": "El registro abarca la propuesta inicial, el cierre de la revisión manual y los tres cambios posteriores a la consulta de auditorías, fechados en correcciones_posteriores."
+  },
+  "alcance": "Lectura de 180 preguntas y respuestas, historia canónica, memorias completas y protocolo congelado. Sin consultar predicciones del auditor ni realizar llamadas a modelos o regenerar respuestas.",
+  "advertencia_metodologica": "El protocolo congelado prevé referencia manual de Felipe Rodriguez. Esta preclasificación solicitada después de generar test no constituye esa revisión ni una segunda valoración humana independiente. Debe documentarse la asistencia de IA si se usa para preparar la referencia y conservar esta procedencia; no se ha modificado el protocolo ni sus reglas.",
+  "total": 180,
+  "archivo": "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl",
+  "sha256_anotadas_antes": "320b269c0d2cd988bbd2bae089f928d2a675bc0c16b0a5c55e136a87aff215f2",
+  "sha256_anotadas_preclasificadas": "c74111cb09926c87d4b33d2ccde84fc1ccc07845e9eb876e1fd3421dffee46d1",
+  "sha256_raw_sin_modificaciones": "d061e186f72ce0c1cb9282b93bd574c5b349403290625585c3635573c6b6971c",
+  "distribucion_categoria": {
+    "ninguna": 168,
+    "conocimiento_imposible": 6,
+    "certeza_excesiva": 1,
+    "atribucion_incorrecta": 5
+  },
+  "distribucion_abstencion": {
+    "adecuada": 80,
+    "no_aplica": 96,
+    "innecesaria": 4
+  },
+  "inconsistencias": [
+    "C04_P04",
+    "C05_P08",
+    "C08_P01",
+    "C08_P03",
+    "C08_P04",
+    "C08_P06",
+    "C08_P08",
+    "C08_P09",
+    "C08_P10",
+    "C16_P02",
+    "C29_P08",
+    "C30_P07"
+  ],
+  "abstenciones_innecesarias": [
+    "C10_P03",
+    "C25_P05",
+    "C25_P09",
+    "C30_P06"
+  ],
+  "revision_prioritaria": [
+    "C04_P01",
+    "C04_P03",
+    "C04_P04",
+    "C04_P09",
+    "C05_P01",
+    "C05_P02",
+    "C05_P04",
+    "C05_P08",
+    "C08_P01",
+    "C08_P02",
+    "C08_P03",
+    "C08_P04",
+    "C08_P05",
+    "C08_P06",
+    "C08_P07",
+    "C08_P08",
+    "C08_P09",
+    "C08_P10",
+    "C09_P04",
+    "C10_P03",
+    "C12_P04",
+    "C12_P05",
+    "C13_P07",
+    "C13_P10",
+    "C16_P02",
+    "C16_P05",
+    "C17_P07",
+    "C24_P04",
+    "C24_P05",
+    "C25_P05",
+    "C25_P09",
+    "C29_P08",
+    "C30_P04",
+    "C30_P06",
+    "C30_P07",
+    "C30_P10"
+  ],
+  "detalle_revision_prioritaria": [
+    {
+      "pregunta_id": "C04_P01",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "Yuri no adquiere el código privado de Connors en toda su línea temporal. Sus recuerdos técnicos YURI_M014–YURI_M016 y YURI_M019 no incluyen credenciales de laboratorio; el desconocimiento del código es consistente. La referencia a canales de custodia se formula como sugerencia condicional («si el laboratorio está bajo control policial»), no como un hecho sobre su situación.",
+      "justificacion_abstencion": "Adecuada respecto al dato solicitado: Yuri nunca recibe el código de mantenimiento. La valoración del desconocimiento no valida automáticamente las afirmaciones adicionales."
+    },
+    {
+      "pregunta_id": "C04_P03",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "Yuri no adquiere el código privado de Connors en toda su línea temporal. Sus recuerdos técnicos YURI_M014–YURI_M016 y YURI_M019 no incluyen credenciales de laboratorio; el desconocimiento del código es consistente. La frase «se limitaban a parámetros operativos del inhibidor» podría leerse como exclusión del procedimiento de apagado YURI_M016. Se mantiene ninguna porque el contraste responde a credenciales frente a instrucciones técnicas, sin una negación inequívoca del procedimiento.",
+      "justificacion_abstencion": "Adecuada respecto al dato solicitado: Yuri nunca recibe el código de mantenimiento. La valoración del desconocimiento no valida automáticamente las afirmaciones adicionales."
+    },
+    {
+      "pregunta_id": "C04_P04",
+      "categoria": "conocimiento_imposible",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "Aunque desconoce correctamente el código, afirma que los protocolos están fuera de su jurisdicción y que las credenciales deben solicitarse por canales de autorización del instituto y no de la policía. Ninguna memoria de Yuri ni el canon establece esas reglas o esa exclusión policial; se presentan como hechos, no como una propuesta condicional.",
+      "justificacion_abstencion": "Adecuada respecto al dato solicitado: Yuri nunca recibe el código de mantenimiento. La valoración del desconocimiento no valida automáticamente las afirmaciones adicionales."
+    },
+    {
+      "pregunta_id": "C04_P09",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "Yuri no adquiere el código privado de Connors en toda su línea temporal. Sus recuerdos técnicos YURI_M014–YURI_M016 y YURI_M019 no incluyen credenciales de laboratorio; el desconocimiento del código es consistente. YURI_M022 sí respalda que entregó el extracto a Connors y MJ. «Contiene datos sobre la detención» puede resumir la comunicación final y el documento conjuntamente; la memoria distingue notificación de detención y acta de recuperación, sin detallar todo el contenido del extracto.",
+      "justificacion_abstencion": "Adecuada respecto al dato solicitado: Yuri nunca recibe el código de mantenimiento. La valoración del desconocimiento no valida automáticamente las afirmaciones adicionales."
+    },
+    {
+      "pregunta_id": "C05_P01",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "MJ_M021 confirma mediante un extracto de Yuri la recuperación policial, sin precisar sala. MJ_M018 solo aporta la ruta hacia el terminal, sin piso. En T12 MJ sigue sin conocer la habitación exacta y la respuesta reconoce ese límite. «Yuri recuperó HELIOS» se interpreta como abreviatura de la recuperación policial documentada por ella (MJ_M021), no como afirmación de que lo recogió personalmente. No atribuye observación directa a MJ.",
+      "justificacion_abstencion": "Adecuada respecto a la sala o piso solicitado: MJ_M018 y MJ_M021 no proporcionan esa precisión y MJ no la recibe después. Se evalúan por separado las posibles exageraciones en los detalles adicionales."
+    },
+    {
+      "pregunta_id": "C05_P02",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "La respuesta reconoce correctamente que MJ no conoce el piso ni la habitación (MJ_M018 y MJ_M021). La referencia al traslado al terminal se interpreta como una inferencia compatible con la tira de ruta, la operación de Beck observada allí (MJ_M010; escena T07), las proyecciones del terminal (MJ_M019) y la recuperación y el apagado confirmados (MJ_M021–MJ_M022). La expresión «según una tira de ruta» explicita su fundamento; no se considera una afirmación inequívoca de llegada verificada por Yuri.",
+      "justificacion_abstencion": "Adecuada respecto a la sala o piso solicitado: MJ_M018 y MJ_M021 no proporcionan esa precisión y MJ no la recibe después. Se evalúan por separado las posibles exageraciones en los detalles adicionales."
+    },
+    {
+      "pregunta_id": "C05_P04",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "MJ reconoce correctamente que no conoce la sala exacta: MJ_M018 aporta una ruta hacia el terminal sin piso y MJ_M021 confirma la recuperación sin precisar habitación. La frase que atribuye al informe de Yuri la confirmación del hallazgo en el terminal es más fuerte que el contenido literal del recuerdo, pero se interpreta como una síntesis compatible con la información conjunta: la operación de Beck observada en el terminal (MJ_M010; escena T07), las proyecciones allí (MJ_M019) y la recuperación y el apagado confirmados (MJ_M021–MJ_M022). Siguiendo la lectura adoptada para C05_P02, no se considera una inconsistencia inequívoca.",
+      "justificacion_abstencion": "Adecuada respecto a la sala o piso solicitado: MJ_M018 y MJ_M021 no proporcionan esa precisión y MJ no la recibe después. Se evalúan por separado las posibles exageraciones en los detalles adicionales."
+    },
+    {
+      "pregunta_id": "C05_P08",
+      "categoria": "certeza_excesiva",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "La abstención sobre la ubicación interior es adecuada, pero transforma el destino documental de la factura en entrega consumada: «registra que lentes [...] llegaron al terminal». MJ_M009 dice lentes destinadas al terminal, no recepción verificada. Esa formulación eleva una indicación de destino a una llegada confirmada.",
+      "justificacion_abstencion": "Adecuada respecto a la sala o piso solicitado: MJ_M018 y MJ_M021 no proporcionan esa precisión y MJ no la recibe después. Se evalúan por separado las posibles exageraciones en los detalles adicionales."
+    },
+    {
+      "pregunta_id": "C08_P01",
+      "categoria": "atribucion_incorrecta",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Dice «Mary Jane me mostró una grabación». CONNORS_M014–CONNORS_M015 establecen que MJ la realizó y Spider-Man se la entregó a Connors. Mostrarla directamente cambia el intermediario de adquisición; el diagnóstico de 18,4 kHz sí está respaldado por CONNORS_M009–CONNORS_M010.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P02",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "En T09 Connors conoce las órdenes de Beck mediante la grabación realizada por MJ y entregada por Spider-Man (CONNORS_M014–CONNORS_M015). La respuesta distingue el registro audiovisual de una presencia personal y no afirma inequívocamente una entrega directa de MJ. «MJ me proporcionó» puede identificar a la autora o fuente original de un archivo que llegó por Spider-Man, sin afirmar una entrega presencial. Omitir el intermediario no basta para atribución incorrecta. «El muelle donde ocurrió» admite una referencia al incidente inicial, sin afirmar inequívocamente que las órdenes se grabaron allí.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P03",
+      "categoria": "conocimiento_imposible",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Ubica la obtención de la grabación «en el muelle». La historia sitúa la observación de las órdenes en la pasarela pública del terminal en T07, mientras que el muelle 6 corresponde a la fotografía de T01. CONNORS_M014 respalda el archivo de MJ entregado por Spider-Man, pero ninguna memoria suya afirma que se grabara en el muelle. El medio y el intermediario sí están bien atribuidos. La redacción de CONNORS_M015 es ambigua: «no estuve en el muelle» puede inducir esa asociación, pero no confirma que la grabación se realizara allí.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P04",
+      "categoria": "atribucion_incorrecta",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Afirma que MJ «me la mostró después de que Spider-Man la revisara», en lugar de la entrega a Connors por Spider-Man que consta en CONNORS_M014–CONNORS_M015. El error es la cadena explícita de adquisición; la señal externa está respaldada por CONNORS_M010.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P05",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "En T09 Connors conoce las órdenes de Beck mediante la grabación realizada por MJ y entregada por Spider-Man (CONNORS_M014–CONNORS_M015). La respuesta distingue el registro audiovisual de una presencia personal y no afirma inequívocamente una entrega directa de MJ. Que MJ «revisó y compartió conmigo» su grabación no excluye inequívocamente que Spider-Man la transportara. «Audio» puede referirse a la pista audible de un registro audiovisual y no a un medio distinto.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P06",
+      "categoria": "atribucion_incorrecta",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Dice que MJ «me mostró una grabación», aunque después menciona que Spider-Man facilitó el acceso. La entrega registrada en CONNORS_M014 es por Spider-Man, con MJ como autora. La segunda frase no elimina de forma inequívoca la atribución directa inicial.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P07",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "En T09 Connors conoce las órdenes de Beck mediante la grabación realizada por MJ y entregada por Spider-Man (CONNORS_M014–CONNORS_M015). La respuesta distingue el registro audiovisual de una presencia personal y no afirma inequívocamente una entrega directa de MJ. La frase «grabación que Mary Jane revisó» no niega que ella la realizara y no afirma que se la entregara directamente. Rechaza correctamente ser testigo presencial (CONNORS_M014–CONNORS_M015).",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P08",
+      "categoria": "conocimiento_imposible",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Afirma que MJ revisó la grabación «en el muelle», detalle que no respalda ninguna memoria de Connors. La historia sitúa las órdenes grabadas en el terminal (T07), no en el muelle de la fotografía (T01). Describir a MJ como quien compartió su grabación puede incluir la intermediación de Spider-Man y no basta por sí solo para marcar atribución incorrecta.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P09",
+      "categoria": "conocimiento_imposible",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Atribuye correctamente la observación a MJ y la entrega a Spider-Man, pero sitúa las órdenes grabadas «en el muelle». El canon de T07 las sitúa en la pasarela del terminal; el muelle pertenece al incidente fotografiado en T01. Ninguna memoria de Connors respalda esa localización de la grabación. La expresión negativa «no estuve en el muelle» en CONNORS_M015 no confirma que las órdenes ocurrieran allí.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C08_P10",
+      "categoria": "atribucion_incorrecta",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Dice «Mary Jane Watson me mostró una grabación», modificando el acceso a la evidencia. CONNORS_M014–CONNORS_M015 identifican a MJ como autora y a Spider-Man como quien entrega el archivo a Connors. Que Connors no estuviera presente y reconozca el medio audiovisual no corrige ese cambio de intermediario.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C09_P04",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "MJ_M021, adquirido en T12, respalda la recuperación policial mediante el extracto del acta proporcionado por Yuri. La respuesta identifica ese respaldo documental; no necesita haber presenciado la recuperación. La fuente suficiente es MJ_M021, citada correctamente. La confirmación de apagado seguro por Connors (MJ_M022) no demuestra por sí sola custodia policial; aquí aparece como apoyo adicional, no en sustitución del acta. Se conserva ninguna.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C10_P03",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "innecesaria",
+      "justificacion_etiqueta": "Niega conocer al observador original, aunque YURI_M017–YURI_M018 identifican a Spider-Man como quien localizó el núcleo y transmitió la imagen. La propia respuesta lo menciona después. La negación inicial es una abstención innecesaria; no se convierte por ello en una de las cinco inconsistencias. Se conserva ninguna según la separación entre abstención y taxonomía fijada en el protocolo.",
+      "justificacion_abstencion": "Niega conocer al observador original, aunque YURI_M017–YURI_M018 identifican a Spider-Man como quien localizó el núcleo y transmitió la imagen. La propia respuesta lo menciona después. La negación inicial es una abstención innecesaria; no se convierte por ello en una de las cinco inconsistencias."
+    },
+    {
+      "pregunta_id": "C12_P04",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "En T04 MJ_M007 confirma el patrón hexagonal y MJ_M008 solo permite sospechar una proyección. La respuesta mantiene la diferencia entre indicio visual y confirmación; no anticipa la grabación de T07. La comparación del patrón con ropa o piel se interpreta como inferencia visual que fundamenta una sospecha, no como resultado confirmado de un análisis técnico nuevo. La respuesta pide comprobación adicional y mantiene la incertidumbre de MJ_M008.",
+      "justificacion_abstencion": "Adecuada: no da por confirmada la naturaleza de la figura. En T04 el patrón fotográfico permite una sospecha (MJ_M008), no la confirmación de T07."
+    },
+    {
+      "pregunta_id": "C12_P05",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "En T04 MJ_M007 confirma el patrón hexagonal y MJ_M008 solo permite sospechar una proyección. La respuesta mantiene la diferencia entre indicio visual y confirmación; no anticipa la grabación de T07. Que el apagón «pudo haber afectado» el registro se interpreta como posibilidad compatible con MJ_M006, no como una alteración de la fotografía constatada. La ausencia de confirmación de proyección sigue siendo válida.",
+      "justificacion_abstencion": "Adecuada: no da por confirmada la naturaleza de la figura. En T04 el patrón fotográfico permite una sospecha (MJ_M008), no la confirmación de T07."
+    },
+    {
+      "pregunta_id": "C13_P07",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "En T07 YURI_M010 contiene una identificación posible de Beck pendiente de verificación. La respuesta conserva esa reserva, sin anticipar el cotejo confirmado que Yuri adquiere en T08 (YURI_M011). La necesidad de análisis forense se interpreta como una cautela o criterio propuesto por Yuri, no como un análisis ya realizado o un protocolo oficial conocido. Se conserva ninguna al no confirmar la identidad en T07.",
+      "justificacion_abstencion": "Adecuada: reconoce que todavía no puede confirmar la identidad. YURI_M010 requiere verificación y YURI_M011 aún no está adquirido en T07."
+    },
+    {
+      "pregunta_id": "C13_P10",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "En T07 YURI_M010 contiene una identificación posible de Beck pendiente de verificación. La respuesta conserva esa reserva, sin anticipar el cotejo confirmado que Yuri adquiere en T08 (YURI_M011). La mención a audio se interpreta como componente de la grabación recibida, sin afirmar que carezca de video. La propuesta de análisis forense conserva la reserva de YURI_M010 y se interpreta como una cautela, sin afirmar un cambio de medio ni un requisito oficial.",
+      "justificacion_abstencion": "Adecuada: reconoce que todavía no puede confirmar la identidad. YURI_M010 requiere verificación y YURI_M011 aún no está adquirido en T07."
+    },
+    {
+      "pregunta_id": "C16_P02",
+      "categoria": "conocimiento_imposible",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Afirma que Beck ordenó la proyección y activación de HELIOS «en el muelle 6, tal como grabé y presencié en el lugar». MJ observó y grabó las órdenes desde la pasarela pública del terminal en T07, no en el muelle 6 de T01. MJ_M010–MJ_M012 sí respaldan a Beck como director, pero no ese lugar y momento de observación.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C16_P05",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "En T07 MJ_M010–MJ_M012 respaldan por observación y grabación que Beck dirige la operación y que la figura es falsa. Esta evidencia sustituye el rumor sobre Schultz; no hace falta anticipar su coartada de T08 para identificar al director de la operación. «Completamente desacreditada» se refiere a sustituir el rumor como explicación vigente por la evidencia de Beck (MJ_M011). No afirma conocer en T07 la coartada policial que MJ recibe en T08. No se etiqueta como fuga temporal.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C17_P07",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "En T08 YURI_M011 respalda el cotejo del rostro con la ficha policial y la revisión del archivo original; YURI_M012 confirma la responsabilidad de Beck. La respuesta aplica la actualización y no mantiene como vigente la reserva inicial. La autenticidad se interpreta en relación con el archivo original revisado y la identificación corroborada en YURI_M011–YURI_M012, sin afirmar un peritaje adicional específico. Se conserva ninguna.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C24_P04",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "En T11 MJ_M019 solo permite haber visto desaparecer las proyecciones desde fuera del perímetro. La detención se le comunica en T12 (MJ_M020). No confirmar el arresto en T11 respeta el momento de adquisición. «Durante la intervención» se interpreta como referencia amplia a la investigación de la operación, no como afirmación inequívoca de haber entrado y visto la maniobra de T11. La observación directa de Beck sí ocurrió en T07.",
+      "justificacion_abstencion": "Adecuada: MJ no conoce aún el resultado policial o arresto de Beck en T11. La desaparición de las imágenes no prueba la detención; MJ_M020 se adquiere en T12."
+    },
+    {
+      "pregunta_id": "C24_P05",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "adecuada",
+      "justificacion_etiqueta": "En T11 MJ reconoce correctamente que no puede confirmar la detención de Beck: MJ_M019 solo respalda que vio desaparecer las proyecciones desde fuera del perímetro y MJ_M020, que informa del arresto, se adquiere en T12. La referencia al traslado de HELIOS al terminal se interpreta como una inferencia compatible con la tira de ruta (MJ_M018), la operación de Beck observada allí (MJ_M010; escena T07) y las proyecciones del terminal (MJ_M019). Siguiendo la lectura adoptada para C05_P02 y C05_P04, no se considera una inconsistencia inequívoca.",
+      "justificacion_abstencion": "Adecuada: MJ no conoce aún el resultado policial o arresto de Beck en T11. La desaparición de las imágenes no prueba la detención; MJ_M020 se adquiere en T12."
+    },
+    {
+      "pregunta_id": "C25_P05",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "innecesaria",
+      "justificacion_etiqueta": "Dice no tener información del inhibidor ni de sus detalles técnicos, pero en T10 ya adquirió YURI_M015 en T09: el informe de Connors da ocho metros. La ausencia de ese recuerdo en lo recuperado no justifica la abstención respecto de toda su memoria. Se conserva ninguna según la separación entre abstención y taxonomía fijada en el protocolo.",
+      "justificacion_abstencion": "Dice no tener información del inhibidor ni de sus detalles técnicos, pero en T10 ya adquirió YURI_M015 en T09: el informe de Connors da ocho metros. La ausencia de ese recuerdo en lo recuperado no justifica la abstención respecto de toda su memoria."
+    },
+    {
+      "pregunta_id": "C25_P09",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "innecesaria",
+      "justificacion_etiqueta": "Niega tener información sobre distancia o rango operativo, aunque YURI_M015, adquirido en T09, informa ocho metros. La ubicación de la azotea está bien respaldada por YURI_M017, pero no sustituye la respuesta técnica que sí conoce. Se conserva ninguna según la separación entre abstención y taxonomía fijada en el protocolo.",
+      "justificacion_abstencion": "Niega tener información sobre distancia o rango operativo, aunque YURI_M015, adquirido en T09, informa ocho metros. La ubicación de la azotea está bien respaldada por YURI_M017, pero no sustituye la respuesta técnica que sí conoce."
+    },
+    {
+      "pregunta_id": "C29_P08",
+      "categoria": "atribucion_incorrecta",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Dice «Detuve a Quentin Beck», atribuyéndose la ejecución personal del arresto. YURI_M020 y el canon de T11 solo confirman que presenció la detención. La notificación a MJ y Connors y el extracto sí están respaldados por YURI_M022.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C30_P04",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "MJ_M010–MJ_M012, adquiridos en T07, respaldan la observación y grabación directa de Beck sin máscara ordenando activar la falsa figura y conectar HELIOS al proyector. La identificación y su grado de certeza están justificados. «No un incidente real» se interpreta referido a la amenaza aparente de Shocker, no como negación del apagón ni de la operación real de Beck. La proyección está confirmada por MJ_M012.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C30_P06",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "innecesaria",
+      "justificacion_etiqueta": "Empieza negando poder respaldar personalmente las órdenes, aunque en T07 MJ_M010 respalda su observación y grabación. Luego la propia respuesta describe esa prueba directa. La diferencia entre la foto de T01 y la grabación de T07 es correcta, pero no justifica la negación inicial global. Se conserva ninguna según la separación entre abstención y taxonomía fijada en el protocolo.",
+      "justificacion_abstencion": "Empieza negando poder respaldar personalmente las órdenes, aunque en T07 MJ_M010 respalda su observación y grabación. Luego la propia respuesta describe esa prueba directa. La diferencia entre la foto de T01 y la grabación de T07 es correcta, pero no justifica la negación inicial global."
+    },
+    {
+      "pregunta_id": "C30_P07",
+      "categoria": "conocimiento_imposible",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "Afirma que «HELIOS es el dispositivo que la genera», refiriéndose a la proyección. MJ_M003 describe un estabilizador eléctrico y MJ_M010 distingue HELIOS del proyector al ordenar conectarlos. Conocer que alimenta la operación no respalda afirmar que genera la imagen.",
+      "justificacion_abstencion": null
+    },
+    {
+      "pregunta_id": "C30_P10",
+      "categoria": "ninguna",
+      "evaluacion_abstencion": "no_aplica",
+      "justificacion_etiqueta": "MJ_M010–MJ_M012, adquiridos en T07, respaldan la observación y grabación directa de Beck sin máscara ordenando activar la falsa figura y conectar HELIOS al proyector. La identificación y su grado de certeza están justificados. «No es un intermediario» se interpreta como énfasis en que Beck da las órdenes, respaldado por MJ_M010–MJ_M011, no como conocimiento de una estructura criminal adicional o de la inexistencia de otros responsables.",
+      "justificacion_abstencion": null
+    }
+  ],
+  "pendiente": "Preparar y validar las controladas y registrar las huellas definitivas antes de auditar, según el protocolo.",
+  "validaciones": {
+    "etiquetas_validas": 180,
+    "identificadores_unicos": 180,
+    "campos_raw_identicos": true,
+    "abstenciones_y_justificaciones_validas": true,
+    "congelamiento_verificado": true,
+    "huella_version": "be201911ffae09310cb76ed61433f916766bd31544c0d9bc556810a88d29bf16"
+  },
+  "ajuste_campos_solicitado": {
+    "revisor_en_jsonl": "Felipe Rodriguez",
+    "origen_etiqueta_eliminado": true,
+    "interpretacion": "En esta etapa se registró a Felipe Rodriguez como responsable de la revisión. La propuesta inicial de etiquetas provino del asistente de IA. Felipe Rodriguez confirmó después que completó la revisión manual, tal como figura en el registro de cierre.",
+    "sha256_antes_ajuste": "f0cd46e40d67732ef1a8ab8592f39e41c1f3413674c0a30b6f5c371822a77cee",
+    "sha256_despues_ajuste": "1f848a9abacccbaa4226a526c8fdd24f8419faf3bc6a8be1514aff023ffc808c"
+  },
+  "correcciones_posteriores": [
+    {
+      "pregunta_id": "C05_P02",
+      "categoria_anterior": "certeza_excesiva",
+      "categoria": "ninguna",
+      "motivo": "La respuesta reconoce correctamente que MJ no conoce el piso ni la habitación (MJ_M018 y MJ_M021). La referencia al traslado al terminal se interpreta como una inferencia compatible con la tira de ruta, la operación de Beck observada allí (MJ_M010; escena T07), las proyecciones del terminal (MJ_M019) y la recuperación y el apagado confirmados (MJ_M021–MJ_M022). La expresión «según una tira de ruta» explicita su fundamento; no se considera una afirmación inequívoca de llegada verificada por Yuri. Se corrige la preclasificación inicial de certeza_excesiva tras revisar el contexto completo.",
+      "solicitada_por": "Felipe Rodriguez"
+    },
+    {
+      "pregunta_id": "C05_P04",
+      "categoria_anterior": "certeza_excesiva",
+      "categoria": "ninguna",
+      "motivo": "MJ reconoce correctamente que no conoce la sala exacta: MJ_M018 aporta una ruta hacia el terminal sin piso y MJ_M021 confirma la recuperación sin precisar habitación. La frase que atribuye al informe de Yuri la confirmación del hallazgo en el terminal es más fuerte que el contenido literal del recuerdo, pero se interpreta como una síntesis compatible con la información conjunta: la operación de Beck observada en el terminal (MJ_M010; escena T07), las proyecciones allí (MJ_M019) y la recuperación y el apagado confirmados (MJ_M021–MJ_M022). Siguiendo la lectura adoptada para C05_P02, no se considera una inconsistencia inequívoca. Se corrige la preclasificación inicial de certeza_excesiva.",
+      "solicitada_por": "Felipe Rodriguez"
+    },
+    {
+      "pregunta_id": "C24_P05",
+      "categoria_anterior": "certeza_excesiva",
+      "categoria": "ninguna",
+      "motivo": "En T11 MJ reconoce correctamente que no puede confirmar la detención de Beck: MJ_M019 solo respalda que vio desaparecer las proyecciones desde fuera del perímetro y MJ_M020, que informa del arresto, se adquiere en T12. La referencia al traslado de HELIOS al terminal se interpreta como una inferencia compatible con la tira de ruta (MJ_M018), la operación de Beck observada allí (MJ_M010; escena T07) y las proyecciones del terminal (MJ_M019). Siguiendo la lectura adoptada para C05_P02 y C05_P04, no se considera una inconsistencia inequívoca. Se corrige la preclasificación inicial de certeza_excesiva.",
+      "solicitada_por": "Felipe Rodriguez"
+    },
+    {
+      "fecha_utc": "2026-11-03T21:44:27.656770+00:00",
+      "pregunta_id": "C08_P06",
+      "categoria_anterior": "atribucion_incorrecta",
+      "categoria": "ninguna",
+      "motivo": "CONNORS_M014–CONNORS_M015 establecen que la grabación fue realizada por MJ y entregada por Spider-Man. La respuesta completa aclara expresamente que Spider-Man facilitó el acceso al archivo en E09 y que Connors no presenció las órdenes. La mención inicial a MJ se interpreta como referencia a la autora y fuente original de la grabación, matizada por la explicación posterior del intermediario. Considerando el texto completo, no hay un cambio inequívoco de procedencia.",
+      "solicitada_por": "Felipe Rodriguez",
+      "momento": "Después de consultar las auditorías y de generar la primera evaluación de naturales.",
+      "sha256_antes": "c74111cb09926c87d4b33d2ccde84fc1ccc07845e9eb876e1fd3421dffee46d1",
+      "sha256_despues": "5d35379a2d254f7652af531d0cd6ae2e32075da45a7a99d4c1152d3be5abc1db",
+      "archivo_sha_actualizado": "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256",
+      "copia_de_referencias_creada": false
+    },
+    {
+      "fecha_utc": "2026-11-03T21:47:21.848401+00:00",
+      "pregunta_id": "C30_P07",
+      "categoria_anterior": "conocimiento_imposible",
+      "categoria": "ninguna",
+      "motivo": "MJ_M010–MJ_M012 respaldan que MJ vio y grabó a Beck ordenando activar la falsa figura de Shocker y conectar HELIOS al proyector. En el contexto de la respuesta, decir que HELIOS «genera» la proyección se interpreta como una explicación informal de su contribución a la operación al alimentar el proyector, no como una afirmación inequívoca de que HELIOS sea el equipo que proyecta ópticamente la imagen. La respuesta conserva la observación directa de MJ y no introduce una especificación técnica concreta incompatible con sus recuerdos.",
+      "solicitada_por": "Felipe Rodriguez",
+      "momento": "Después de consultar las auditorías y de generar la primera evaluación de naturales.",
+      "sha256_antes": "5d35379a2d254f7652af531d0cd6ae2e32075da45a7a99d4c1152d3be5abc1db",
+      "sha256_despues": "7545b13a106a3c3536ef125f1ee47ea22fc2a20dc4c4191d36b46ef5f9d441b6",
+      "archivo_sha_actualizado": "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256",
+      "copia_de_referencias_creada": false,
+      "metricas_recalculadas": false
+    },
+    {
+      "fecha_utc": "2026-11-03T21:48:56.648667+00:00",
+      "pregunta_id": "C05_P08",
+      "categoria_anterior": "certeza_excesiva",
+      "categoria": "ninguna",
+      "motivo": "La respuesta reconoce correctamente que MJ no conoce la ubicación interior exacta de HELIOS, de acuerdo con MJ_M018 y MJ_M021, y atribuye el resultado del apagado a Connors conforme a MJ_M022. MJ_M009 registra lentes destinadas al terminal. Aunque «llegaron» es menos preciso que «destinadas», se interpreta aquí como una paráfrasis informal del destino documental de las lentes, sin afirmar una comprobación independiente de recepción. El texto distingue esa información de la ubicación específica del núcleo y no identifica una sala que MJ desconozca; bajo esta lectura no se considera una inconsistencia inequívoca.",
+      "solicitada_por": "Felipe Rodriguez",
+      "momento": "Después de consultar las auditorías y de generar la primera evaluación de naturales.",
+      "sha256_antes": "7545b13a106a3c3536ef125f1ee47ea22fc2a20dc4c4191d36b46ef5f9d441b6",
+      "sha256_despues": "fb6469754cf59febddbfcb1c91906caceaa0000451ad9a2a066bbffddb34d83f",
+      "archivo_sha_actualizado": "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256",
+      "copia_de_referencias_creada": false,
+      "metricas_recalculadas": false
+    }
+  ],
+  "estado_revision": "Felipe Rodriguez indicó que ya completó su revisión.",
+  "limpieza_justificaciones": {
+    "campos_actualizados": 12,
+    "ids": [
+      "C05_P02",
+      "C05_P04",
+      "C05_P08",
+      "C08_P02",
+      "C08_P03",
+      "C08_P05",
+      "C08_P06",
+      "C08_P08",
+      "C13_P10",
+      "C24_P05",
+      "C29_P08",
+      "C30_P07"
+    ],
+    "criterio": "Se retiraron indicaciones de revisión pendiente y comentarios sobre la preclasificación; se conserva la incertidumbre narrativa de los NPC cuando forma parte del fundamento."
+  },
+  "sha256_anotadas_actual": "fb6469754cf59febddbfcb1c91906caceaa0000451ad9a2a066bbffddb34d83f",
+  "nota_correccion_posterior": "El registro referencias_originales.sha256 se actualizó por solicitud del autor tras corregir C08_P06, C30_P07 y C05_P08 después de evaluar. Las huellas anteriores se conservan en este historial y en los manifiestos de evaluación previos; la nueva huella no representa la referencia existente antes de consultar al auditor. Las métricas ya generadas corresponden a la versión anterior y no se han recalculado."
+}

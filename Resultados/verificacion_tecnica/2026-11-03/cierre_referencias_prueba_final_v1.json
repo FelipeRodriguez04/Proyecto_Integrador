@@ -2,7 +2,7 @@
   "fecha_utc": "2026-11-03T20:57:24.626573+00:00",
   "ejecucion": "prueba_final_v1",
   "estado": "Referencias originales revisadas por el autor y huellas registradas antes de auditar.",
-  "revision_autor": "Felipe Rodriguez indicó que completó la revisión manual de las etiquetas naturales y de las respuestas controladas antes de registrar estas huellas y ejecutar la auditoría.",
+  "revision_autor": "Felipe Rodriguez indicó que completó la revisión de naturales y controladas.",
   "preparacion": "Las propuestas de etiquetas naturales y los textos controlados se prepararon con asistencia de IA, documentada en sus registros.",
   "referencias_sha256": {
     "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl": "c74111cb09926c87d4b33d2ccde84fc1ccc07845e9eb876e1fd3421dffee46d1",

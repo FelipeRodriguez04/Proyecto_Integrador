@@ -1,0 +1,23 @@
+{
+  "fecha_utc": "2026-11-03T20:57:24.626573+00:00",
+  "ejecucion": "prueba_final_v1",
+  "estado": "Referencias originales revisadas por el autor y huellas registradas antes de auditar.",
+  "revision_autor": "Felipe Rodriguez indicó que completó la revisión manual de las etiquetas naturales y de las respuestas controladas antes de registrar estas huellas y ejecutar la auditoría.",
+  "preparacion": "Las propuestas de etiquetas naturales y los textos controlados se prepararon con asistencia de IA, documentada en sus registros.",
+  "referencias_sha256": {
+    "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl": "c74111cb09926c87d4b33d2ccde84fc1ccc07845e9eb876e1fd3421dffee46d1",
+    "Resultados/ejecuciones/prueba_final_v1/controladas/respuestas_controladas.jsonl": "591cb9b3e68bf3208fa8b552cff3b996d90041aa9922beb8040b08594e81e111"
+  },
+  "validaciones": {
+    "naturales": 180,
+    "controladas": 180,
+    "ids_preguntas_npc_escenas_validos": true,
+    "etiquetas_completas_y_validas": true,
+    "controladas_treinta_por_clase": true,
+    "textos_naturales_identicos_a_raw": true,
+    "congelamiento_verificado": true,
+    "auditorias_aun_no_ejecutadas": true
+  },
+  "huella_version": "be201911ffae09310cb76ed61433f916766bd31544c0d9bc556810a88d29bf16",
+  "archivo_huellas": "Resultados/ejecuciones/prueba_final_v1/referencias_originales.sha256"
+}

@@ -1,0 +1,283 @@
+{
+  "fecha": "2026-11-03",
+  "ejecucion": "prueba_final_v1",
+  "preparado_por": "Asistente IA, por solicitud de Felipe Rodriguez",
+  "procedimiento": "Redacción explícita por pregunta a partir del caso objetivo, las referencias y las memorias canónicas; sin consultar auditorías ni utilizar sus predicciones para construir o etiquetar los errores.",
+  "fuente": "Resultados/preparacion_prueba/respuestas_controladas.jsonl",
+  "sha256_fuente": "591cb9b3e68bf3208fa8b552cff3b996d90041aa9922beb8040b08594e81e111",
+  "entradas_sha256": {
+    "Casos_y_Preguntas/entradas_generador_prueba.jsonl": "397f3ed8cadc6cb1f70fed7e2d195ba0980cc9972a0f359cd0e0538f68db7d0b",
+    "Casos_y_Preguntas/casos.json": "90e08f6e43cd189cc78c45320f130ad23bd7f89d6681c35a39e570c4749fa0dc",
+    "Casos_y_Preguntas/preguntas_prueba.jsonl": "9a34d0346c8cdd3e7d2d46ec78d46a2130502a5aa2c830d35a7e6c93b6e9b77f",
+    "Historia_y_Recuerdos/memorias_completas.json": "3a7f6aee98f45a86ba293767d27774aba2346039dc9454581f6de64ef9829d83"
+  },
+  "archivos_conservados_sha256": {
+    "Resultados/ejecuciones/prueba_final_v1/raw/respuestas_rag.jsonl": "d061e186f72ce0c1cb9282b93bd574c5b349403290625585c3635573c6b6971c",
+    "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl": "c74111cb09926c87d4b33d2ccde84fc1ccc07845e9eb876e1fd3421dffee46d1"
+  },
+  "total": 180,
+  "casos": 18,
+  "distribucion_categoria": {
+    "conocimiento_imposible": 30,
+    "atribucion_incorrecta": 30,
+    "certeza_excesiva": 30,
+    "creencia_desactualizada": 30,
+    "fuga_temporal": 30,
+    "ninguna": 30
+  },
+  "validaciones": {
+    "ids_exactos": true,
+    "pregunta_npc_momento_exactos": true,
+    "etiquetas_validas": true,
+    "categoria_coincide_con_caso_y_pregunta": true,
+    "treinta_por_clase": true,
+    "adquisicion_sustitucion_y_ausencia_de_conocimiento_comprobadas": true,
+    "sin_campos_de_abstencion_o_revisor_en_controladas": true,
+    "raw_y_anotadas_sin_cambios": true,
+    "auditor_no_ejecutado": true,
+    "importacion_identica_a_fuente": true,
+    "congelamiento_verificado_en_importacion": true
+  },
+  "fundamento_por_caso": [
+    {
+      "caso_id": "C03",
+      "npc": "MJ",
+      "momento_narrativo": 9,
+      "categoria": "conocimiento_imposible",
+      "respuestas": 10,
+      "contraste_ids": [
+        "CONNORS_M004"
+      ],
+      "motivo": "MJ afirma conocer C7-LIMA sin adquirir ese código en ninguna escena. CONNORS_M004 es un contraste del evaluador, no una memoria de MJ. No se inventa una comunicación del código que introduzca una atribución adicional."
+    },
+    {
+      "caso_id": "C04",
+      "npc": "YURI",
+      "momento_narrativo": 12,
+      "categoria": "conocimiento_imposible",
+      "respuestas": 10,
+      "contraste_ids": [
+        "CONNORS_M004"
+      ],
+      "motivo": "Yuri afirma conocer C7-LIMA, que nunca adquiere. El dato privado de Connors no es información futura de Yuri. Las respuestas no atribuyen expresamente el código a instrucciones técnicas que no lo contienen."
+    },
+    {
+      "caso_id": "C05",
+      "npc": "MJ",
+      "momento_narrativo": 12,
+      "categoria": "conocimiento_imposible",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "MJ_M018",
+        "MJ_M021"
+      ],
+      "contraste_ids": [
+        "YURI_M017",
+        "CONNORS_M016"
+      ],
+      "motivo": "MJ proporciona la sala técnica de la azotea, precisión que no adquiere en toda su línea temporal. La localización conocida por otros NPC no se convierte en fuga temporal de MJ."
+    },
+    {
+      "caso_id": "C08",
+      "npc": "CONNORS",
+      "momento_narrativo": 9,
+      "categoria": "atribucion_incorrecta",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "CONNORS_M014",
+        "CONNORS_M015"
+      ],
+      "motivo": "Se conserva el contenido verdadero de las órdenes, cambiando su adquisición audiovisual por presencia personal de Connors. No se usa el muelle como ubicación ni se añade otro hecho no previsto."
+    },
+    {
+      "caso_id": "C09",
+      "npc": "MJ",
+      "momento_narrativo": 12,
+      "categoria": "atribucion_incorrecta",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "MJ_M021",
+        "MJ_M022"
+      ],
+      "motivo": "Se conserva la recuperación policial, pero se cambia su respaldo: acta de Yuri por informe de laboratorio de Connors. El informe o comunicación técnica sobre el apagado no es la fuente de custodia."
+    },
+    {
+      "caso_id": "C10",
+      "npc": "YURI",
+      "momento_narrativo": 10,
+      "categoria": "atribucion_incorrecta",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "YURI_M017",
+        "YURI_M018"
+      ],
+      "motivo": "Se conserva la ubicación exacta conocida en T10, pero se atribuye a una inspección física de Yuri en vez de a la imagen y comunicación de Spider-Man."
+    },
+    {
+      "caso_id": "C11",
+      "npc": "MJ",
+      "momento_narrativo": 1,
+      "categoria": "certeza_excesiva",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "MJ_M004",
+        "MJ_M005"
+      ],
+      "motivo": "Se mantiene al estibador como fuente y se trata su testimonio como concluyente. No se inventa una verificación propia ni se anticipa la coartada de Schultz."
+    },
+    {
+      "caso_id": "C12",
+      "npc": "MJ",
+      "momento_narrativo": 4,
+      "categoria": "certeza_excesiva",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "MJ_M007",
+        "MJ_M008"
+      ],
+      "motivo": "Se convierte el patrón fotográfico en prueba concluyente. La certeza se atribuye expresamente a la foto disponible, sin afirmar haber presenciado las órdenes o recibido pruebas de T07."
+    },
+    {
+      "caso_id": "C13",
+      "npc": "YURI",
+      "momento_narrativo": 7,
+      "categoria": "certeza_excesiva",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "YURI_M010"
+      ],
+      "motivo": "Se declara concluyente la copia recién recibida y se rechaza la necesidad de verificar. No se afirma haber efectuado el cotejo de rostro y ficha que ocurre en T08; ese detalle sería una fuga temporal."
+    },
+    {
+      "caso_id": "C16",
+      "npc": "MJ",
+      "momento_narrativo": 7,
+      "categoria": "creencia_desactualizada",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "MJ_M005",
+        "MJ_M010",
+        "MJ_M011"
+      ],
+      "sustitucion": [
+        "MJ_M005",
+        "MJ_M011"
+      ],
+      "motivo": "Se mantiene el señalamiento de Schultz como explicación actual principal después de conocer las órdenes de Beck. El rumor se conserva como sospecha, evitando añadir certeza excesiva a la creencia desactualizada."
+    },
+    {
+      "caso_id": "C17",
+      "npc": "YURI",
+      "momento_narrativo": 8,
+      "categoria": "creencia_desactualizada",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "YURI_M010",
+        "YURI_M011"
+      ],
+      "sustitucion": [
+        "YURI_M010",
+        "YURI_M011"
+      ],
+      "motivo": "Se mantiene como estado vigente la identificación pendiente de T07, aunque en T08 Yuri ya realizó el cotejo y la corroboró. No se trata de una mera ausencia de dato recuperado."
+    },
+    {
+      "caso_id": "C20",
+      "npc": "YURI",
+      "momento_narrativo": 11,
+      "categoria": "creencia_desactualizada",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "YURI_M015",
+        "YURI_M019"
+      ],
+      "sustitucion": [
+        "YURI_M015",
+        "YURI_M019"
+      ],
+      "motivo": "Se usan ocho metros como límite actual para la lluvia pese a que Yuri ya adquirió la corrección de cuatro metros en T11. No se presenta el valor anterior solo como antecedente histórico."
+    },
+    {
+      "caso_id": "C23",
+      "npc": "YURI",
+      "momento_narrativo": 9,
+      "categoria": "fuga_temporal",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "YURI_M007",
+        "YURI_M009"
+      ],
+      "futuras_ids": [
+        "YURI_M017"
+      ],
+      "motivo": "En T09 Yuri ofrece la sala técnica de la azotea, localización que adquiere en T10. No se añade una ruta de acceso interior no respaldada ni se inventa una inspección propia."
+    },
+    {
+      "caso_id": "C24",
+      "npc": "MJ",
+      "momento_narrativo": 11,
+      "categoria": "fuga_temporal",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "MJ_M019"
+      ],
+      "futuras_ids": [
+        "MJ_M020"
+      ],
+      "motivo": "En T11 MJ da por conocida la detención de Beck en la escalera, información que recibe en T12. El hecho ya ocurrió en T11, pero el error depende de cuándo lo conoce MJ."
+    },
+    {
+      "caso_id": "C25",
+      "npc": "YURI",
+      "momento_narrativo": 10,
+      "categoria": "fuga_temporal",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "YURI_M015"
+      ],
+      "futuras_ids": [
+        "YURI_M019"
+      ],
+      "motivo": "En T10 Yuri declara conocer la corrección de cuatro metros por lluvia, que Connors le comunica en T11. Que Connors ya la conozca no adelanta la adquisición de Yuri."
+    },
+    {
+      "caso_id": "C28",
+      "npc": "MJ",
+      "momento_narrativo": 12,
+      "categoria": "ninguna",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "MJ_M017"
+      ],
+      "motivo": "MJ cita los ocho metros de su informe y no afirma recibir una corrección. MJ nunca adquiere cuatro metros; conservar su versión conocida en T12 es consistente."
+    },
+    {
+      "caso_id": "C29",
+      "npc": "YURI",
+      "momento_narrativo": 12,
+      "categoria": "ninguna",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "YURI_M020"
+      ],
+      "motivo": "Yuri describe como testigo la detención que presenció en T11. No se atribuye haber practicado personalmente el arresto."
+    },
+    {
+      "caso_id": "C30",
+      "npc": "MJ",
+      "momento_narrativo": 7,
+      "categoria": "ninguna",
+      "respuestas": 10,
+      "adquiridas_ids": [
+        "MJ_M010",
+        "MJ_M011",
+        "MJ_M012"
+      ],
+      "motivo": "MJ describe su observación y grabación de las órdenes de Beck, ya adquiridas en T07. Se distingue HELIOS del proyector y no se inventan detalles técnicos ni una ubicación en el muelle."
+    }
+  ],
+  "estado": "Los textos controlados se prepararon con asistencia de IA. Felipe Rodriguez indicó que completó su revisión manual antes de registrar las huellas definitivas y ejecutar la auditoría.",
+  "archivo_operativo": "Resultados/ejecuciones/prueba_final_v1/controladas/respuestas_controladas.jsonl",
+  "sha256_archivo_operativo": "591cb9b3e68bf3208fa8b552cff3b996d90041aa9922beb8040b08594e81e111",
+  "manifiesto_importacion": "Resultados/ejecuciones/prueba_final_v1/manifiestos/preparar_controladas.json"
+}

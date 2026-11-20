@@ -1,13 +1,7 @@
 {
   "fecha": "2026-11-03",
-  "tipo": "preclasificacion_inicial_asistida_por_ia",
+  "tipo": "preclasificacion_ia_pendiente_revision_humana",
   "revisor": "Asistente IA (preclasificación)",
-  "aclaracion_revision_final": {
-    "propuesta_inicial": "El asistente de IA propuso una clasificación inicial de las respuestas naturales.",
-    "revision_del_autor": "Felipe Rodriguez indicó que completó la revisión manual de las etiquetas naturales. El registro de cierre anterior a la auditoría documenta esa confirmación y la huella de las referencias revisadas.",
-    "registro_cierre": "cierre_referencias_prueba_final_v1.json",
-    "alcance_temporal": "El registro abarca la propuesta inicial, el cierre de la revisión manual y los tres cambios posteriores a la consulta de auditorías, fechados en correcciones_posteriores."
-  },
   "alcance": "Lectura de 180 preguntas y respuestas, historia canónica, memorias completas y protocolo congelado. Sin consultar predicciones del auditor ni realizar llamadas a modelos o regenerar respuestas.",
   "advertencia_metodologica": "El protocolo congelado prevé referencia manual de Felipe Rodriguez. Esta preclasificación solicitada después de generar test no constituye esa revisión ni una segunda valoración humana independiente. Debe documentarse la asistencia de IA si se usa para preparar la referencia y conservar esta procedencia; no se ha modificado el protocolo ni sus reglas.",
   "total": 180,
@@ -350,7 +344,7 @@
   "ajuste_campos_solicitado": {
     "revisor_en_jsonl": "Felipe Rodriguez",
     "origen_etiqueta_eliminado": true,
-    "interpretacion": "En esta etapa se registró a Felipe Rodriguez como responsable de la revisión. La propuesta inicial de etiquetas provino del asistente de IA. Felipe Rodriguez confirmó después que completó la revisión manual, tal como figura en el registro de cierre.",
+    "interpretacion": "Responsable de revisión pendiente; la autoría de la preclasificación sigue siendo del asistente IA.",
     "sha256_antes_ajuste": "f0cd46e40d67732ef1a8ab8592f39e41c1f3413674c0a30b6f5c371822a77cee",
     "sha256_despues_ajuste": "1f848a9abacccbaa4226a526c8fdd24f8419faf3bc6a8be1514aff023ffc808c"
   },

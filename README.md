@@ -478,7 +478,11 @@ las 360 etiquetas finales tras recibir una propuesta inicial de clasificación
 elaborada con asistencia de IA. El registro identifica los casos propuestos,
 las decisiones sobre los cuatro casos inconclusos y los archivos con las
 justificaciones por pregunta.
-[Registro de revisión](Resultados/verificacion_tecnica/2026-11-04/clasificacion_revision_reparaciones.json).
+[Registro original del 4 de noviembre](Resultados/verificacion_tecnica/2026-11-04/clasificacion_revision_reparaciones.json)
+y [aclaraciones de la revisión manual](Resultados/verificacion_tecnica/2026-11-20/clasificacion_revision_reparaciones.json).
+Las versiones históricas de los registros de evaluación y sus aclaraciones
+se pueden consultar con sus commits de origen y huellas SHA-256.
+[Trazabilidad de la evaluación](Resultados/verificacion_tecnica/2026-11-20/trazabilidad_registros_evaluacion.json).
 
 Pruebas del ajuste, separadas de la suite congelada:
 
