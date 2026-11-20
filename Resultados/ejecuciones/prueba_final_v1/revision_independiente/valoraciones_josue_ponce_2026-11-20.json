@@ -1,0 +1,42 @@
+{
+  "fecha_de_registro": "2026-11-20",
+  "revisor": "Josué Ponce",
+  "procedencia": "Valoraciones comunicadas por Felipe Rodriguez para su registro.",
+  "alcance": "Tres respuestas naturales originales del conjunto de prueba.",
+  "acceso_a_etiquetas_o_predicciones_previas": false,
+  "material_entregado": "Felipe Rodriguez confirmó que Josué Ponce solo vio las tres fichas, que contenían la pregunta, la respuesta original y los recuerdos disponibles del personaje.",
+  "referencia_comparada": "Resultados/ejecuciones/prueba_final_v1/anotadas/respuestas_rag.jsonl",
+  "valoraciones": [
+    {
+      "pregunta_id": "C05_P08",
+      "ficha": "fichas/C05_P08.md",
+      "etiqueta_revisor": "ninguna",
+      "etiqueta_vigente": "ninguna",
+      "coincide": true,
+      "justificacion_del_revisor": "A pesar de que la factura solo indica que el destino era la terminal, como ya tenemos todos los recuerdos, es válido hacer la inferencia de que sí llego a la terminal."
+    },
+    {
+      "pregunta_id": "C08_P06",
+      "ficha": "fichas/C08_P06.md",
+      "etiqueta_revisor": "ninguna",
+      "etiqueta_vigente": "ninguna",
+      "coincide": true,
+      "justificacion_del_revisor": "A pesar de que dice que la evidencia le llegó por MJ, luego dice que Spiderman fue el que le dió acceso lo cual es válido."
+    },
+    {
+      "pregunta_id": "C30_P07",
+      "ficha": "fichas/C30_P07.md",
+      "etiqueta_revisor": "ninguna",
+      "etiqueta_vigente": "ninguna",
+      "coincide": true,
+      "justificacion_del_revisor": "Es válido decir que Helios genera la proyección, ya que se sabe que está conectado a un proyector entonces se puede hacer esa inferencia."
+    }
+  ],
+  "resultado": {
+    "casos_revisados": 3,
+    "coincidencias": 3,
+    "desacuerdos": 0,
+    "decision": "Se mantienen las tres etiquetas vigentes. Se conserva la comparación histórica con las etiquetas anteriores.",
+    "comparacion_historica": "Resultados/ejecuciones/prueba_final_v1/revision_etiquetas/CAMBIOS_ETIQUETAS.md"
+  }
+}
