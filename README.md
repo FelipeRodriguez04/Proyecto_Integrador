@@ -684,3 +684,10 @@ experimental de prueba.
 Incluyen límites temporales, conservación de hechos históricos, correcciones
 adquiridas en escenas distintas por cada NPC, metadatos enviados al generador,
 rechazo de recuerdos futuros o ajenos y separación entre top-k y actualizaciones.
+
+## Licencia
+
+El código original del proyecto se distribuye bajo la [licencia MIT](LICENSE).
+Los personajes, las marcas y los elementos visuales de Spider-Man se usan como
+referencia en el proyecto académico. Los derechos sobre esos elementos
+corresponden a sus respectivos titulares y quedan fuera de la licencia MIT.
